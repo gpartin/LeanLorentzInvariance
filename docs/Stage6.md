@@ -102,3 +102,54 @@ Reproduce the formal checks with `lake build +LeanLorentz.MovingClock`
 and `lake env lean checks/Stage6.lean`. Reproduce the live checks with
 `python experiments/moving_clock.py --output experiments/moving_clock.json`
 using Python and NumPy. See [the receipt](../experiments/moving_clock.json).
+
+## Coded echo and live grating follow-up
+
+This diagnostic asks whether the weak clock and ruler can stay in place
+while a separately prepared target gives a recognizable return. The
+detector searches the phase pattern measured during the outbound pass
+for a repeat in its own later clock record. The search delay is free.
+Target-free runs are controls, and data from them are never subtracted
+from the histories being decoded. The coded and uncoded pulses match
+the energy of the centered linear light mode at launch.
+
+The grating target comprises two weak Ψ packets with nearby envelopes
+and opposite carrier momenta in the prepared rest frame. Their density
+beat has the spatial frequency needed to scatter the chosen χ carrier
+backward through the native coupling of matter density to χ. The area
+interaction remains active. The preparation sets the first two layers.
+The grating, clocks, ruler and pulse all evolve with the same V3.7
+equations afterward.
+
+| Result | Evidence |
+| --- | --- |
+| The code alone gives no qualified echo from a smooth weak packet | The first match in the matter receiver is an outgoing tail or a false late match also present with the distant packet removed. |
+| The live grating produces a delayed return in χ | At the fine timestep, increasing the launch separation from 92 to 116 changes the matched return lag from 154.10 to 195.64 receiver phase cycles. The coarse-step runs give 154.19 and 195.76 cycles. The measured ruler spacing ranged from 88 to 89 and 109 to 112 lattice spacings in the two moving runs. |
+| The reflector spacing controls the return | At separation 116, the coarse-step light score is about 4.49×10⁻⁶ with the matched grating and 1.39×10⁻⁸ with a detuned grating. The no-target score is 1.34×10⁻⁸. The uncoded pulse also returns from the grating with a similar score at equal launch energy. The larger return is due chiefly to the grating in these trials. |
+| The whole-trace matter decoder gives a false match | The two-aperture frequency-domain decoder picks similar lags with the matched grating, the detuned grating, and no target. Removing the ruler leaves the false match. Reducing the pulse amplitude fivefold makes the false response and the direct return roughly fivefold weaker. This rules out ruler loading as the sole cause. |
+| The local matter decoder recovers the return | Average the detector's force and matter overlap over a short clock window before fitting. The resulting local time-and-space differences reveal a return in the matter record itself. In the coarse moving runs the delays are 154.38 and 195.76 clock cycles. At separation 116 its score is about 4.63×10⁻⁶. The same decoder gives about 1.35×10⁻⁸ with the reflector removed. |
+
+Halving the timestep shifts those local timestamps by less than one
+phase cycle. At the finer step the local detector score is at least
+350 times the target-free score at separation 116 in all three motion
+cases. The local timestamp is within one cycle of the independent χ
+peak in each tested reflector run. Changing the directional gradient
+coefficient by 25 percent either way moves each timestamp by less than
+one cycle. Comparing stationary and moving echo delays directly would
+still mix the aperture, target and ruler effects with propagation.
+
+Both the direct χ and the local matter readouts sample nearby sites in
+grid units and express the measured delay in phase cycles. The local
+matter readout applies the Stage 5 coupling to the receiver's observed
+force and nearby matter state. It never uses the directly recorded χ
+echo as a template. The tested grating is a prepared live wave assembly.
+Its effective reflection position and delay have yet to be calibrated
+against the ruler mark. The pulse is also prepared at launch. The
+reflection and reception results leave the operational gate open.
+
+The [combined receipt](../experiments/coded_echo.json) includes the
+failed decoders and the local receiver checks. Reproduce the local
+receiver checks with `python experiments/coded_echo.py --average` and
+`python experiments/coded_echo.py --average --refine`. The remaining
+receipt sections come from the same script with no options, `--grating`,
+`--grating --refine`, and `--loading`, respectively.

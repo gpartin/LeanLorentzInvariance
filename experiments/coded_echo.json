@@ -1,0 +1,2484 @@
+{
+  "packet": [
+    {
+      "dt": 0.0078125,
+      "momentum": 0.45,
+      "target": "packet",
+      "separation": 92,
+      "chirp": 0.006,
+      "polarization": 0,
+      "pulse_seed_linear_energy": 0.08925953028016263,
+      "ruler_spacing_min": 88,
+      "ruler_spacing_max": 89,
+      "maximum_near_ruler_offset": 2.1607104468536704,
+      "maximum_far_ruler_offset": 2.1638129601573155,
+      "receiver": {
+        "launch_ticks": 42.510167578656365,
+        "peak_ticks": 90.61377825976751,
+        "delay_ticks": 48.10361068111115,
+        "score": 0.000373905301576019,
+        "runner_up": 7.259999376196389e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 44.1882005093928,
+        "peak_ticks": 92.29181119050395,
+        "delay_ticks": 48.10361068111115,
+        "score": 0.0002673758846486555,
+        "runner_up": 5.7097945031578675e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 44.1882005093928,
+        "peak_ticks": 216.46624806500017,
+        "delay_ticks": 172.27804755560737,
+        "score": 1.6453065046714128e-08,
+        "runner_up": 1.4039450750483704e-08,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 42.510167578656365,
+        "peak_ticks": 301.8594794291432,
+        "delay_ticks": 259.34931185048686,
+        "score": 1.3554116413014803e-05,
+        "runner_up": 8.444678163054332e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 42.510167578656365,
+        "peak_ticks": 301.8594794291432,
+        "delay_ticks": 259.34931185048686,
+        "score": 1.3554116413014803e-05,
+        "runner_up": 8.444678163054332e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      }
+    },
+    {
+      "dt": 0.0078125,
+      "momentum": 0.45,
+      "target": "packet",
+      "separation": 116,
+      "chirp": 0.006,
+      "polarization": 0,
+      "pulse_seed_linear_energy": 0.08925953028016263,
+      "ruler_spacing_min": 109,
+      "ruler_spacing_max": 112,
+      "maximum_near_ruler_offset": 3.767119423863903,
+      "maximum_far_ruler_offset": 3.7656639659986695,
+      "receiver": {
+        "launch_ticks": 42.504181870297145,
+        "peak_ticks": 90.60101924984392,
+        "delay_ticks": 48.09683737954677,
+        "score": 0.00036679267544093854,
+        "runner_up": 7.2169360408531745e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 44.18197852307203,
+        "peak_ticks": 92.2788159026188,
+        "delay_ticks": 48.09683737954677,
+        "score": 0.00026607016984678505,
+        "runner_up": 5.680769972694758e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 44.18197852307203,
+        "peak_ticks": 257.0757315751744,
+        "delay_ticks": 212.8937530521024,
+        "score": 1.5260572946728976e-08,
+        "runner_up": 1.3714219511799546e-08,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 42.504181870297145,
+        "peak_ticks": 302.0033974994797,
+        "delay_ticks": 259.4992156291826,
+        "score": 1.3571187173744832e-05,
+        "runner_up": 8.543023687260843e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 42.504181870297145,
+        "peak_ticks": 302.0033974994797,
+        "delay_ticks": 259.4992156291826,
+        "score": 1.3571187173744832e-05,
+        "runner_up": 8.543023687260843e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      }
+    },
+    {
+      "dt": 0.0078125,
+      "momentum": 0.45,
+      "target": "none",
+      "separation": 116,
+      "chirp": 0.006,
+      "polarization": 0,
+      "pulse_seed_linear_energy": 0.08925953028016263,
+      "ruler_spacing_min": 96,
+      "ruler_spacing_max": 110,
+      "maximum_near_ruler_offset": 3.767119423862198,
+      "maximum_far_ruler_offset": null,
+      "receiver": {
+        "launch_ticks": 41.00493800373357,
+        "peak_ticks": 89.09254711720294,
+        "delay_ticks": 48.08760911346937,
+        "score": 0.0004968564732177209,
+        "runner_up": 1.0793795484827234e-05,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 44.35988747676632,
+        "peak_ticks": 92.44749659023569,
+        "delay_ticks": 48.08760911346937,
+        "score": 0.0002569032741849985,
+        "runner_up": 5.46916827356717e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 44.35988747676632,
+        "peak_ticks": 129.91109903910137,
+        "delay_ticks": 85.55121156233506,
+        "score": 1.343203593950071e-08,
+        "runner_up": 1.2375482722091786e-08,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 41.00493800373357,
+        "peak_ticks": 302.13183865478237,
+        "delay_ticks": 261.1269006510488,
+        "score": 1.4718129305558686e-05,
+        "runner_up": 9.079430964101e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 41.00493800373357,
+        "peak_ticks": 302.13183865478237,
+        "delay_ticks": 261.1269006510488,
+        "score": 1.4718129305558686e-05,
+        "runner_up": 9.079430964101e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      }
+    },
+    {
+      "dt": 0.0078125,
+      "momentum": 0.45,
+      "target": "packet",
+      "separation": 116,
+      "chirp": 0,
+      "polarization": 0,
+      "pulse_seed_linear_energy": 0.08925953028016263,
+      "ruler_spacing_min": 109,
+      "ruler_spacing_max": 112,
+      "maximum_near_ruler_offset": 3.767119415296861,
+      "maximum_far_ruler_offset": 3.7656639659986695,
+      "receiver": {
+        "launch_ticks": 42.50417973984099,
+        "peak_ticks": 90.60101470860843,
+        "delay_ticks": 48.09683496876744,
+        "score": 0.0008359343961619097,
+        "runner_up": 1.9276645694515172e-05,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 42.69060158080521,
+        "peak_ticks": 90.78743654957265,
+        "delay_ticks": 48.09683496876744,
+        "score": 0.0007173777947538782,
+        "runner_up": 2.010450267726244e-05,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 42.69060158080521,
+        "peak_ticks": 247.9410484824058,
+        "delay_ticks": 205.25044690160058,
+        "score": 8.436203034886781e-10,
+        "runner_up": 7.614650178357999e-10,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 42.50417973984099,
+        "peak_ticks": 300.32558579335017,
+        "delay_ticks": 257.8214060535092,
+        "score": 1.3034725946180101e-05,
+        "runner_up": 7.731750387141163e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 42.50417973984099,
+        "peak_ticks": 300.32558579335017,
+        "delay_ticks": 257.8214060535092,
+        "score": 1.3034725946180101e-05,
+        "runner_up": 7.731750387141163e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      }
+    },
+    {
+      "dt": 0.0078125,
+      "momentum": 0.45,
+      "target": "packet",
+      "separation": 116,
+      "chirp": 0.006,
+      "polarization": 1,
+      "pulse_seed_linear_energy": 0.08925953028016263,
+      "ruler_spacing_min": 109,
+      "ruler_spacing_max": 112,
+      "maximum_near_ruler_offset": 3.7671193780253134,
+      "maximum_far_ruler_offset": 3.7656639659986695,
+      "receiver": {
+        "launch_ticks": 41.19922853719682,
+        "peak_ticks": 89.29606547202387,
+        "delay_ticks": 48.09683693482705,
+        "score": 0.0005530157389411204,
+        "runner_up": 2.8594637016501163e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 44.927665508888836,
+        "peak_ticks": 93.02450244371589,
+        "delay_ticks": 48.09683693482705,
+        "score": 2.213260524424077e-10,
+        "runner_up": 1.8272638379951846e-10,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 44.927665508888836,
+        "peak_ticks": 247.5682149203501,
+        "delay_ticks": 202.64054941146128,
+        "score": 5.05284294498303e-11,
+        "runner_up": 3.5475330778090224e-11,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 41.19922853719682,
+        "peak_ticks": 304.0540350414842,
+        "delay_ticks": 262.8548065042874,
+        "score": 5.164567621957838e-07,
+        "runner_up": 3.3416409435811584e-07,
+        "at_earliest_lag": false,
+        "at_latest_lag": true
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 41.19922853719682,
+        "peak_ticks": 304.0540350414842,
+        "delay_ticks": 262.8548065042874,
+        "score": 5.164567621957838e-07,
+        "runner_up": 3.3416409435811584e-07,
+        "at_earliest_lag": false,
+        "at_latest_lag": true
+      }
+    }
+  ],
+  "grating": [
+    {
+      "dt": 0.0078125,
+      "momentum": 0.45,
+      "target": "grating",
+      "separation": 92,
+      "chirp": 0.006,
+      "polarization": 0,
+      "pulse_seed_linear_energy": 0.08925953028016263,
+      "ruler_spacing_min": 88,
+      "ruler_spacing_max": 89,
+      "maximum_near_ruler_offset": 2.1606932948935764,
+      "maximum_far_ruler_offset": 8.1924200258876,
+      "receiver": {
+        "launch_ticks": 42.510355812233485,
+        "peak_ticks": 90.61417949449769,
+        "delay_ticks": 48.103823682264206,
+        "score": 0.00037339494785451697,
+        "runner_up": 7.235257935498498e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 44.1883961732427,
+        "peak_ticks": 92.29221985550691,
+        "delay_ticks": 48.10382368226421,
+        "score": 0.00026734743079217046,
+        "runner_up": 5.705247533806524e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 44.1883961732427,
+        "peak_ticks": 198.3816604570896,
+        "delay_ticks": 154.1932642838469,
+        "score": 5.972368329994727e-06,
+        "runner_up": 4.95025711224624e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 42.510355812233485,
+        "peak_ticks": 301.8608160526579,
+        "delay_ticks": 259.35046024042447,
+        "score": 1.3559997175743486e-05,
+        "runner_up": 8.467787722690343e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 42.510355812233485,
+        "peak_ticks": 301.8608160526579,
+        "delay_ticks": 259.35046024042447,
+        "score": 1.3559997175743486e-05,
+        "runner_up": 8.467787722690343e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      }
+    },
+    {
+      "dt": 0.0078125,
+      "momentum": 0.45,
+      "target": "grating",
+      "separation": 116,
+      "chirp": 0.006,
+      "polarization": 0,
+      "pulse_seed_linear_energy": 0.08925953028016263,
+      "ruler_spacing_min": 109,
+      "ruler_spacing_max": 112,
+      "maximum_near_ruler_offset": 3.7671194192598705,
+      "maximum_far_ruler_offset": 7.6455487067678405,
+      "receiver": {
+        "launch_ticks": 42.50896998081535,
+        "peak_ticks": 90.6112254854222,
+        "delay_ticks": 48.102255504606845,
+        "score": 0.00035735526406281123,
+        "runner_up": 7.1151867227187456e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 44.1869556379528,
+        "peak_ticks": 92.28921114255965,
+        "delay_ticks": 48.10225550460685,
+        "score": 0.00026541872758677166,
+        "runner_up": 5.660535987341267e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 44.1869556379528,
+        "peak_ticks": 239.95194897065508,
+        "delay_ticks": 195.7649933327023,
+        "score": 4.494874175592905e-06,
+        "runner_up": 3.7397105182990816e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 42.50896998081535,
+        "peak_ticks": 301.8509754339476,
+        "delay_ticks": 259.3420054531323,
+        "score": 1.3589227754528903e-05,
+        "runner_up": 8.517670954716706e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 42.50896998081535,
+        "peak_ticks": 301.8509754339476,
+        "delay_ticks": 259.3420054531323,
+        "score": 1.3589227754528903e-05,
+        "runner_up": 8.517670954716706e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      }
+    },
+    {
+      "dt": 0.0078125,
+      "momentum": 0.45,
+      "target": "none",
+      "separation": 116,
+      "chirp": 0.006,
+      "polarization": 0,
+      "pulse_seed_linear_energy": 0.08925953028016263,
+      "ruler_spacing_min": 96,
+      "ruler_spacing_max": 110,
+      "maximum_near_ruler_offset": 3.767119423862198,
+      "maximum_far_ruler_offset": null,
+      "receiver": {
+        "launch_ticks": 41.00493800373357,
+        "peak_ticks": 89.09254711720294,
+        "delay_ticks": 48.08760911346937,
+        "score": 0.0004968564732177209,
+        "runner_up": 1.0793795484827234e-05,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 44.35988747676632,
+        "peak_ticks": 92.44749659023569,
+        "delay_ticks": 48.08760911346937,
+        "score": 0.0002569032741849985,
+        "runner_up": 5.46916827356717e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 44.35988747676632,
+        "peak_ticks": 129.91109903910137,
+        "delay_ticks": 85.55121156233506,
+        "score": 1.343203593950071e-08,
+        "runner_up": 1.2375482722091786e-08,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 41.00493800373357,
+        "peak_ticks": 302.13183865478237,
+        "delay_ticks": 261.1269006510488,
+        "score": 1.4718129305558686e-05,
+        "runner_up": 9.079430964101e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 41.00493800373357,
+        "peak_ticks": 302.13183865478237,
+        "delay_ticks": 261.1269006510488,
+        "score": 1.4718129305558686e-05,
+        "runner_up": 9.079430964101e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      }
+    },
+    {
+      "dt": 0.0078125,
+      "momentum": 0.45,
+      "target": "grating",
+      "separation": 116,
+      "chirp": 0,
+      "polarization": 0,
+      "pulse_seed_linear_energy": 0.08925953028016263,
+      "ruler_spacing_min": 109,
+      "ruler_spacing_max": 112,
+      "maximum_near_ruler_offset": 3.7671194106927146,
+      "maximum_far_ruler_offset": 7.645547828248937,
+      "receiver": {
+        "launch_ticks": 42.50896501206657,
+        "peak_ticks": 90.6112148941419,
+        "delay_ticks": 48.10224988207533,
+        "score": 0.000809394250058522,
+        "runner_up": 1.926083570395868e-05,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 42.69540784106686,
+        "peak_ticks": 90.79765772314218,
+        "delay_ticks": 48.10224988207532,
+        "score": 0.0007156930602154562,
+        "runner_up": 2.0037692755531916e-05,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 42.69540784106686,
+        "peak_ticks": 240.69769223937692,
+        "delay_ticks": 198.00228439831005,
+        "score": 4.836759150759671e-06,
+        "runner_up": 4.1204815634610145e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 42.50896501206657,
+        "peak_ticks": 300.35939751947035,
+        "delay_ticks": 257.85043250740375,
+        "score": 1.2987649542408088e-05,
+        "runner_up": 7.790828451699582e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 42.50896501206657,
+        "peak_ticks": 300.35939751947035,
+        "delay_ticks": 257.85043250740375,
+        "score": 1.2987649542408088e-05,
+        "runner_up": 7.790828451699582e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      }
+    },
+    {
+      "dt": 0.0078125,
+      "momentum": 0.45,
+      "target": "grating",
+      "separation": 116,
+      "chirp": 0.006,
+      "polarization": 1,
+      "pulse_seed_linear_energy": 0.08925953028016263,
+      "ruler_spacing_min": 109,
+      "ruler_spacing_max": 112,
+      "maximum_near_ruler_offset": 3.767119373421167,
+      "maximum_far_ruler_offset": 7.64555937210514,
+      "receiver": {
+        "launch_ticks": 42.32252642469681,
+        "peak_ticks": 90.42478112765619,
+        "delay_ticks": 48.10225470295938,
+        "score": 0.0003839725530120212,
+        "runner_up": 3.0062443707131182e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 44.93272629229926,
+        "peak_ticks": 228.95181695827173,
+        "delay_ticks": 184.01909066597247,
+        "score": 8.278002671752656e-09,
+        "runner_up": 7.213634484682906e-09,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 44.93272629229926,
+        "peak_ticks": 229.8840311967012,
+        "delay_ticks": 184.95130490440192,
+        "score": 1.480025776114816e-08,
+        "runner_up": 1.2303413492498266e-08,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 42.32252642469681,
+        "peak_ticks": 304.088284575685,
+        "delay_ticks": 261.7657581509882,
+        "score": 3.6910656506235844e-07,
+        "runner_up": 2.2075773415659872e-07,
+        "at_earliest_lag": false,
+        "at_latest_lag": true
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 42.32252642469681,
+        "peak_ticks": 304.088284575685,
+        "delay_ticks": 261.7657581509882,
+        "score": 3.6910656506235844e-07,
+        "runner_up": 2.551869935798071e-07,
+        "at_earliest_lag": false,
+        "at_latest_lag": true
+      }
+    },
+    {
+      "dt": 0.0078125,
+      "momentum": 0.45,
+      "target": "detuned",
+      "separation": 116,
+      "chirp": 0.006,
+      "polarization": 0,
+      "pulse_seed_linear_energy": 0.08925953028016263,
+      "ruler_spacing_min": 86,
+      "ruler_spacing_max": 112,
+      "maximum_near_ruler_offset": 3.7671194167871818,
+      "maximum_far_ruler_offset": 12.493664669142959,
+      "receiver": {
+        "launch_ticks": 42.509739983956536,
+        "peak_ticks": 90.61286680790735,
+        "delay_ticks": 48.10312682395082,
+        "score": 0.0003559734125287233,
+        "runner_up": 7.102289045941626e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 44.18775603595482,
+        "peak_ticks": 92.29088285990564,
+        "delay_ticks": 48.10312682395082,
+        "score": 0.0002653141897242692,
+        "runner_up": 5.6574175390307325e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 44.18775603595482,
+        "peak_ticks": 128.27500486386884,
+        "delay_ticks": 84.08724882791402,
+        "score": 1.3923569258434233e-08,
+        "runner_up": 1.1812243048360539e-08,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 42.509739983956536,
+        "peak_ticks": 301.8564431316914,
+        "delay_ticks": 259.34670314773484,
+        "score": 1.3636496979199502e-05,
+        "runner_up": 8.469169376220888e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 42.509739983956536,
+        "peak_ticks": 301.8564431316914,
+        "delay_ticks": 259.34670314773484,
+        "score": 1.3636496979199502e-05,
+        "runner_up": 8.469169376220888e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      }
+    }
+  ],
+  "refined": [
+    {
+      "dt": 0.00390625,
+      "momentum": 0.45,
+      "target": "grating",
+      "separation": 92,
+      "chirp": 0.006,
+      "polarization": 0,
+      "pulse_seed_linear_energy": 0.08926214012151942,
+      "ruler_spacing_min": 88,
+      "ruler_spacing_max": 89,
+      "maximum_near_ruler_offset": 2.1624407878594525,
+      "maximum_far_ruler_offset": 8.121924651284075,
+      "receiver": {
+        "launch_ticks": 42.48563428377791,
+        "peak_ticks": 90.56148360489502,
+        "delay_ticks": 48.075849321117104,
+        "score": 0.0003609494873354911,
+        "runner_up": 7.324989435109317e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 44.162698794979676,
+        "peak_ticks": 92.23854811609678,
+        "delay_ticks": 48.075849321117104,
+        "score": 0.00026581865474051964,
+        "runner_up": 5.66155989362833e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 44.162698794979676,
+        "peak_ticks": 198.26629332429692,
+        "delay_ticks": 154.10359452931726,
+        "score": 5.990883417374047e-06,
+        "runner_up": 4.9656753170275064e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 42.48563428377791,
+        "peak_ticks": 301.6852715150721,
+        "delay_ticks": 259.19963723129416,
+        "score": 1.358983239950274e-05,
+        "runner_up": 8.435097275401574e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 42.48563428377791,
+        "peak_ticks": 301.6852715150721,
+        "delay_ticks": 259.19963723129416,
+        "score": 1.358983239950274e-05,
+        "runner_up": 8.435097275401574e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      }
+    },
+    {
+      "dt": 0.00390625,
+      "momentum": 0.45,
+      "target": "grating",
+      "separation": 116,
+      "chirp": 0.006,
+      "polarization": 0,
+      "pulse_seed_linear_energy": 0.08926214012151942,
+      "ruler_spacing_min": 109,
+      "ruler_spacing_max": 112,
+      "maximum_near_ruler_offset": 3.7603262305735825,
+      "maximum_far_ruler_offset": 7.614086372532256,
+      "receiver": {
+        "launch_ticks": 42.48261381161399,
+        "peak_ticks": 90.55504523001929,
+        "delay_ticks": 48.0724314184053,
+        "score": 0.0003440880066985182,
+        "runner_up": 7.282644961375058e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 44.15955909365138,
+        "peak_ticks": 92.23199051205668,
+        "delay_ticks": 48.0724314184053,
+        "score": 0.0002641274977692455,
+        "runner_up": 5.62361019993043e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 44.15955909365138,
+        "peak_ticks": 239.80317533134738,
+        "delay_ticks": 195.643616237696,
+        "score": 4.516555960272679e-06,
+        "runner_up": 3.75651564065794e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 42.48261381161399,
+        "peak_ticks": 301.85015076673096,
+        "delay_ticks": 259.367536955117,
+        "score": 1.360366683323246e-05,
+        "runner_up": 8.611754414858549e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 42.48261381161399,
+        "peak_ticks": 301.85015076673096,
+        "delay_ticks": 259.367536955117,
+        "score": 1.360366683323246e-05,
+        "runner_up": 8.611754414858549e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      }
+    },
+    {
+      "dt": 0.00390625,
+      "momentum": 0.45,
+      "target": "none",
+      "separation": 116,
+      "chirp": 0.006,
+      "polarization": 0,
+      "pulse_seed_linear_energy": 0.08926214012151942,
+      "ruler_spacing_min": 96,
+      "ruler_spacing_max": 110,
+      "maximum_near_ruler_offset": 3.7603262336397734,
+      "maximum_far_ruler_offset": null,
+      "receiver": {
+        "launch_ticks": 39.48497976944054,
+        "peak_ticks": 87.53745514923139,
+        "delay_ticks": 48.05247537979085,
+        "score": 0.0006196215086908776,
+        "runner_up": 1.5646837281884937e-05,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 44.327477288334194,
+        "peak_ticks": 92.37995266812504,
+        "delay_ticks": 48.05247537979085,
+        "score": 0.0002562804659065972,
+        "runner_up": 5.451455828899707e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 44.327477288334194,
+        "peak_ticks": 130.00243339183726,
+        "delay_ticks": 85.67495610350306,
+        "score": 1.3423109040376384e-08,
+        "runner_up": 1.2353295334599214e-08,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 39.48497976944054,
+        "peak_ticks": 302.28359512170755,
+        "delay_ticks": 262.798615352267,
+        "score": 1.7377147739464884e-05,
+        "runner_up": 1.0914272742719916e-05,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 39.48497976944054,
+        "peak_ticks": 302.28359512170755,
+        "delay_ticks": 262.798615352267,
+        "score": 1.7377147739464884e-05,
+        "runner_up": 1.0914272742719916e-05,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      }
+    },
+    {
+      "dt": 0.00390625,
+      "momentum": 0,
+      "target": "grating",
+      "separation": 116,
+      "chirp": 0.006,
+      "polarization": 0,
+      "pulse_seed_linear_energy": 0.08926214012151942,
+      "ruler_spacing_min": 110,
+      "ruler_spacing_max": 112,
+      "maximum_near_ruler_offset": 2.9996460472528383,
+      "maximum_far_ruler_offset": 3.0003717988566905,
+      "receiver": {
+        "launch_ticks": 39.45384335693501,
+        "peak_ticks": 87.50899853576107,
+        "delay_ticks": 48.055155178826055,
+        "score": 0.0007164137257349347,
+        "runner_up": 7.759583558868655e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 40.94972367378563,
+        "peak_ticks": 89.00487885261168,
+        "delay_ticks": 48.055155178826055,
+        "score": 9.704553801379248e-05,
+        "runner_up": 1.6573137202855551e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 40.94972367378563,
+        "peak_ticks": 240.64974597334293,
+        "delay_ticks": 199.7000222995573,
+        "score": 4.506288970207153e-06,
+        "runner_up": 3.7199173205231838e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 39.45384335693501,
+        "peak_ticks": 305.15958463752577,
+        "delay_ticks": 265.70574128059076,
+        "score": 0.0014354082061443078,
+        "runner_up": 0.0006340071074905917,
+        "at_earliest_lag": false,
+        "at_latest_lag": true
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 39.45384335693501,
+        "peak_ticks": 305.15958463752577,
+        "delay_ticks": 265.70574128059076,
+        "score": 0.0014354082061443078,
+        "runner_up": 0.0010395604193162609,
+        "at_earliest_lag": false,
+        "at_latest_lag": true
+      }
+    },
+    {
+      "dt": 0.00390625,
+      "momentum": -0.45,
+      "target": "grating",
+      "separation": 116,
+      "chirp": 0.006,
+      "polarization": 0,
+      "pulse_seed_linear_energy": 0.08926214012151942,
+      "ruler_spacing_min": 109,
+      "ruler_spacing_max": 124,
+      "maximum_near_ruler_offset": 12.494044304837928,
+      "maximum_far_ruler_offset": 12.49620892828159,
+      "receiver": {
+        "launch_ticks": 37.74902885383989,
+        "peak_ticks": 85.77625863323024,
+        "delay_ticks": 48.02722977939035,
+        "score": 3.286183723077582e-05,
+        "runner_up": 1.8663632060632585e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 37.74902885383989,
+        "peak_ticks": 85.77625863323024,
+        "delay_ticks": 48.02722977939035,
+        "score": 3.213575625657794e-05,
+        "runner_up": 1.6970773449778023e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 37.74902885383989,
+        "peak_ticks": 241.81803632113275,
+        "delay_ticks": 204.06900746729286,
+        "score": 5.575045458976648e-06,
+        "runner_up": 4.509771859550661e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 37.74902885383989,
+        "peak_ticks": 304.98225291815197,
+        "delay_ticks": 267.2332240643121,
+        "score": 7.457278377022325e-05,
+        "runner_up": 4.175036826888818e-05,
+        "at_earliest_lag": false,
+        "at_latest_lag": true
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 37.74902885383989,
+        "peak_ticks": 304.98225291815197,
+        "delay_ticks": 267.2332240643121,
+        "score": 7.457278377022325e-05,
+        "runner_up": 4.258257282986073e-05,
+        "at_earliest_lag": false,
+        "at_latest_lag": true
+      }
+    }
+  ],
+  "loading": [
+    {
+      "dt": 0.0078125,
+      "momentum": 0.45,
+      "target": "grating",
+      "separation": 116,
+      "chirp": 0.006,
+      "polarization": 0,
+      "pulse_seed_linear_energy": 0.08925953028016263,
+      "receiver": {
+        "launch_ticks": 44.54337517382665,
+        "peak_ticks": 92.65773823078707,
+        "delay_ticks": 48.11436305696043,
+        "score": 0.000288148587588814,
+        "runner_up": 6.6470897256624375e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 44.355428443135395,
+        "peak_ticks": 92.46979150009582,
+        "delay_ticks": 48.11436305696043,
+        "score": 0.0003037389279528821,
+        "runner_up": 7.275980504088305e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 44.355428443135395,
+        "peak_ticks": 243.7669097065534,
+        "delay_ticks": 199.411481263418,
+        "score": 4.9310092595239395e-06,
+        "runner_up": 4.1275817630587994e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 44.54337517382665,
+        "peak_ticks": 304.0978102584452,
+        "delay_ticks": 259.55443508461855,
+        "score": 1.4531643897431115e-05,
+        "runner_up": 9.217745117402845e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 44.54337517382665,
+        "peak_ticks": 304.0978102584452,
+        "delay_ticks": 259.55443508461855,
+        "score": 1.4531643897431115e-05,
+        "runner_up": 9.217745117402845e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "ruler_spacing_min": 109,
+      "ruler_spacing_max": 111,
+      "maximum_near_ruler_offset": 3.7668377347522437,
+      "maximum_far_ruler_offset": 9.532602273685711,
+      "ruler_amplitude": 0.0005,
+      "probe_amplitude": 0.04
+    },
+    {
+      "dt": 0.0078125,
+      "momentum": 0.45,
+      "target": "none",
+      "separation": 116,
+      "chirp": 0.006,
+      "polarization": 0,
+      "pulse_seed_linear_energy": 0.08925953028016263,
+      "receiver": {
+        "launch_ticks": 41.98000252448331,
+        "peak_ticks": 90.17229241806056,
+        "delay_ticks": 48.192289893577254,
+        "score": 0.00047939563400485017,
+        "runner_up": 1.2716333835607402e-05,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 44.42726724564153,
+        "peak_ticks": 92.431306006822,
+        "delay_ticks": 48.00403876118047,
+        "score": 0.000309767071966862,
+        "runner_up": 7.382504494957073e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 44.42726724564153,
+        "peak_ticks": 128.57552342700495,
+        "delay_ticks": 84.14825618136342,
+        "score": 6.2804355509823544e-09,
+        "runner_up": 5.641303910456807e-09,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 41.98000252448331,
+        "peak_ticks": 305.53158787998393,
+        "delay_ticks": 263.5515853555006,
+        "score": 1.3722107892522807e-05,
+        "runner_up": 8.621864531778282e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 41.98000252448331,
+        "peak_ticks": 305.53158787998393,
+        "delay_ticks": 263.5515853555006,
+        "score": 1.3722107892522807e-05,
+        "runner_up": 8.621864531778282e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "ruler_spacing_min": 95,
+      "ruler_spacing_max": 110,
+      "maximum_near_ruler_offset": 3.7668377393545143,
+      "maximum_far_ruler_offset": null,
+      "ruler_amplitude": 0.0005,
+      "probe_amplitude": 0.04
+    },
+    {
+      "dt": 0.0078125,
+      "momentum": 0.45,
+      "target": "grating",
+      "separation": 116,
+      "chirp": 0.006,
+      "polarization": 0,
+      "pulse_seed_linear_energy": 0.003570381211206501,
+      "receiver": {
+        "launch_ticks": 44.54334328783938,
+        "peak_ticks": 92.65767190255195,
+        "delay_ticks": 48.114328614712576,
+        "score": 5.762850359961579e-05,
+        "runner_up": 1.3293836357054638e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 44.355396691688156,
+        "peak_ticks": 92.46972530640073,
+        "delay_ticks": 48.114328614712576,
+        "score": 6.074710965535355e-05,
+        "runner_up": 1.4551809809139694e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 44.355396691688156,
+        "peak_ticks": 243.76673520813364,
+        "delay_ticks": 199.41133851644548,
+        "score": 9.862053743923575e-07,
+        "runner_up": 8.25516083236973e-07,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 44.54334328783938,
+        "peak_ticks": 304.0975925726756,
+        "delay_ticks": 259.5542492848362,
+        "score": 2.906060918105038e-06,
+        "runner_up": 1.8433073078973716e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 44.54334328783938,
+        "peak_ticks": 304.0975925726756,
+        "delay_ticks": 259.5542492848362,
+        "score": 2.906060918105038e-06,
+        "runner_up": 1.8433073078973716e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "ruler_spacing_min": 109,
+      "ruler_spacing_max": 111,
+      "maximum_near_ruler_offset": 3.766838005821114,
+      "maximum_far_ruler_offset": 9.532664905248453,
+      "ruler_amplitude": 0.0005,
+      "probe_amplitude": 0.008
+    },
+    {
+      "dt": 0.0078125,
+      "momentum": 0.45,
+      "target": "none",
+      "separation": 116,
+      "chirp": 0.006,
+      "polarization": 0,
+      "pulse_seed_linear_energy": 0.003570381211206501,
+      "receiver": {
+        "launch_ticks": 41.98002674495442,
+        "peak_ticks": 90.17234444319806,
+        "delay_ticks": 48.192317698243635,
+        "score": 9.586625257679956e-05,
+        "runner_up": 2.5428337405528775e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 44.42729287806836,
+        "peak_ticks": 92.43135933530323,
+        "delay_ticks": 48.00406645723487,
+        "score": 6.195106557511888e-05,
+        "runner_up": 1.4764315790561876e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 44.42729287806836,
+        "peak_ticks": 128.57559760898596,
+        "delay_ticks": 84.1483047309176,
+        "score": 1.2560706988568122e-09,
+        "runner_up": 1.1282446313727025e-09,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 41.98002674495442,
+        "peak_ticks": 305.53176415722436,
+        "delay_ticks": 263.5517374122699,
+        "score": 2.7439821230493748e-06,
+        "runner_up": 1.724131343316299e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 41.98002674495442,
+        "peak_ticks": 305.53176415722436,
+        "delay_ticks": 263.5517374122699,
+        "score": 2.7439821230493748e-06,
+        "runner_up": 1.724131343316299e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "ruler_spacing_min": 95,
+      "ruler_spacing_max": 110,
+      "maximum_near_ruler_offset": 3.766838010423271,
+      "maximum_far_ruler_offset": null,
+      "ruler_amplitude": 0.0005,
+      "probe_amplitude": 0.008
+    },
+    {
+      "dt": 0.0078125,
+      "momentum": 0.45,
+      "target": "grating",
+      "separation": 116,
+      "chirp": 0.006,
+      "polarization": 0,
+      "pulse_seed_linear_energy": 0.08925953028016263,
+      "receiver": {
+        "launch_ticks": 43.997490416622384,
+        "peak_ticks": 92.13149702626055,
+        "delay_ticks": 48.13400660963816,
+        "score": 0.0003303378601803835,
+        "runner_up": 7.937181314659744e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 44.37353734326018,
+        "peak_ticks": 92.50754395289835,
+        "delay_ticks": 48.13400660963816,
+        "score": 0.00030166557155040694,
+        "runner_up": 7.210590088974496e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 44.37353734326018,
+        "peak_ticks": 243.8664319246121,
+        "delay_ticks": 199.49289458135192,
+        "score": 4.93944928784603e-06,
+        "runner_up": 4.131926752592246e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 43.997490416622384,
+        "peak_ticks": 304.2219636499787,
+        "delay_ticks": 260.2244732333563,
+        "score": 1.2666104435059222e-05,
+        "runner_up": 7.961284593840206e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 43.997490416622384,
+        "peak_ticks": 304.2219636499787,
+        "delay_ticks": 260.2244732333563,
+        "score": 1.2666104435059222e-05,
+        "runner_up": 7.961284593840206e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "ruler_amplitude": 0,
+      "probe_amplitude": 0.04
+    },
+    {
+      "dt": 0.0078125,
+      "momentum": 0.45,
+      "target": "none",
+      "separation": 116,
+      "chirp": 0.006,
+      "polarization": 0,
+      "pulse_seed_linear_energy": 0.08925953028016263,
+      "receiver": {
+        "launch_ticks": 43.50360201732019,
+        "peak_ticks": 91.52705878968663,
+        "delay_ticks": 48.023456772366444,
+        "score": 0.00036234311656867306,
+        "runner_up": 8.98481132066111e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 44.44523842462149,
+        "peak_ticks": 92.46869519698794,
+        "delay_ticks": 48.023456772366444,
+        "score": 0.0003076746153428204,
+        "runner_up": 7.317192800901893e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 44.44523842462149,
+        "peak_ticks": 128.62753323735797,
+        "delay_ticks": 84.18229481273647,
+        "score": 6.233965027524804e-09,
+        "runner_up": 5.601291722602694e-09,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 43.50360201732019,
+        "peak_ticks": 305.0901959656221,
+        "delay_ticks": 261.5865939483019,
+        "score": 1.1507183535468484e-05,
+        "runner_up": 7.1877682133352055e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 43.50360201732019,
+        "peak_ticks": 305.0901959656221,
+        "delay_ticks": 261.5865939483019,
+        "score": 1.1507183535468484e-05,
+        "runner_up": 7.1877682133352055e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "ruler_amplitude": 0,
+      "probe_amplitude": 0.04
+    }
+  ],
+  "average": [
+    {
+      "dt": 0.0078125,
+      "momentum": 0.45,
+      "target": "grating",
+      "separation": 92,
+      "chirp": 0.006,
+      "polarization": 0,
+      "pulse_seed_linear_energy": 0.08925953028016263,
+      "receiver": {
+        "launch_ticks": 44.00194724424168,
+        "peak_ticks": 92.10577092650588,
+        "delay_ticks": 48.103823682264206,
+        "score": 0.00026781741963783165,
+        "runner_up": 5.782073169766365e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 44.1883961732427,
+        "peak_ticks": 92.29221985550691,
+        "delay_ticks": 48.10382368226421,
+        "score": 0.00026734743079217046,
+        "runner_up": 5.705247533806524e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 44.1883961732427,
+        "peak_ticks": 198.3816604570896,
+        "delay_ticks": 154.1932642838469,
+        "score": 5.972368329994727e-06,
+        "runner_up": 4.95025711224624e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 44.00194724424168,
+        "peak_ticks": 301.8608160526579,
+        "delay_ticks": 257.8588688084162,
+        "score": 1.628735174892044e-05,
+        "runner_up": 1.023486345683808e-05,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 44.00194724424168,
+        "peak_ticks": 301.8608160526579,
+        "delay_ticks": 257.8588688084162,
+        "score": 1.628735174892044e-05,
+        "runner_up": 1.023486345683808e-05,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "averaged_receiver_characteristic": {
+        "launch_ticks": 44.00194724424168,
+        "peak_ticks": 198.3816604570896,
+        "delay_ticks": 154.37971321284792,
+        "score": 6.1449358399950675e-06,
+        "runner_up": 5.098956022960933e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "lower_direction_coefficient": {
+        "launch_ticks": 44.00194724424168,
+        "peak_ticks": 198.3816604570896,
+        "delay_ticks": 154.37971321284792,
+        "score": 5.473105362924704e-06,
+        "runner_up": 4.540489895193518e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "higher_direction_coefficient": {
+        "launch_ticks": 44.00194724424168,
+        "peak_ticks": 198.3816604570896,
+        "delay_ticks": 154.37971321284792,
+        "score": 6.8167698992919145e-06,
+        "runner_up": 5.657422154304306e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "ruler_spacing_min": 88,
+      "ruler_spacing_max": 89,
+      "maximum_near_ruler_offset": 2.1606932948935764,
+      "maximum_far_ruler_offset": 8.1924200258876
+    },
+    {
+      "dt": 0.0078125,
+      "momentum": 0.45,
+      "target": "grating",
+      "separation": 116,
+      "chirp": 0.006,
+      "polarization": 0,
+      "pulse_seed_linear_energy": 0.08925953028016263,
+      "receiver": {
+        "launch_ticks": 44.00051278715975,
+        "peak_ticks": 92.1027682917666,
+        "delay_ticks": 48.102255504606845,
+        "score": 0.0002648305034006453,
+        "runner_up": 5.724891323863774e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 44.1869556379528,
+        "peak_ticks": 92.28921114255965,
+        "delay_ticks": 48.10225550460685,
+        "score": 0.00026541872758677166,
+        "runner_up": 5.660535987341267e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 44.1869556379528,
+        "peak_ticks": 239.95194897065508,
+        "delay_ticks": 195.7649933327023,
+        "score": 4.494874175592905e-06,
+        "runner_up": 3.7397105182990816e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 44.00051278715975,
+        "peak_ticks": 302.0374182847406,
+        "delay_ticks": 258.03690549758085,
+        "score": 1.638554350653343e-05,
+        "runner_up": 1.0478373477846663e-05,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 44.00051278715975,
+        "peak_ticks": 302.0374182847406,
+        "delay_ticks": 258.03690549758085,
+        "score": 1.638554350653343e-05,
+        "runner_up": 1.0478373477846663e-05,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "averaged_receiver_characteristic": {
+        "launch_ticks": 44.00051278715975,
+        "peak_ticks": 239.76550611986204,
+        "delay_ticks": 195.7649933327023,
+        "score": 4.633990694233012e-06,
+        "runner_up": 3.847206953272165e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "lower_direction_coefficient": {
+        "launch_ticks": 44.00051278715975,
+        "peak_ticks": 239.76550611986204,
+        "delay_ticks": 195.7649933327023,
+        "score": 4.1282231440616875e-06,
+        "runner_up": 3.427240380620231e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "higher_direction_coefficient": {
+        "launch_ticks": 44.00051278715975,
+        "peak_ticks": 239.76550611986204,
+        "delay_ticks": 195.7649933327023,
+        "score": 5.139761254292552e-06,
+        "runner_up": 4.267173556681553e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "ruler_spacing_min": 109,
+      "ruler_spacing_max": 112,
+      "maximum_near_ruler_offset": 3.7671194192598705,
+      "maximum_far_ruler_offset": 7.6455487067678405
+    },
+    {
+      "dt": 0.0078125,
+      "momentum": 0.45,
+      "target": "none",
+      "separation": 116,
+      "chirp": 0.006,
+      "polarization": 0,
+      "pulse_seed_linear_energy": 0.08925953028016263,
+      "receiver": {
+        "launch_ticks": 43.98711531309601,
+        "peak_ticks": 92.07472442656538,
+        "delay_ticks": 48.08760911346937,
+        "score": 0.0002665893984208072,
+        "runner_up": 5.776083666981662e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 44.35988747676632,
+        "peak_ticks": 92.44749659023569,
+        "delay_ticks": 48.08760911346937,
+        "score": 0.0002569032741849985,
+        "runner_up": 5.46916827356717e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 44.35988747676632,
+        "peak_ticks": 129.91109903910137,
+        "delay_ticks": 85.55121156233506,
+        "score": 1.343203593950071e-08,
+        "runner_up": 1.2375482722091786e-08,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 43.98711531309601,
+        "peak_ticks": 301.9454525729472,
+        "delay_ticks": 257.9583372598512,
+        "score": 1.636239975701348e-05,
+        "runner_up": 1.023991359243808e-05,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 43.98711531309601,
+        "peak_ticks": 301.9454525729472,
+        "delay_ticks": 257.9583372598512,
+        "score": 1.636239975701348e-05,
+        "runner_up": 1.023991359243808e-05,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "averaged_receiver_characteristic": {
+        "launch_ticks": 43.98711531309601,
+        "peak_ticks": 129.3519407935959,
+        "delay_ticks": 85.36482548049989,
+        "score": 1.3510615476511918e-08,
+        "runner_up": 1.2246736937449255e-08,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "lower_direction_coefficient": {
+        "launch_ticks": 43.98711531309601,
+        "peak_ticks": 128.23362430258499,
+        "delay_ticks": 84.24650898948897,
+        "score": 1.658431328856324e-08,
+        "runner_up": 1.503532794643175e-08,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "higher_direction_coefficient": {
+        "launch_ticks": 43.98711531309601,
+        "peak_ticks": 128.04723822074982,
+        "delay_ticks": 84.0601229076538,
+        "score": 1.3264944652356866e-08,
+        "runner_up": 1.147712423350653e-08,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "ruler_spacing_min": 96,
+      "ruler_spacing_max": 110,
+      "maximum_near_ruler_offset": 3.767119423862198,
+      "maximum_far_ruler_offset": null
+    },
+    {
+      "dt": 0.0078125,
+      "momentum": 0,
+      "target": "grating",
+      "separation": 116,
+      "chirp": 0.006,
+      "polarization": 0,
+      "pulse_seed_linear_energy": 0.08925953028016263,
+      "receiver": {
+        "launch_ticks": 40.05014372441727,
+        "peak_ticks": 88.14774623458193,
+        "delay_ticks": 48.09760251016466,
+        "score": 0.00011975605855986545,
+        "runner_up": 1.7904174163549836e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 40.798744541696095,
+        "peak_ticks": 88.89634705186076,
+        "delay_ticks": 48.09760251016466,
+        "score": 0.00010097884825612785,
+        "runner_up": 1.648539341483148e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 40.798744541696095,
+        "peak_ticks": 240.8623129594627,
+        "delay_ticks": 200.06356841776662,
+        "score": 4.492745207531902e-06,
+        "runner_up": 3.6914404273923395e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 40.05014372441727,
+        "peak_ticks": 305.4291334497616,
+        "delay_ticks": 265.37898972534435,
+        "score": 9.192030151075602e-05,
+        "runner_up": 5.3771355129553345e-05,
+        "at_earliest_lag": false,
+        "at_latest_lag": true
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 40.05014372441727,
+        "peak_ticks": 305.4291334497616,
+        "delay_ticks": 265.37898972534435,
+        "score": 9.192030151075602e-05,
+        "runner_up": 5.3771355129553345e-05,
+        "at_earliest_lag": false,
+        "at_latest_lag": true
+      },
+      "averaged_receiver_characteristic": {
+        "launch_ticks": 40.05014372441727,
+        "peak_ticks": 240.67516275514302,
+        "delay_ticks": 200.62501903072575,
+        "score": 4.28546578672532e-06,
+        "runner_up": 3.524447507083827e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "lower_direction_coefficient": {
+        "launch_ticks": 40.05014372441727,
+        "peak_ticks": 240.67516275514302,
+        "delay_ticks": 200.62501903072575,
+        "score": 3.850751053474972e-06,
+        "runner_up": 3.166560150228719e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "higher_direction_coefficient": {
+        "launch_ticks": 40.05014372441727,
+        "peak_ticks": 240.67516275514302,
+        "delay_ticks": 200.62501903072575,
+        "score": 4.720196443929539e-06,
+        "runner_up": 3.882358989102109e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "ruler_spacing_min": 110,
+      "ruler_spacing_max": 112,
+      "maximum_near_ruler_offset": 2.99965234688392,
+      "maximum_far_ruler_offset": 3.000367905097278
+    },
+    {
+      "dt": 0.0078125,
+      "momentum": 0.45,
+      "target": "detuned",
+      "separation": 116,
+      "chirp": 0.006,
+      "polarization": 0,
+      "pulse_seed_linear_energy": 0.08925953028016263,
+      "receiver": {
+        "launch_ticks": 44.00130980795501,
+        "peak_ticks": 92.10443663190583,
+        "delay_ticks": 48.10312682395082,
+        "score": 0.0002647271966339454,
+        "runner_up": 5.721869465777732e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 44.18775603595482,
+        "peak_ticks": 92.29088285990564,
+        "delay_ticks": 48.10312682395082,
+        "score": 0.0002653141897242692,
+        "runner_up": 5.6574175390307325e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 44.18775603595482,
+        "peak_ticks": 128.27500486386884,
+        "delay_ticks": 84.08724882791402,
+        "score": 1.3923569258434233e-08,
+        "runner_up": 1.1812243048360539e-08,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 44.00130980795501,
+        "peak_ticks": 302.0428893596912,
+        "delay_ticks": 258.04157955173616,
+        "score": 1.6429540886288244e-05,
+        "runner_up": 1.039629892728525e-05,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 44.00130980795501,
+        "peak_ticks": 302.0428893596912,
+        "delay_ticks": 258.04157955173616,
+        "score": 1.6429540886288244e-05,
+        "runner_up": 1.039629892728525e-05,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "averaged_receiver_characteristic": {
+        "launch_ticks": 44.00130980795501,
+        "peak_ticks": 262.3298427957318,
+        "delay_ticks": 218.32853298777678,
+        "score": 1.4878508979875426e-07,
+        "runner_up": 1.4237337458290844e-07,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "lower_direction_coefficient": {
+        "launch_ticks": 44.00130980795501,
+        "peak_ticks": 262.5162890237316,
+        "delay_ticks": 218.51497921577658,
+        "score": 1.3916337834048772e-07,
+        "runner_up": 1.32857626718494e-07,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "higher_direction_coefficient": {
+        "launch_ticks": 44.00130980795501,
+        "peak_ticks": 261.95695033973215,
+        "delay_ticks": 217.95564053177714,
+        "score": 1.5855441119107738e-07,
+        "runner_up": 1.5198078092212097e-07,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "ruler_spacing_min": 86,
+      "ruler_spacing_max": 112,
+      "maximum_near_ruler_offset": 3.7671194167871818,
+      "maximum_far_ruler_offset": 12.493664669142959
+    },
+    {
+      "dt": 0.0078125,
+      "momentum": 0.45,
+      "target": "grating",
+      "separation": 116,
+      "chirp": 0,
+      "polarization": 0,
+      "pulse_seed_linear_energy": 0.08925953028016263,
+      "receiver": {
+        "launch_ticks": 42.50896501206657,
+        "peak_ticks": 90.6112148941419,
+        "delay_ticks": 48.10224988207533,
+        "score": 0.0007062716206630694,
+        "runner_up": 1.9891211979079218e-05,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 42.69540784106686,
+        "peak_ticks": 90.79765772314218,
+        "delay_ticks": 48.10224988207532,
+        "score": 0.0007156930602154562,
+        "runner_up": 2.0037692755531916e-05,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 42.69540784106686,
+        "peak_ticks": 240.69769223937692,
+        "delay_ticks": 198.00228439831005,
+        "score": 4.836759150759671e-06,
+        "runner_up": 4.1204815634610145e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 42.50896501206657,
+        "peak_ticks": 300.35939751947035,
+        "delay_ticks": 257.85043250740375,
+        "score": 1.4445615132375063e-05,
+        "runner_up": 8.610460336334051e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 42.50896501206657,
+        "peak_ticks": 300.35939751947035,
+        "delay_ticks": 257.85043250740375,
+        "score": 1.4445615132375063e-05,
+        "runner_up": 8.610460336334051e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "averaged_receiver_characteristic": {
+        "launch_ticks": 42.50896501206657,
+        "peak_ticks": 240.69769223937692,
+        "delay_ticks": 198.18872722731035,
+        "score": 4.979147418512216e-06,
+        "runner_up": 4.2438643741461495e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "lower_direction_coefficient": {
+        "launch_ticks": 42.50896501206657,
+        "peak_ticks": 240.69769223937692,
+        "delay_ticks": 198.18872722731035,
+        "score": 4.43654150946932e-06,
+        "runner_up": 3.780549616238911e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "higher_direction_coefficient": {
+        "launch_ticks": 42.50896501206657,
+        "peak_ticks": 240.69769223937692,
+        "delay_ticks": 198.18872722731035,
+        "score": 5.521756041065668e-06,
+        "runner_up": 4.7071791327312034e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "ruler_spacing_min": 109,
+      "ruler_spacing_max": 112,
+      "maximum_near_ruler_offset": 3.7671194106927146,
+      "maximum_far_ruler_offset": 7.645547828248937
+    },
+    {
+      "dt": 0.0078125,
+      "momentum": 0.45,
+      "target": "packet",
+      "separation": 116,
+      "chirp": 0.006,
+      "polarization": 0,
+      "pulse_seed_linear_energy": 0.08925953028016263,
+      "receiver": {
+        "launch_ticks": 43.99555667276371,
+        "peak_ticks": 92.09239405231048,
+        "delay_ticks": 48.09683737954677,
+        "score": 0.00026546957577044906,
+        "runner_up": 5.7436797510284795e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 44.18197852307203,
+        "peak_ticks": 92.2788159026188,
+        "delay_ticks": 48.09683737954677,
+        "score": 0.00026607016984678505,
+        "runner_up": 5.680769972694758e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 44.18197852307203,
+        "peak_ticks": 257.0757315751744,
+        "delay_ticks": 212.8937530521024,
+        "score": 1.5260572946728976e-08,
+        "runner_up": 1.3714219511799546e-08,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 43.99555667276371,
+        "peak_ticks": 302.0033974994797,
+        "delay_ticks": 258.007840826716,
+        "score": 1.6366177776093704e-05,
+        "runner_up": 1.0369642751079062e-05,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 43.99555667276371,
+        "peak_ticks": 302.0033974994797,
+        "delay_ticks": 258.007840826716,
+        "score": 1.6366177776093704e-05,
+        "runner_up": 1.0369642751079062e-05,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "averaged_receiver_characteristic": {
+        "launch_ticks": 43.99555667276371,
+        "peak_ticks": 257.0757315751744,
+        "delay_ticks": 213.0801749024107,
+        "score": 1.5247629663150528e-08,
+        "runner_up": 1.370328546250366e-08,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "lower_direction_coefficient": {
+        "launch_ticks": 43.99555667276371,
+        "peak_ticks": 128.0718111618164,
+        "delay_ticks": 84.0762544890527,
+        "score": 1.6548708647809787e-08,
+        "runner_up": 1.4719484332856163e-08,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "higher_direction_coefficient": {
+        "launch_ticks": 43.99555667276371,
+        "peak_ticks": 256.51646602424944,
+        "delay_ticks": 212.52090935148573,
+        "score": 1.7491209431042955e-08,
+        "runner_up": 1.3809029335959818e-08,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "ruler_spacing_min": 109,
+      "ruler_spacing_max": 112,
+      "maximum_near_ruler_offset": 3.767119423863903,
+      "maximum_far_ruler_offset": 3.7656639659986695
+    }
+  ],
+  "average_refined": [
+    {
+      "dt": 0.00390625,
+      "momentum": 0.45,
+      "target": "grating",
+      "separation": 92,
+      "chirp": 0.006,
+      "polarization": 0,
+      "pulse_seed_linear_energy": 0.08926214012151942,
+      "receiver": {
+        "launch_ticks": 43.97635829373503,
+        "peak_ticks": 92.05220761485214,
+        "delay_ticks": 48.075849321117104,
+        "score": 0.0002663030254086285,
+        "runner_up": 5.738282805283739e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 44.162698794979676,
+        "peak_ticks": 92.23854811609678,
+        "delay_ticks": 48.075849321117104,
+        "score": 0.00026581865474051964,
+        "runner_up": 5.66155989362833e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 44.162698794979676,
+        "peak_ticks": 198.26629332429692,
+        "delay_ticks": 154.10359452931726,
+        "score": 5.990883417374047e-06,
+        "runner_up": 4.9656753170275064e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 43.97635829373503,
+        "peak_ticks": 301.6852715150721,
+        "delay_ticks": 257.70891322133707,
+        "score": 1.6334830639123944e-05,
+        "runner_up": 1.0226134506702673e-05,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 43.97635829373503,
+        "peak_ticks": 301.6852715150721,
+        "delay_ticks": 257.70891322133707,
+        "score": 1.6334830639123944e-05,
+        "runner_up": 1.0226134506702673e-05,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "averaged_receiver_characteristic": {
+        "launch_ticks": 43.97635829373503,
+        "peak_ticks": 198.26629332429692,
+        "delay_ticks": 154.28993503056188,
+        "score": 6.163440201164896e-06,
+        "runner_up": 5.114402191305657e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "lower_direction_coefficient": {
+        "launch_ticks": 43.97635829373503,
+        "peak_ticks": 198.26629332429692,
+        "delay_ticks": 154.28993503056188,
+        "score": 5.4895417462346715e-06,
+        "runner_up": 4.554218386362515e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "higher_direction_coefficient": {
+        "launch_ticks": 43.97635829373503,
+        "peak_ticks": 198.26629332429692,
+        "delay_ticks": 154.28993503056188,
+        "score": 6.837342250119374e-06,
+        "runner_up": 5.6745859993216595e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "ruler_spacing_min": 88,
+      "ruler_spacing_max": 89,
+      "maximum_near_ruler_offset": 2.1624407878594525,
+      "maximum_far_ruler_offset": 8.121924651284075
+    },
+    {
+      "dt": 0.00390625,
+      "momentum": 0.45,
+      "target": "grating",
+      "separation": 116,
+      "chirp": 0.006,
+      "polarization": 0,
+      "pulse_seed_linear_energy": 0.08926214012151942,
+      "receiver": {
+        "launch_ticks": 43.97323184009167,
+        "peak_ticks": 92.04566325849697,
+        "delay_ticks": 48.0724314184053,
+        "score": 0.00026355979466127815,
+        "runner_up": 5.68805271323702e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 44.15955909365138,
+        "peak_ticks": 92.23199051205668,
+        "delay_ticks": 48.0724314184053,
+        "score": 0.0002641274977692455,
+        "runner_up": 5.62361019993043e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 44.15955909365138,
+        "peak_ticks": 239.80317533134738,
+        "delay_ticks": 195.643616237696,
+        "score": 4.516555960272679e-06,
+        "runner_up": 3.75651564065794e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 43.97323184009167,
+        "peak_ticks": 301.85015076673096,
+        "delay_ticks": 257.8769189266393,
+        "score": 1.6440160575009583e-05,
+        "runner_up": 1.0486044948552886e-05,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 43.97323184009167,
+        "peak_ticks": 301.85015076673096,
+        "delay_ticks": 257.8769189266393,
+        "score": 1.6440160575009583e-05,
+        "runner_up": 1.0486044948552886e-05,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "averaged_receiver_characteristic": {
+        "launch_ticks": 43.97323184009167,
+        "peak_ticks": 239.61684807778767,
+        "delay_ticks": 195.643616237696,
+        "score": 4.655953858686077e-06,
+        "runner_up": 3.864169234033463e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "lower_direction_coefficient": {
+        "launch_ticks": 43.97323184009167,
+        "peak_ticks": 239.61684807778767,
+        "delay_ticks": 195.643616237696,
+        "score": 4.147752824450123e-06,
+        "runner_up": 3.4423265716221093e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "higher_direction_coefficient": {
+        "launch_ticks": 43.97323184009167,
+        "peak_ticks": 239.61684807778767,
+        "delay_ticks": 195.643616237696,
+        "score": 5.164157901062881e-06,
+        "runner_up": 4.286011926730986e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "ruler_spacing_min": 109,
+      "ruler_spacing_max": 112,
+      "maximum_near_ruler_offset": 3.7603262305735825,
+      "maximum_far_ruler_offset": 7.614086372532256
+    },
+    {
+      "dt": 0.00390625,
+      "momentum": 0.45,
+      "target": "none",
+      "separation": 116,
+      "chirp": 0.006,
+      "polarization": 0,
+      "pulse_seed_linear_energy": 0.08926214012151942,
+      "receiver": {
+        "launch_ticks": 44.51372719290703,
+        "peak_ticks": 92.56620257269788,
+        "delay_ticks": 48.05247537979085,
+        "score": 0.00023640690075824784,
+        "runner_up": 5.056710297382793e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 44.327477288334194,
+        "peak_ticks": 92.37995266812504,
+        "delay_ticks": 48.05247537979085,
+        "score": 0.0002562804659065972,
+        "runner_up": 5.451455828899707e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 44.327477288334194,
+        "peak_ticks": 130.00243339183726,
+        "delay_ticks": 85.67495610350306,
+        "score": 1.3423109040376384e-08,
+        "runner_up": 1.2353295334599214e-08,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 44.51372719290703,
+        "peak_ticks": 301.72484540798905,
+        "delay_ticks": 257.211118215082,
+        "score": 1.6872455484482163e-05,
+        "runner_up": 1.057029592023545e-05,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 44.51372719290703,
+        "peak_ticks": 301.72484540798905,
+        "delay_ticks": 257.211118215082,
+        "score": 1.6872455484482163e-05,
+        "runner_up": 1.057029592023545e-05,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "averaged_receiver_characteristic": {
+        "launch_ticks": 44.51372719290703,
+        "peak_ticks": 130.37493320098292,
+        "delay_ticks": 85.8612060080759,
+        "score": 1.3272614879040116e-08,
+        "runner_up": 1.2391486824873686e-08,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "lower_direction_coefficient": {
+        "launch_ticks": 44.51372719290703,
+        "peak_ticks": 128.88493396440026,
+        "delay_ticks": 84.37120677149323,
+        "score": 1.6888528692480746e-08,
+        "runner_up": 1.556750696107442e-08,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "higher_direction_coefficient": {
+        "launch_ticks": 44.51372719290703,
+        "peak_ticks": 128.88493396440026,
+        "delay_ticks": 84.37120677149323,
+        "score": 1.2696445978052126e-08,
+        "runner_up": 1.1061656193009222e-08,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "ruler_spacing_min": 96,
+      "ruler_spacing_max": 110,
+      "maximum_near_ruler_offset": 3.7603262336397734,
+      "maximum_far_ruler_offset": null
+    },
+    {
+      "dt": 0.00390625,
+      "momentum": 0,
+      "target": "grating",
+      "separation": 116,
+      "chirp": 0.006,
+      "polarization": 0,
+      "pulse_seed_linear_energy": 0.08926214012151942,
+      "receiver": {
+        "launch_ticks": 40.57575359457297,
+        "peak_ticks": 88.63090877339903,
+        "delay_ticks": 48.055155178826055,
+        "score": 0.00010546199409903857,
+        "runner_up": 1.8036000335179894e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 40.94972367378563,
+        "peak_ticks": 89.00487885261168,
+        "delay_ticks": 48.055155178826055,
+        "score": 9.704553801379248e-05,
+        "runner_up": 1.6573137202855551e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 40.94972367378563,
+        "peak_ticks": 240.64974597334293,
+        "delay_ticks": 199.7000222995573,
+        "score": 4.506288970207153e-06,
+        "runner_up": 3.7199173205231838e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 40.57575359457297,
+        "peak_ticks": 305.15958463752577,
+        "delay_ticks": 264.5838310429528,
+        "score": 9.407760453894965e-05,
+        "runner_up": 5.410788105169183e-05,
+        "at_earliest_lag": false,
+        "at_latest_lag": true
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 40.57575359457297,
+        "peak_ticks": 305.15958463752577,
+        "delay_ticks": 264.5838310429528,
+        "score": 9.407760453894965e-05,
+        "runner_up": 5.410788105169183e-05,
+        "at_earliest_lag": false,
+        "at_latest_lag": true
+      },
+      "averaged_receiver_characteristic": {
+        "launch_ticks": 40.57575359457297,
+        "peak_ticks": 240.83673101294926,
+        "delay_ticks": 200.26097741837629,
+        "score": 4.287673830208434e-06,
+        "runner_up": 3.5164143472043996e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "lower_direction_coefficient": {
+        "launch_ticks": 40.57575359457297,
+        "peak_ticks": 240.83673101294926,
+        "delay_ticks": 200.26097741837629,
+        "score": 3.852706085997818e-06,
+        "runner_up": 3.1592954860532567e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "higher_direction_coefficient": {
+        "launch_ticks": 40.57575359457297,
+        "peak_ticks": 240.83673101294926,
+        "delay_ticks": 200.26097741837629,
+        "score": 4.7226574856240926e-06,
+        "runner_up": 3.8735572435553695e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "ruler_spacing_min": 110,
+      "ruler_spacing_max": 112,
+      "maximum_near_ruler_offset": 2.9996460472528383,
+      "maximum_far_ruler_offset": 3.0003717988566905
+    },
+    {
+      "dt": 0.00390625,
+      "momentum": 0,
+      "target": "none",
+      "separation": 116,
+      "chirp": 0.006,
+      "polarization": 0,
+      "pulse_seed_linear_energy": 0.08926214012151942,
+      "receiver": {
+        "launch_ticks": 40.561036247062795,
+        "peak_ticks": 88.59876120326159,
+        "delay_ticks": 48.037724956198794,
+        "score": 0.00010634837585004953,
+        "runner_up": 1.1230940296337515e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 40.934870682519595,
+        "peak_ticks": 88.97259563871839,
+        "delay_ticks": 48.037724956198794,
+        "score": 9.786493999947761e-05,
+        "runner_up": 1.0967622448111245e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 40.934870682519595,
+        "peak_ticks": 133.83272789353438,
+        "delay_ticks": 92.89785721101478,
+        "score": 9.333496789820887e-09,
+        "runner_up": 7.657605341184054e-09,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 40.561036247062795,
+        "peak_ticks": 305.04889933274876,
+        "delay_ticks": 264.48786308568594,
+        "score": 9.379940716582189e-05,
+        "runner_up": 5.401572370276885e-05,
+        "at_earliest_lag": false,
+        "at_latest_lag": true
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 40.561036247062795,
+        "peak_ticks": 305.04889933274876,
+        "delay_ticks": 264.48786308568594,
+        "score": 9.379940716582189e-05,
+        "runner_up": 5.401572370276885e-05,
+        "at_earliest_lag": false,
+        "at_latest_lag": true
+      },
+      "averaged_receiver_characteristic": {
+        "launch_ticks": 40.561036247062795,
+        "peak_ticks": 132.52430736943558,
+        "delay_ticks": 91.96327112237279,
+        "score": 8.953379619363902e-09,
+        "runner_up": 7.372794388446711e-09,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "lower_direction_coefficient": {
+        "launch_ticks": 40.561036247062795,
+        "peak_ticks": 131.02896962760838,
+        "delay_ticks": 90.46793338054559,
+        "score": 9.242920340762896e-09,
+        "runner_up": 7.782221918495662e-09,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "higher_direction_coefficient": {
+        "launch_ticks": 40.561036247062795,
+        "peak_ticks": 133.08505902262078,
+        "delay_ticks": 92.524022775558,
+        "score": 9.077625175639999e-09,
+        "runner_up": 7.484764991405263e-09,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "ruler_spacing_min": 110,
+      "ruler_spacing_max": 111,
+      "maximum_near_ruler_offset": 2.9996460526110695,
+      "maximum_far_ruler_offset": null
+    },
+    {
+      "dt": 0.00390625,
+      "momentum": -0.45,
+      "target": "grating",
+      "separation": 116,
+      "chirp": 0.006,
+      "polarization": 0,
+      "pulse_seed_linear_energy": 0.08926214012151942,
+      "receiver": {
+        "launch_ticks": 37.74902885383989,
+        "peak_ticks": 85.77625863323024,
+        "delay_ticks": 48.02722977939035,
+        "score": 3.327735264137113e-05,
+        "runner_up": 1.6750158320664585e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 37.74902885383989,
+        "peak_ticks": 85.77625863323024,
+        "delay_ticks": 48.02722977939035,
+        "score": 3.213575625657794e-05,
+        "runner_up": 1.6970773449778023e-06,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 37.74902885383989,
+        "peak_ticks": 241.81803632113275,
+        "delay_ticks": 204.06900746729286,
+        "score": 5.575045458976648e-06,
+        "runner_up": 4.509771859550661e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 37.74902885383989,
+        "peak_ticks": 304.98225291815197,
+        "delay_ticks": 267.2332240643121,
+        "score": 0.0001007161395638003,
+        "runner_up": 5.6325970209166194e-05,
+        "at_earliest_lag": false,
+        "at_latest_lag": true
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 37.74902885383989,
+        "peak_ticks": 304.98225291815197,
+        "delay_ticks": 267.2332240643121,
+        "score": 0.0001007161395638003,
+        "runner_up": 5.6325970209166194e-05,
+        "at_earliest_lag": false,
+        "at_latest_lag": true
+      },
+      "averaged_receiver_characteristic": {
+        "launch_ticks": 37.74902885383989,
+        "peak_ticks": 242.3786654625264,
+        "delay_ticks": 204.62963660868652,
+        "score": 4.904272755652958e-06,
+        "runner_up": 3.9851086802786615e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "lower_direction_coefficient": {
+        "launch_ticks": 37.74902885383989,
+        "peak_ticks": 242.3786654625264,
+        "delay_ticks": 204.62963660868652,
+        "score": 4.348152644594319e-06,
+        "runner_up": 3.5300052240407816e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "higher_direction_coefficient": {
+        "launch_ticks": 37.74902885383989,
+        "peak_ticks": 242.19178908206186,
+        "delay_ticks": 204.44276022822197,
+        "score": 5.460449196563915e-06,
+        "runner_up": 4.41087759325979e-06,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "ruler_spacing_min": 109,
+      "ruler_spacing_max": 124,
+      "maximum_near_ruler_offset": 12.494044304837928,
+      "maximum_far_ruler_offset": 12.49620892828159
+    },
+    {
+      "dt": 0.00390625,
+      "momentum": -0.45,
+      "target": "none",
+      "separation": 116,
+      "chirp": 0.006,
+      "polarization": 0,
+      "pulse_seed_linear_energy": 0.08926214012151942,
+      "receiver": {
+        "launch_ticks": 37.636444875180125,
+        "peak_ticks": 85.70675565635078,
+        "delay_ticks": 48.070310781170654,
+        "score": 3.345843152077974e-05,
+        "runner_up": 1.7651288217446706e-07,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "light": {
+        "launch_ticks": 37.636444875180125,
+        "peak_ticks": 85.70675565635078,
+        "delay_ticks": 48.070310781170654,
+        "score": 3.230900691848066e-05,
+        "runner_up": 1.5316765574931193e-07,
+        "at_earliest_lag": true,
+        "at_latest_lag": false
+      },
+      "backward_light": {
+        "launch_ticks": 37.636444875180125,
+        "peak_ticks": 147.93731302422287,
+        "delay_ticks": 110.30086814904274,
+        "score": 7.543679155245194e-09,
+        "runner_up": 6.790634310731718e-09,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "backward_receiver": {
+        "launch_ticks": 37.636444875180125,
+        "peak_ticks": 303.8863445119742,
+        "delay_ticks": 266.24989963679405,
+        "score": 0.00010810331234245618,
+        "runner_up": 6.877792941999912e-05,
+        "at_earliest_lag": false,
+        "at_latest_lag": true
+      },
+      "backward_receiver_earlier_guard": {
+        "launch_ticks": 37.636444875180125,
+        "peak_ticks": 303.8863445119742,
+        "delay_ticks": 266.24989963679405,
+        "score": 0.00010810331234245618,
+        "runner_up": 6.877792941999912e-05,
+        "at_earliest_lag": false,
+        "at_latest_lag": true
+      },
+      "averaged_receiver_characteristic": {
+        "launch_ticks": 37.636444875180125,
+        "peak_ticks": 148.68258916036504,
+        "delay_ticks": 111.04614428518491,
+        "score": 6.7260755470194e-09,
+        "runner_up": 6.065829196773639e-09,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "lower_direction_coefficient": {
+        "launch_ticks": 37.636444875180125,
+        "peak_ticks": 149.80050336457833,
+        "delay_ticks": 112.1640584893982,
+        "score": 5.6896102476532735e-09,
+        "runner_up": 5.098547669742368e-09,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "higher_direction_coefficient": {
+        "launch_ticks": 37.636444875180125,
+        "peak_ticks": 147.7509939901873,
+        "delay_ticks": 110.11454911500718,
+        "score": 7.775511926873071e-09,
+        "runner_up": 7.053001114571598e-09,
+        "at_earliest_lag": false,
+        "at_latest_lag": false
+      },
+      "ruler_spacing_min": 109,
+      "ruler_spacing_max": 132,
+      "maximum_near_ruler_offset": 3.768135068430638,
+      "maximum_far_ruler_offset": null
+    }
+  ]
+}
