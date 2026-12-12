@@ -1,0 +1,10 @@
+name = "LeanLorentzInvariance"
+defaultTargets = ["LeanLorentz"]
+
+[[lean_lib]]
+name = "LeanLorentz"
+
+[[require]]
+name = "C19FieldSectors"
+git = "https://github.com/gpartin/C19FieldSectors.git"
+rev = "04d1a57326b30c368095cc8e95f18757ae48890e"
