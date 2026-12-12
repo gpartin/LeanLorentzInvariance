@@ -22,6 +22,8 @@ lake env lean checks/Stage4.lean
 lake env lean checks/Stage5.lean
 lake env lean checks/Stage6.lean
 python experiments/verify_stage6.py
+lake env lean checks/Stage7.lean
+python experiments/verify_stage7.py
 ```
 
 ## Stage 1
@@ -79,3 +81,11 @@ consistent round-trip speeds at rest, with motion reversal, and on the
 axis and diagonal. Separate signal records check clock rates and Doppler
 shifts. Lean checks the ranging and phase identities. See
 [the measurements and scope](docs/Stage6.md).
+
+## Stage 7
+
+The cumulative certificate gives a uniform free-wave bound across
+admitted rotations and boosts. Exact in-band directional and
+centered-phase boost obstructions delimit the result. The final audit
+traces the action, proof and live measurements back through all seven
+stages. See [the certificate and top-down audit](docs/Stage7.md).

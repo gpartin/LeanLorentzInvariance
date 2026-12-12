@@ -5,3 +5,5 @@ import LeanLorentz.FiniteLatticeDiagnostics
 import LeanLorentz.PacketSectorReadouts
 import LeanLorentz.AlignedInteraction
 import LeanLorentz.MovingClock
+import LeanLorentz.Certificate
+import LeanLorentz.Obstructions
