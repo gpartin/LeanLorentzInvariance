@@ -19,6 +19,7 @@ lake env lean checks/Stage1.lean
 lake env lean checks/Stage2.lean
 lake env lean checks/Stage3.lean
 lake env lean checks/Stage4.lean
+lake env lean checks/Stage5.lean
 ```
 
 ## Stage 1
@@ -58,3 +59,11 @@ rotated or boosted charts. It uses the C19FieldSectors Maxwell launch and
 the free Dirac readout with native mass 19. Both charts must keep the wave
 momenta and timestep in the tested band. See [the first milestone and its
 boundaries](docs/Stage4.md).
+
+## Stage 5
+
+The full V3.7 interaction can generate a vacuum-aligned Ψ component from
+transverse light and matter inputs. Lean derives the leading term from the
+action. Live controls distinguish this response from a forced launch,
+ordinary rotation of the local comparison direction, and an isolated
+wave. See [the interaction result](docs/Stage5.md).
