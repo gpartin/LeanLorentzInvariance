@@ -3,3 +3,4 @@ import LeanLorentz.VacuumFourierBasis
 import LeanLorentz.VacuumSectorChecks
 import LeanLorentz.FiniteLatticeDiagnostics
 import LeanLorentz.PacketSectorReadouts
+import LeanLorentz.AlignedInteraction

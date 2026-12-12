@@ -1,0 +1,151 @@
+{
+  "duration_native": 4,
+  "axial_cells": 128,
+  "wavelengths": [
+    32,
+    64
+  ],
+  "full_c19_axial_rms_mismatch": 4.956744710814548e-14,
+  "matched_frame_controls": [
+    {
+      "rapidity": 0.0,
+      "k_matter": 0.19634954084936207,
+      "k_light": 0.09817477042468103,
+      "central_normal_force": 0.00048542449507628393,
+      "central_normal_peak": 2.2555725458426147e-06
+    },
+    {
+      "rapidity": 0.02,
+      "k_matter": 0.3061629491686186,
+      "k_light": 0.1001580323440787,
+      "central_normal_force": 0.0011631210013019451,
+      "central_normal_peak": 5.403838384126309e-06
+    },
+    {
+      "rapidity": -0.02,
+      "k_matter": 0.08661467496447413,
+      "k_light": 0.09623077972246763,
+      "central_normal_force": 9.56559564268637e-05,
+      "central_normal_peak": 4.444920797243007e-07
+    }
+  ],
+  "runs": [
+    {
+      "dt": 0.00390625,
+      "matter": 0.1,
+      "light": 0.2,
+      "control": "parallel",
+      "initial_normal_force_rms": 0.00024271224753814175,
+      "initial_formula_error": 5.196201773442131e-19,
+      "maximum_normal_rms": 2.692354927610323e-05,
+      "initial_overlap_rms": 0.01,
+      "previous_overlap_rms": 0.009999999999999998,
+      "first_step_overlap_rms": 0.010000062567710466,
+      "maximum_overlap_rms": 0.010267711866182756
+    },
+    {
+      "dt": 0.001953125,
+      "matter": 0.1,
+      "light": 0.2,
+      "control": "parallel",
+      "initial_normal_force_rms": 0.00024271224753814175,
+      "initial_formula_error": 5.196201773442131e-19,
+      "maximum_normal_rms": 2.6900235399838094e-05,
+      "initial_overlap_rms": 0.01,
+      "previous_overlap_rms": 0.01,
+      "first_step_overlap_rms": 0.01000001567367149,
+      "maximum_overlap_rms": 0.010267700114391286
+    },
+    {
+      "dt": 0.001953125,
+      "matter": 0.1,
+      "light": 0.1,
+      "control": "parallel",
+      "initial_normal_force_rms": 0.00012135612376907087,
+      "initial_formula_error": 2.5981008867210653e-19,
+      "maximum_normal_rms": 1.345476599777279e-05,
+      "initial_overlap_rms": 0.005,
+      "previous_overlap_rms": 0.005,
+      "first_step_overlap_rms": 0.005000008337169559,
+      "maximum_overlap_rms": 0.005133936179507746
+    },
+    {
+      "dt": 0.001953125,
+      "matter": 0.05,
+      "light": 0.2,
+      "control": "parallel",
+      "initial_normal_force_rms": 0.00012135612376907087,
+      "initial_formula_error": 2.5981008867210653e-19,
+      "maximum_normal_rms": 1.2045135523558561e-05,
+      "initial_overlap_rms": 0.005,
+      "previous_overlap_rms": 0.005,
+      "first_step_overlap_rms": 0.005000008051338642,
+      "maximum_overlap_rms": 0.005137710944367227
+    },
+    {
+      "dt": 0.001953125,
+      "matter": 0.1,
+      "light": 0,
+      "control": "parallel",
+      "initial_normal_force_rms": 0.0,
+      "initial_formula_error": 0.0,
+      "maximum_normal_rms": 0.0,
+      "initial_overlap_rms": 0.0,
+      "previous_overlap_rms": 0.0,
+      "first_step_overlap_rms": 0.0,
+      "maximum_overlap_rms": 0.0
+    },
+    {
+      "dt": 0.001953125,
+      "matter": 0,
+      "light": 0.2,
+      "control": "parallel",
+      "initial_normal_force_rms": 0.0,
+      "initial_formula_error": 0.0,
+      "maximum_normal_rms": 0.0,
+      "initial_overlap_rms": 0.0,
+      "previous_overlap_rms": 0.0,
+      "first_step_overlap_rms": 0.0,
+      "maximum_overlap_rms": 0.0
+    },
+    {
+      "dt": 0.001953125,
+      "matter": 0.1,
+      "light": 0.2,
+      "control": "orthogonal",
+      "initial_normal_force_rms": 0.0,
+      "initial_formula_error": null,
+      "maximum_normal_rms": 0.0,
+      "initial_overlap_rms": 0.0,
+      "previous_overlap_rms": 0.0,
+      "first_step_overlap_rms": 0.0,
+      "maximum_overlap_rms": 0.0
+    },
+    {
+      "dt": 0.001953125,
+      "matter": 0.1,
+      "light": 0.2,
+      "control": "local_transverse",
+      "initial_normal_force_rms": 0.19026510791128817,
+      "initial_formula_error": null,
+      "maximum_normal_rms": 0.0005512558713845556,
+      "initial_overlap_rms": 7.22744977254532e-19,
+      "previous_overlap_rms": 1.2966184920005182e-18,
+      "first_step_overlap_rms": 4.886117405612893e-07,
+      "maximum_overlap_rms": 0.01273963655942527
+    },
+    {
+      "dt": 0.00390625,
+      "matter": 0.1,
+      "light": 0.2,
+      "control": "local_transverse",
+      "initial_normal_force_rms": 0.19026510791128817,
+      "initial_formula_error": null,
+      "maximum_normal_rms": 0.0005512564342671844,
+      "initial_overlap_rms": 7.22744977254532e-19,
+      "previous_overlap_rms": 1.241134228938629e-18,
+      "first_step_overlap_rms": 1.953462707457754e-06,
+      "maximum_overlap_rms": 0.012742507986285727
+    }
+  ]
+}
