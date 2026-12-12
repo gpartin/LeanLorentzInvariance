@@ -24,6 +24,12 @@ weight two and twelve directed edge neighbors of weight one.
 - [Pinned C19FieldSectors centered variation](https://github.com/gpartin/C19FieldSectors/blob/04d1a57326b30c368095cc8e95f18757ae48890e/LeanEinstein/Stage1/Equations.lean)
 - [Pinned LeanDiracDerivation action](https://github.com/gpartin/LeanDiracDerivation/blob/b9a928a71746a23a154c91f3211110e12fe18a22/LeanDirac/SubstrateAction.lean)
 
+The historical LeanEinstein branch and commit recorded in the framework
+lock no longer resolve on GitHub. The reviewed build uses the two
+immutable repository pins above. The local framework specification and
+lock match the recorded hashes, and the complete canonical action is
+explicit in this repository's [Stage 1 module](../LeanLorentz/CanonicalAction.lean).
+
 ## Review checks
 
 The two action equality statements quantify over the full state and velocity
