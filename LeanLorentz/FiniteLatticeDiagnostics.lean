@@ -1,4 +1,5 @@
 import LeanLorentz.VacuumSectorChecks
+import Mathlib.Data.Fin.Tuple.Reflection
 
 /-! # Quantitative spatial and temporal defects of the V3.7 vacuum spectrum -/
 
@@ -9,7 +10,6 @@ open BigOperators
 
 def momentumNormSq (k : LeanDirac.LatticeMomentum) : ℝ := k 0^2 + k 1^2 + k 2^2
 
-set_option maxHeartbeats 1800000 in
 /-- The exact stencil expressed in the three Cartesian cosines. -/
 theorem transport_cartesian (k : LeanDirac.LatticeMomentum) :
     LeanDirac.c19TransportSymbol k =
@@ -17,9 +17,8 @@ theorem transport_cartesian (k : LeanDirac.LatticeMomentum) :
         Real.cos (k 0) * Real.cos (k 1) + Real.cos (k 0) * Real.cos (k 2) +
         Real.cos (k 1) * Real.cos (k 2)) := by
   simp only [LeanDirac.c19TransportSymbol, LeanDirac.c19Character,
-    LeanDirac.normSq_one_sub_exp_I]
-  norm_num [LeanDirac.c19Weight, LeanDirac.c19PhaseAngle, LeanDirac.c19Coord,
-    Fin.sum_univ_succ, Real.cos_add, Real.cos_sub, Real.cos_neg]
+    LeanDirac.normSq_one_sub_exp_I, LeanDirac.c19PhaseAngle, Fin.sum_univ_ofNat]
+  norm_num [LeanDirac.c19Weight, LeanDirac.c19Coord, Real.cos_add, Real.cos_sub, Real.cos_neg]
   ring
 
 def obliqueWitness : LeanDirac.LatticeMomentum :=
@@ -42,18 +41,16 @@ theorem finite_spacing_direction_defect :
   · rw [transport_cartesian]
     norm_num [obliqueWitness, Matrix.cons_val_two, hc, Real.cos_pi_div_three]
 
-set_option maxHeartbeats 1800000 in
 /-- The second moment is isotropic and the fourth moment is also isotropic.
 This identity controls the angular dependence of the first spatial correction. -/
 theorem c19_fourth_moment (k : LeanDirac.LatticeMomentum) :
     (∑ n : LeanDirac.C19Neighbor,
         LeanDirac.c19Weight n * LeanDirac.c19PhaseAngle k n ^ 4) =
       12 * momentumNormSq k ^ 2 := by
-  norm_num [LeanDirac.c19Weight, LeanDirac.c19PhaseAngle, LeanDirac.c19Coord,
-    Fin.sum_univ_succ, momentumNormSq]
+  simp only [LeanDirac.c19PhaseAngle, Fin.sum_univ_ofNat]
+  norm_num [LeanDirac.c19Weight, LeanDirac.c19Coord, momentumNormSq]
   ring
 
-set_option maxHeartbeats 1800000 in
 /-- At equal length, the sixth bond moment does distinguish an axis and
 a face diagonal. The shared fourth moment therefore does not imply exact
 rotational symmetry. -/
@@ -68,9 +65,9 @@ theorem c19_sixth_moment_axis_face (q : ℝ) :
   have h6 : (Real.sqrt 2)^6 = 8 := by
     rw [show (Real.sqrt 2)^6 = ((Real.sqrt 2)^2)^3 by ring, h]
     norm_num
+  simp only [LeanDirac.c19PhaseAngle, Fin.sum_univ_ofNat]
   refine ⟨?_, ?_, ?_⟩ <;>
-    norm_num [axialMomentum, momentumNormSq, LeanDirac.c19Weight,
-      LeanDirac.c19PhaseAngle, LeanDirac.c19Coord, Fin.sum_univ_succ] <;>
+    norm_num [axialMomentum, momentumNormSq, LeanDirac.c19Weight, LeanDirac.c19Coord] <;>
     ring_nf <;> simp [h, h6] <;> ring
 
 /-- The two propagating branches have a common leading coefficient of 12
@@ -116,8 +113,10 @@ theorem centered_phase_rate_derivatives (dt θ : ℝ) :
   unfold squaredFrequencyOfPhase squaredPhaseRate
   constructor
   · convert (((hasDerivAt_const θ (1 : ℝ)).fun_sub (Real.hasDerivAt_cos θ)).const_mul 2).div_const
-        (dt^2) using 1 <;> simp
-  · convert (hasDerivAt_pow 2 θ).div_const (dt^2) using 1 <;> norm_num
+        (dt^2) using 1
+    simp
+  · convert (hasDerivAt_pow 2 θ).div_const (dt^2) using 1
+    norm_num
 
 theorem approved_step_massive_rest_phase :
     squaredFrequencyOfPhase (1/19) (Real.pi/3) = chi0^2 := by

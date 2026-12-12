@@ -89,3 +89,7 @@ admitted rotations and boosts. Exact in-band directional and
 centered-phase boost obstructions delimit the result. The final audit
 traces the action, proof and live measurements back through all seven
 stages. See [the certificate and top-down audit](docs/Stage7.md).
+
+The [refined free-wave certificate](docs/Stage7FreeWaveBounds.md) gives
+a uniform directional error, sharper phase bounds for light and matter,
+and a constructive momentum band for whole-packet boosts.

@@ -55,6 +55,12 @@ coefficient sum and bounded native observation time. The component
 errors must tend to zero separately. A fixed nonzero boost of a massive
 rest mode eventually leaves a shrinking momentum cube.
 
+The [refined free-wave certificate](Stage7FreeWaveBounds.md) gives
+branch-specific phase errors, a sixth-order direction bound for the
+actual centered frequencies, and a constructive boost condition for
+entire packets. It includes a light-packet reference boost of
+`0.6 c` for input momentum radius at most `1/8`.
+
 The continuous phase expression supplies the interpolation for these
 finite plane sums. Each chart follows the actual centered linear update
 at native space and time samples. The interpolation theorem applies to

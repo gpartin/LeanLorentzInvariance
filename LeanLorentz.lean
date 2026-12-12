@@ -6,4 +6,6 @@ import LeanLorentz.PacketSectorReadouts
 import LeanLorentz.AlignedInteraction
 import LeanLorentz.MovingClock
 import LeanLorentz.Certificate
+import LeanLorentz.FreeWavePhase
+import LeanLorentz.FreeBoostBand
 import LeanLorentz.Obstructions

@@ -1,4 +1,6 @@
 import LeanLorentz.Certificate
+import LeanLorentz.FreeWavePhase
+import LeanLorentz.FreeBoostBand
 import LeanLorentz.Obstructions
 import LeanLorentz.MovingClock
 import Lean.Util.CollectAxioms
@@ -29,6 +31,21 @@ example : ¬ ∃ rest ∈ Set.Icc 0 Real.pi,
   · rw [hmomentum]
     nlinarith [Real.pi_gt_three, sq_nonneg (Real.pi - 3)]
 
+example : freeFrequencyEnvelope .light (1/400) (3/20) = 27/8000 := by
+  norm_num [freeFrequencyEnvelope]
+
+example : freeFrequencyEnvelope .matter (1/400) (3/20) = 17/7600 := by
+  norm_num [freeFrequencyEnvelope, max_def]
+
+example {I : Type*} (a : PacketChart I .light) (axis : Fin 3)
+    (h : a.radius ≤ 1/8) :
+    ∃ b : PacketChart I .light, b.radius = 1/2 ∧ b.dt = 1/40 ∧
+      ∀ i, observedMomentum .light (b.k i) =
+        nativeContinuumBoost axis (Real.log 2) (observedMomentum .light (a.k i)) :=
+  log_two_light_packet_boost a axis h
+
+example : Real.tanh (Real.log 2) = 3/5 := log_two_reference_speed
+
 open Lean in
 run_cmd do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
@@ -37,6 +54,12 @@ run_cmd do
     ``uniform_frequency_bound_tendsto_zero, ``packet_chart_frequency_budget,
     ``axial_rest_boost_band_iff, ``nonzero_boosted_matter_charts,
     ``frame_path_preserves_interval, ``free_packet_frame_certificate,
+    ``transport_quartic_bounds, ``transport_equal_wavelength_bound,
+    ``centered_equal_wavelength_bound, ``centered_chart_squared_bounds,
+    ``light_chart_frequency_cubic, ``matter_chart_frequency_envelope,
+    ``free_wave_frame_refinement, ``boosted_wave_momentum_radius,
+    ``boosted_wave_momentum_matches_shell, ``construct_axially_boosted_free_chart,
+    ``log_two_light_packet_boost, ``log_two_reference_speed,
     ``in_band_direction_obstruction, ``centered_aligned_rest_obstruction,
     ``aligned_centered_interaction, ``director_clock_no_transverse_emission,
     ``fringe_range_holdout_residual, ``opposite_doppler_factors] do
