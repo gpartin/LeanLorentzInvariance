@@ -18,6 +18,7 @@ lake build
 lake env lean checks/Stage1.lean
 lake env lean checks/Stage2.lean
 lake env lean checks/Stage3.lean
+lake env lean checks/Stage4.lean
 ```
 
 ## Stage 1
@@ -48,3 +49,12 @@ separately. Equal-magnitude waves can distinguish directions at finite
 spacing. The aligned Ψ mode also gives an obstruction to ordinary Lorentz
 boosts on the entire raw vacuum spectrum. See [the diagnostics and their
 scope](docs/Stage3.md).
+
+## Stage 4
+
+The packet comparison evolves finite vacuum superpositions on the centered
+grid and bounds the difference between reconstructed native readouts in
+rotated or boosted charts. It uses the C19FieldSectors Maxwell launch and
+the free Dirac readout with native mass 19. Both charts must keep the wave
+momenta and timestep in the tested band. See [the first milestone and its
+boundaries](docs/Stage4.md).
