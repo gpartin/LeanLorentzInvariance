@@ -1,0 +1,582 @@
+{
+  "validated": {
+    "axis": {
+      "dt": 0.0078125,
+      "orientation": "axis",
+      "trials": [
+        {
+          "momentum": 0,
+          "incoming": [
+            {
+              "optical_cycles_per_observer_cycle": 0.08119019180542683,
+              "instantaneous_fit_cycles_per_observer_cycle": 0.08128633982266276,
+              "direct_optical_cycles_per_observer_cycle": 0.08148132401556128,
+              "optical_cycles_per_reference_cycle": 0.08110422031413314,
+              "local_wave_cycles_per_fringe": 0.8559503991552665,
+              "fringes_per_reference_cycle": -4.931343114111085e-07,
+              "observer_cycles_per_reference_cycle": 0.9989411091343031,
+              "doppler_ratio": 1.0,
+              "direct_doppler_ratio": 1.0,
+              "native_velocity_fraction": -5.204396381034457e-06,
+              "clock_ratio": 1.0,
+              "reference_doppler": 1.000005204409924,
+              "reference_clock_ratio": 0.999999999986457
+            },
+            {
+              "optical_cycles_per_observer_cycle": 0.08119019180542687,
+              "instantaneous_fit_cycles_per_observer_cycle": 0.08128633982265711,
+              "direct_optical_cycles_per_observer_cycle": 0.08148132401556063,
+              "optical_cycles_per_reference_cycle": 0.08110422031413321,
+              "local_wave_cycles_per_fringe": -0.855950399155297,
+              "fringes_per_reference_cycle": 4.931343111036795e-07,
+              "observer_cycles_per_reference_cycle": 0.9989411091343033,
+              "doppler_ratio": 1.0,
+              "direct_doppler_ratio": 1.0,
+              "native_velocity_fraction": -5.204396377790122e-06,
+              "clock_ratio": 1.0,
+              "reference_doppler": 1.0000052044099208,
+              "reference_clock_ratio": 0.999999999986457
+            }
+          ],
+          "fringes_resolved": true,
+          "maximum_fringe_valley_ratio": 0.0022790146777078224,
+          "opposite_doppler_product": 1.0
+        },
+        {
+          "momentum": 0.45,
+          "incoming": [
+            {
+              "optical_cycles_per_observer_cycle": 0.07484194833924906,
+              "instantaneous_fit_cycles_per_observer_cycle": 0.0739797991940579,
+              "direct_optical_cycles_per_observer_cycle": 0.07526378318145222,
+              "optical_cycles_per_reference_cycle": 0.07452410276560034,
+              "local_wave_cycles_per_fringe": 0.85657457442656,
+              "fringes_per_reference_cycle": 0.007591090373373,
+              "observer_cycles_per_reference_cycle": 0.9957531092091775,
+              "doppler_ratio": 0.9218102171578632,
+              "direct_doppler_ratio": 0.9236936695711813,
+              "native_velocity_fraction": 0.0801141643424449,
+              "clock_ratio": 0.9968086207525403,
+              "reference_doppler": 0.9228521644863497,
+              "reference_clock_ratio": 0.9967856944557901
+            },
+            {
+              "optical_cycles_per_observer_cycle": 0.08806650163912659,
+              "instantaneous_fit_cycles_per_observer_cycle": 0.0882304522881763,
+              "direct_optical_cycles_per_observer_cycle": 0.08820865435836399,
+              "optical_cycles_per_reference_cycle": 0.08769253542280632,
+              "local_wave_cycles_per_fringe": -0.856828673946973,
+              "fringes_per_reference_cycle": 0.007584181430838293,
+              "observer_cycles_per_reference_cycle": 0.9957535927695578,
+              "doppler_ratio": 1.084693848860203,
+              "direct_doppler_ratio": 1.0825628501264735,
+              "native_velocity_fraction": -0.08004124936838815,
+              "clock_ratio": 0.9968091048255008,
+              "reference_doppler": 1.0835176592934703,
+              "reference_clock_ratio": 0.9967915521309094
+            }
+          ],
+          "fringes_resolved": true,
+          "maximum_fringe_valley_ratio": 0.002487110019696383,
+          "opposite_doppler_product": 0.999881872367622
+        },
+        {
+          "momentum": -0.45,
+          "incoming": [
+            {
+              "optical_cycles_per_observer_cycle": 0.08806650163912728,
+              "instantaneous_fit_cycles_per_observer_cycle": 0.0882304522881774,
+              "direct_optical_cycles_per_observer_cycle": 0.08820865435836486,
+              "optical_cycles_per_reference_cycle": 0.08769253542280699,
+              "local_wave_cycles_per_fringe": 0.8568286739470005,
+              "fringes_per_reference_cycle": -0.0075841814308383205,
+              "observer_cycles_per_reference_cycle": 0.9957535927695577,
+              "doppler_ratio": 1.084693848860212,
+              "direct_doppler_ratio": 1.0825628501264755,
+              "native_velocity_fraction": -0.08004124936838566,
+              "clock_ratio": 0.9968091048255009,
+              "reference_doppler": 1.0835176592934677,
+              "reference_clock_ratio": 0.9967915521309096
+            },
+            {
+              "optical_cycles_per_observer_cycle": 0.07484194833924937,
+              "instantaneous_fit_cycles_per_observer_cycle": 0.07397979919405796,
+              "direct_optical_cycles_per_observer_cycle": 0.07526378318145213,
+              "optical_cycles_per_reference_cycle": 0.07452410276560066,
+              "local_wave_cycles_per_fringe": -0.8565745744265494,
+              "fringes_per_reference_cycle": -0.007591090373372718,
+              "observer_cycles_per_reference_cycle": 0.9957531092091778,
+              "doppler_ratio": 0.9218102171578664,
+              "direct_doppler_ratio": 0.9236936695711876,
+              "native_velocity_fraction": 0.08011416434244471,
+              "clock_ratio": 0.9968086207525404,
+              "reference_doppler": 0.9228521644863499,
+              "reference_clock_ratio": 0.9967856944557901
+            }
+          ],
+          "fringes_resolved": true,
+          "maximum_fringe_valley_ratio": 0.0024893813421162673,
+          "opposite_doppler_product": 0.9998818723676339
+        }
+      ]
+    },
+    "fine": {
+      "dt": 0.00390625,
+      "orientation": "axis",
+      "trials": [
+        {
+          "momentum": 0,
+          "incoming": [
+            {
+              "optical_cycles_per_observer_cycle": 0.08124562567182324,
+              "instantaneous_fit_cycles_per_observer_cycle": 0.08134194905344055,
+              "direct_optical_cycles_per_observer_cycle": 0.08153691279639734,
+              "optical_cycles_per_reference_cycle": 0.08115971657617392,
+              "local_wave_cycles_per_fringe": 0.855962630667811,
+              "fringes_per_reference_cycle": -4.914320498421137e-07,
+              "observer_cycles_per_reference_cycle": 0.9989425999740134,
+              "doppler_ratio": 1.0,
+              "direct_doppler_ratio": 1.0,
+              "native_velocity_fraction": -5.1829588362660695e-06,
+              "clock_ratio": 1.0,
+              "reference_doppler": 1.000005182972268,
+              "reference_clock_ratio": 0.9999999999865684
+            },
+            {
+              "optical_cycles_per_observer_cycle": 0.08124562567182687,
+              "instantaneous_fit_cycles_per_observer_cycle": 0.08134194905346467,
+              "direct_optical_cycles_per_observer_cycle": 0.08153691279639502,
+              "optical_cycles_per_reference_cycle": 0.08115971657617754,
+              "local_wave_cycles_per_fringe": -0.8559626306678287,
+              "fringes_per_reference_cycle": 4.914320493644174e-07,
+              "observer_cycles_per_reference_cycle": 0.9989425999740134,
+              "doppler_ratio": 1.0,
+              "direct_doppler_ratio": 1.0,
+              "native_velocity_fraction": -5.182958831227853e-06,
+              "clock_ratio": 1.0,
+              "reference_doppler": 1.000005182972263,
+              "reference_clock_ratio": 0.9999999999865684
+            }
+          ],
+          "fringes_resolved": true,
+          "maximum_fringe_valley_ratio": 0.002261850613158587,
+          "opposite_doppler_product": 1.0
+        },
+        {
+          "momentum": 0.45,
+          "incoming": [
+            {
+              "optical_cycles_per_observer_cycle": 0.07490385792888961,
+              "instantaneous_fit_cycles_per_observer_cycle": 0.07400137895068147,
+              "direct_optical_cycles_per_observer_cycle": 0.07532631223207512,
+              "optical_cycles_per_reference_cycle": 0.07458615101656164,
+              "local_wave_cycles_per_fringe": 0.8565830291279579,
+              "fringes_per_reference_cycle": 0.0075803574752026665,
+              "observer_cycles_per_reference_cycle": 0.9957584700837186,
+              "doppler_ratio": 0.9219432715239337,
+              "direct_doppler_ratio": 0.9238308104719335,
+              "native_velocity_fraction": 0.07994733101103155,
+              "clock_ratio": 0.9968124996467489,
+              "reference_doppler": 0.9230071324719116,
+              "reference_clock_ratio": 0.9967990892171865
+            },
+            {
+              "optical_cycles_per_observer_cycle": 0.08811366006823393,
+              "instantaneous_fit_cycles_per_observer_cycle": 0.08827724361198068,
+              "direct_optical_cycles_per_observer_cycle": 0.08825564942658945,
+              "optical_cycles_per_reference_cycle": 0.0877400199220482,
+              "local_wave_cycles_per_fringe": -0.8568290030928649,
+              "fringes_per_reference_cycle": 0.007573778934725295,
+              "observer_cycles_per_reference_cycle": 0.9957595660997176,
+              "doppler_ratio": 1.0845342052524638,
+              "direct_doppler_ratio": 1.0824011653098973,
+              "native_velocity_fraction": -0.07987794948715898,
+              "clock_ratio": 0.9968135968229019,
+              "reference_doppler": 1.0833395970797113,
+              "reference_clock_ratio": 0.9968046514667389
+            }
+          ],
+          "fringes_resolved": true,
+          "maximum_fringe_valley_ratio": 0.0024679044081833326,
+          "opposite_doppler_product": 0.9998790132700659
+        },
+        {
+          "momentum": -0.45,
+          "incoming": [
+            {
+              "optical_cycles_per_observer_cycle": 0.08811366006823323,
+              "instantaneous_fit_cycles_per_observer_cycle": 0.08827724361197865,
+              "direct_optical_cycles_per_observer_cycle": 0.08825564942658842,
+              "optical_cycles_per_reference_cycle": 0.08774001992204752,
+              "local_wave_cycles_per_fringe": 0.8568290030928353,
+              "fringes_per_reference_cycle": -0.007573778934725415,
+              "observer_cycles_per_reference_cycle": 0.9957595660997178,
+              "doppler_ratio": 1.0845342052525038,
+              "direct_doppler_ratio": 1.082401165309854,
+              "native_velocity_fraction": -0.07987794948716215,
+              "clock_ratio": 0.9968135968229022,
+              "reference_doppler": 1.0833395970797148,
+              "reference_clock_ratio": 0.9968046514667387
+            },
+            {
+              "optical_cycles_per_observer_cycle": 0.07490385792888384,
+              "instantaneous_fit_cycles_per_observer_cycle": 0.07400137895067864,
+              "direct_optical_cycles_per_observer_cycle": 0.0753263122320745,
+              "optical_cycles_per_reference_cycle": 0.07458615101655594,
+              "local_wave_cycles_per_fringe": -0.856583029128043,
+              "fringes_per_reference_cycle": -0.007580357475203122,
+              "observer_cycles_per_reference_cycle": 0.9957584700837193,
+              "doppler_ratio": 0.9219432715238214,
+              "direct_doppler_ratio": 0.9238308104719523,
+              "native_velocity_fraction": 0.07994733101103443,
+              "clock_ratio": 0.9968124996467496,
+              "reference_doppler": 0.9230071324719088,
+              "reference_clock_ratio": 0.9967990892171863
+            }
+          ],
+          "fringes_resolved": true,
+          "maximum_fringe_valley_ratio": 0.0024701572612866214,
+          "opposite_doppler_product": 0.999879013269981
+        }
+      ]
+    },
+    "diagonal": {
+      "dt": 0.0078125,
+      "orientation": "diagonal",
+      "trials": [
+        {
+          "momentum": 0,
+          "incoming": [
+            {
+              "optical_cycles_per_observer_cycle": 0.08119232087212593,
+              "instantaneous_fit_cycles_per_observer_cycle": 0.08128843586275343,
+              "direct_optical_cycles_per_observer_cycle": 0.08148028685157621,
+              "optical_cycles_per_reference_cycle": 0.08110634502124145,
+              "local_wave_cycles_per_fringe": 0.8558962792708267,
+              "fringes_per_reference_cycle": -2.563897501316254e-07,
+              "observer_cycles_per_reference_cycle": 0.9989410832080016,
+              "doppler_ratio": 1.0,
+              "direct_doppler_ratio": 1.0,
+              "native_velocity_fraction": -2.705621035239152e-06,
+              "clock_ratio": 1.0,
+              "reference_doppler": 1.0000027056246954,
+              "reference_clock_ratio": 0.9999999999963398
+            },
+            {
+              "optical_cycles_per_observer_cycle": 0.08119196482706596,
+              "instantaneous_fit_cycles_per_observer_cycle": 0.0812879727920036,
+              "direct_optical_cycles_per_observer_cycle": 0.081479928011701,
+              "optical_cycles_per_reference_cycle": 0.081105989350684,
+              "local_wave_cycles_per_fringe": -0.8558995852033752,
+              "fringes_per_reference_cycle": -2.35954572102183e-07,
+              "observer_cycles_per_reference_cycle": 0.9989410831771709,
+              "doppler_ratio": 1.0,
+              "direct_doppler_ratio": 1.0,
+              "native_velocity_fraction": 2.4899939203737133e-06,
+              "clock_ratio": 1.0,
+              "reference_doppler": 0.9999975100091797,
+              "reference_clock_ratio": 0.9999999999968999
+            }
+          ],
+          "fringes_resolved": true,
+          "maximum_fringe_valley_ratio": 0.008973255811581284,
+          "opposite_doppler_product": 1.0
+        },
+        {
+          "momentum": 0.45,
+          "incoming": [
+            {
+              "optical_cycles_per_observer_cycle": 0.07484392048430802,
+              "instantaneous_fit_cycles_per_observer_cycle": 0.074046290846206,
+              "direct_optical_cycles_per_observer_cycle": 0.07527228445991714,
+              "optical_cycles_per_reference_cycle": 0.07452601061986205,
+              "local_wave_cycles_per_fringe": 0.8565042822573812,
+              "fringes_per_reference_cycle": 0.007597677459251399,
+              "observer_cycles_per_reference_cycle": 0.9957523624690782,
+              "doppler_ratio": 0.9218103347751774,
+              "direct_doppler_ratio": 0.923809762685697,
+              "native_velocity_fraction": 0.08017651229099321,
+              "clock_ratio": 0.9968078990918232,
+              "reference_doppler": 0.9227942563926806,
+              "reference_clock_ratio": 0.9967806814324063
+            },
+            {
+              "optical_cycles_per_observer_cycle": 0.088072941024288,
+              "instantaneous_fit_cycles_per_observer_cycle": 0.08823772007958859,
+              "direct_optical_cycles_per_observer_cycle": 0.08821812537708267,
+              "optical_cycles_per_reference_cycle": 0.08769893538846128,
+              "local_wave_cycles_per_fringe": -0.8568120689197747,
+              "fringes_per_reference_cycle": 0.007589065104133827,
+              "observer_cycles_per_reference_cycle": 0.9957534554524718,
+              "doppler_ratio": 1.0847494725848563,
+              "direct_doppler_ratio": 1.0826976352312685,
+              "native_velocity_fraction": -0.08008628865402988,
+              "clock_ratio": 0.996808993264587,
+              "reference_doppler": 1.0835667761098842,
+              "reference_clock_ratio": 0.9967879345024313
+            }
+          ],
+          "fringes_resolved": true,
+          "maximum_fringe_valley_ratio": 0.008985026997720358,
+          "opposite_doppler_product": 0.9999332744706435
+        },
+        {
+          "momentum": -0.45,
+          "incoming": [
+            {
+              "optical_cycles_per_observer_cycle": 0.08807330967664741,
+              "instantaneous_fit_cycles_per_observer_cycle": 0.08823801363628996,
+              "direct_optical_cycles_per_observer_cycle": 0.08821833644003357,
+              "optical_cycles_per_reference_cycle": 0.08769928178269548,
+              "local_wave_cycles_per_fringe": 0.8568435980787017,
+              "fringes_per_reference_cycle": -0.007588749828103522,
+              "observer_cycles_per_reference_cycle": 0.9957532205939109,
+              "doppler_ratio": 1.084749256217946,
+              "direct_doppler_ratio": 1.0826954573777008,
+              "native_velocity_fraction": -0.0800823010886493,
+              "clock_ratio": 0.996808758126302,
+              "reference_doppler": 1.0835624274349889,
+              "reference_clock_ratio": 0.9967882548727924
+            },
+            {
+              "optical_cycles_per_observer_cycle": 0.07484137874976281,
+              "instantaneous_fit_cycles_per_observer_cycle": 0.07398061023188249,
+              "direct_optical_cycles_per_observer_cycle": 0.07526877480284747,
+              "optical_cycles_per_reference_cycle": 0.07452347229411621,
+              "local_wave_cycles_per_fringe": -0.8565715545510498,
+              "fringes_per_reference_cycle": -0.007596068746504922,
+              "observer_cycles_per_reference_cycle": 0.9957522638161547,
+              "doppler_ratio": 0.9217830718738051,
+              "direct_doppler_ratio": 0.9237707572844005,
+              "native_velocity_fraction": 0.08016019706262364,
+              "clock_ratio": 0.9968078003650885,
+              "reference_doppler": 0.9228094095038414,
+              "reference_clock_ratio": 0.9967819936209128
+            }
+          ],
+          "fringes_resolved": true,
+          "maximum_fringe_valley_ratio": 0.00896222000948754,
+          "opposite_doppler_product": 0.9999035016094036
+        }
+      ]
+    }
+  },
+  "diagnostics": {
+    "two_pulses_together": {
+      "dt": 0.0078125,
+      "orientation": "axis",
+      "trials": [
+        {
+          "momentum": 0,
+          "incoming": [
+            {
+              "optical_cycles_per_observer_cycle": 0.08105871478860997,
+              "optical_cycles_per_reference_cycle": 0.08097335814021732,
+              "local_wave_cycles_per_fringe": 0.8575535742214476,
+              "fringes_per_reference_cycle": -3.616392186848646e-07,
+              "observer_cycles_per_reference_cycle": 0.9989469823803478,
+              "doppler_ratio": 1.0,
+              "native_velocity_fraction": -3.829963480393516e-06,
+              "clock_ratio": 1.0,
+              "reference_doppler": 1.0000038299708147,
+              "reference_clock_ratio": 0.9999999999926656
+            },
+            {
+              "optical_cycles_per_observer_cycle": 0.08138228542093733,
+              "optical_cycles_per_reference_cycle": 0.08129426496087076,
+              "local_wave_cycles_per_fringe": -0.8492697225884068,
+              "fringes_per_reference_cycle": -8.597631687135155e-07,
+              "observer_cycles_per_reference_cycle": 0.9989184399978833,
+              "doppler_ratio": 1.0,
+              "native_velocity_fraction": 8.981824586722186e-06,
+              "clock_ratio": 1.0,
+              "reference_doppler": 0.9999910182157495,
+              "reference_clock_ratio": 0.9999999999596634
+            }
+          ],
+          "fringes_resolved": true,
+          "maximum_fringe_valley_ratio": 0.018478590287131016,
+          "opposite_doppler_product": 1.0
+        },
+        {
+          "momentum": 0.45,
+          "incoming": [
+            {
+              "optical_cycles_per_observer_cycle": 0.07450443181897703,
+              "optical_cycles_per_reference_cycle": 0.0741884122931576,
+              "local_wave_cycles_per_fringe": 0.8569657571630716,
+              "fringes_per_reference_cycle": 0.007569484908989131,
+              "observer_cycles_per_reference_cycle": 0.9957583898678943,
+              "doppler_ratio": 0.9191415384918745,
+              "native_velocity_fraction": 0.08016511835261174,
+              "clock_ratio": 0.9968080463040635,
+              "reference_doppler": 0.9228048387303539,
+              "reference_clock_ratio": 0.9967815978435355
+            },
+            {
+              "optical_cycles_per_observer_cycle": 0.08827269434916724,
+              "optical_cycles_per_reference_cycle": 0.087898055006673,
+              "local_wave_cycles_per_fringe": -0.8529448311075497,
+              "fringes_per_reference_cycle": 0.007673499782597797,
+              "observer_cycles_per_reference_cycle": 0.9957558862232934,
+              "doppler_ratio": 1.0846671839281772,
+              "native_velocity_fraction": -0.08016397017410498,
+              "clock_ratio": 0.9968340220302704,
+              "reference_doppler": 1.0836514964222435,
+              "reference_clock_ratio": 0.9967816901839265
+            }
+          ],
+          "fringes_resolved": true,
+          "maximum_fringe_valley_ratio": 0.019066715463613857,
+          "opposite_doppler_product": 0.9969626641873938
+        },
+        {
+          "momentum": -0.45,
+          "incoming": [
+            {
+              "optical_cycles_per_observer_cycle": 0.08795477260216822,
+              "optical_cycles_per_reference_cycle": 0.08758177248839395,
+              "local_wave_cycles_per_fringe": 0.8574110830043887,
+              "fringes_per_reference_cycle": -0.007570981539302414,
+              "observer_cycles_per_reference_cycle": 0.9957591824128811,
+              "doppler_ratio": 1.0850748476772945,
+              "native_velocity_fraction": -0.08018096851251523,
+              "clock_ratio": 0.9968088396844939,
+              "reference_doppler": 1.0836700360202502,
+              "reference_clock_ratio": 0.9967803229841543
+            },
+            {
+              "optical_cycles_per_observer_cycle": 0.0736811247098588,
+              "optical_cycles_per_reference_cycle": 0.07336878431136334,
+              "local_wave_cycles_per_fringe": -0.8528558697562497,
+              "fringes_per_reference_cycle": -0.007690680081472538,
+              "observer_cycles_per_reference_cycle": 0.9957609270746276,
+              "doppler_ratio": 0.9053705524335491,
+              "native_velocity_fraction": 0.08034345033382301,
+              "clock_ratio": 0.9968390683394909,
+              "reference_doppler": 0.9226392211813818,
+              "reference_clock_ratio": 0.9967672396244053
+            }
+          ],
+          "fringes_resolved": true,
+          "maximum_fringe_valley_ratio": 0.019067428804398018,
+          "opposite_doppler_product": 0.9823948142733413
+        }
+      ]
+    },
+    "isolated_without_lock": {
+      "dt": 0.0078125,
+      "orientation": "axis",
+      "trials": [
+        {
+          "momentum": 0,
+          "incoming": [
+            {
+              "optical_cycles_per_observer_cycle": 0.08128462598691862,
+              "direct_optical_cycles_per_observer_cycle": 0.08147938054207597,
+              "optical_cycles_per_reference_cycle": 0.08119856911783058,
+              "local_wave_cycles_per_fringe": 0.8559689573382396,
+              "fringes_per_reference_cycle": -4.910824223136224e-07,
+              "observer_cycles_per_reference_cycle": 0.9989412955357457,
+              "doppler_ratio": 1.0,
+              "direct_doppler_ratio": 1.0,
+              "native_velocity_fraction": -5.17683148313783e-06,
+              "clock_ratio": 1.0,
+              "reference_doppler": 1.000005176844883,
+              "reference_clock_ratio": 0.9999999999866002
+            },
+            {
+              "optical_cycles_per_observer_cycle": 0.08128462598691304,
+              "direct_optical_cycles_per_observer_cycle": 0.08147938054207518,
+              "optical_cycles_per_reference_cycle": 0.08119856911782505,
+              "local_wave_cycles_per_fringe": -0.8559689573382607,
+              "fringes_per_reference_cycle": 4.910824219879718e-07,
+              "observer_cycles_per_reference_cycle": 0.998941295535746,
+              "doppler_ratio": 1.0,
+              "direct_doppler_ratio": 1.0,
+              "native_velocity_fraction": -5.176831479705407e-06,
+              "clock_ratio": 1.0,
+              "reference_doppler": 1.0000051768448797,
+              "reference_clock_ratio": 0.9999999999866002
+            }
+          ],
+          "fringes_resolved": true,
+          "maximum_fringe_valley_ratio": 0.0022790146777078224,
+          "opposite_doppler_product": 1.0
+        },
+        {
+          "momentum": 0.45,
+          "incoming": [
+            {
+              "optical_cycles_per_observer_cycle": 0.0766266571227645,
+              "direct_optical_cycles_per_observer_cycle": 0.07536318452593739,
+              "optical_cycles_per_reference_cycle": 0.07630134265815085,
+              "local_wave_cycles_per_fringe": 0.8558774311814253,
+              "fringes_per_reference_cycle": 0.007615355529019746,
+              "observer_cycles_per_reference_cycle": 0.9957545549144318,
+              "doppler_ratio": 0.9426955736389346,
+              "direct_doppler_ratio": 0.9249356588691764,
+              "native_velocity_fraction": 0.08027860592562605,
+              "clock_ratio": 0.9968098819865037,
+              "reference_doppler": 0.9226994395280506,
+              "reference_clock_ratio": 0.996772464221719
+            },
+            {
+              "optical_cycles_per_observer_cycle": 0.08822980128654097,
+              "direct_optical_cycles_per_observer_cycle": 0.08820795417347402,
+              "optical_cycles_per_reference_cycle": 0.08785516656261375,
+              "local_wave_cycles_per_fringe": -0.8568267411729019,
+              "fringes_per_reference_cycle": 0.007584125217651444,
+              "observer_cycles_per_reference_cycle": 0.9957538748522193,
+              "doppler_ratio": 1.085442667851435,
+              "direct_doppler_ratio": 1.0825800783785324,
+              "native_velocity_fraction": -0.07994938612102727,
+              "clock_ratio": 0.996809201203543,
+              "reference_doppler": 1.0834174874188152,
+              "reference_clock_ratio": 0.996798924386895
+            }
+          ],
+          "fringes_resolved": true,
+          "maximum_fringe_valley_ratio": 0.002487110019696383,
+          "opposite_doppler_product": 1.0232419984223842
+        },
+        {
+          "momentum": -0.45,
+          "incoming": [
+            {
+              "optical_cycles_per_observer_cycle": 0.08822980128654209,
+              "direct_optical_cycles_per_observer_cycle": 0.08820795417347488,
+              "optical_cycles_per_reference_cycle": 0.08785516656261486,
+              "local_wave_cycles_per_fringe": 0.8568267411729327,
+              "fringes_per_reference_cycle": -0.007584125217651476,
+              "observer_cycles_per_reference_cycle": 0.9957538748522192,
+              "doppler_ratio": 1.0854426678513742,
+              "direct_doppler_ratio": 1.0825800783785324,
+              "native_velocity_fraction": -0.0799493861210202,
+              "clock_ratio": 0.9968092012035431,
+              "reference_doppler": 1.0834174874188074,
+              "reference_clock_ratio": 0.9967989243868955
+            },
+            {
+              "optical_cycles_per_observer_cycle": 0.07662665712276583,
+              "direct_optical_cycles_per_observer_cycle": 0.07536318452593785,
+              "optical_cycles_per_reference_cycle": 0.07630134265815217,
+              "local_wave_cycles_per_fringe": -0.8558774311814074,
+              "fringes_per_reference_cycle": -0.00761535552901978,
+              "observer_cycles_per_reference_cycle": 0.9957545549144319,
+              "doppler_ratio": 0.9426955736390157,
+              "direct_doppler_ratio": 0.924935658869191,
+              "native_velocity_fraction": 0.08027860592563385,
+              "clock_ratio": 0.9968098819865036,
+              "reference_doppler": 0.9226994395280433,
+              "reference_clock_ratio": 0.9967724642217184
+            }
+          ],
+          "fringes_resolved": true,
+          "maximum_fringe_valley_ratio": 0.0024893813421162673,
+          "opposite_doppler_product": 1.0232419984224148
+        }
+      ]
+    }
+  }
+}

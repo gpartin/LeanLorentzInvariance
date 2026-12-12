@@ -18,6 +18,24 @@ LAUNCH_OFFSET = 44
 APERTURE_OFFSET = 2
 
 
+def averaged_coefficients(moments, columns):
+    """Fit the native matter drives over a short local time window."""
+    history = np.asarray(moments)
+    averaged = np.sum([np.roll(history, shift, axis=0)*weight
+                       for shift, weight in zip(range(-4, 5), np.hanning(11)[1:-1])], axis=0)
+    averaged[:4], averaged[-4:] = history[:4], history[-4:]
+    gram = averaged[..., :columns]
+    rhs = averaged[..., columns]
+    norms = np.sqrt(np.diagonal(gram, axis1=-2, axis2=-1).real)
+    basis = gram/norms[..., None]/norms[..., None, :]
+    coefficient = np.linalg.solve(basis, (rhs/norms)[..., None])[..., 0]
+    return np.conj(coefficient/norms)
+
+
+def average_moments(moments, columns):
+    return averaged_coefficients(moments, columns)[..., 0]
+
+
 def run(dt, momentum, separation, target, chirp, polarity, ruler_amplitude, probe_amplitude,
         average=False):
     size = 1536
@@ -139,21 +157,12 @@ def run(dt, momentum, separation, target, chirp, polarity, ruler_amplitude, prob
         pp, psi, cp, chi = psi, pn, chi, cn
     traces = np.asarray(samples)
     if average:
-        history = np.asarray(moments)
-        averaged = np.sum([np.roll(history, shift, axis=0)*weight
-                           for shift, weight in zip(range(-4, 5), np.hanning(11)[1:-1])], axis=0)
-        # Use unaveraged samples at the ends to avoid wrapping the fit.
-        averaged[:4], averaged[-4:] = history[:4], history[-4:]
-        gram = averaged[..., :columns]
-        rhs = averaged[..., columns]
-        norms = np.sqrt(np.diagonal(gram, axis1=-2, axis2=-1).real)
-        basis = gram/norms[..., None]/norms[..., None, :]
-        coefficient = np.linalg.solve(basis, (rhs/norms)[..., None])[..., 0]
-        traces[:, [1, 4, 5]] = np.conj(coefficient[..., 0]/norms[..., 0])
+        traces[:, [1, 4, 5]] = average_moments(moments, columns)
     return traces, np.asarray(ruler), energy
 
 
-def match(ticks, signal, reference, guard=4, window=12.0, terminal_guard=0):
+def match(ticks, signal, reference, guard=4, window=12.0, terminal_guard=0,
+          launch_fraction=1/3):
     """Use a launch record from the same history, searching all later lags."""
     spacing = np.median(np.diff(ticks))
     clock_ticks = ticks[0] + spacing * np.arange(len(ticks))
@@ -162,7 +171,7 @@ def match(ticks, signal, reference, guard=4, window=12.0, terminal_guard=0):
     # The pulse always passes the near receiver soon after preparation.
     # This interval only locates the outgoing record. Later lags are blind.
     radius = round(window / spacing)
-    outgoing_region = np.arange(radius, len(send) // 3)
+    outgoing_region = np.arange(radius, min(len(send)-radius, int(len(send)*launch_fraction)))
     launch = int(outgoing_region[np.argmax(abs(send[outgoing_region]))])
     template = send[launch-radius:launch+radius+1]
     norm = np.linalg.norm(template)
@@ -183,14 +192,15 @@ def match(ticks, signal, reference, guard=4, window=12.0, terminal_guard=0):
             "at_latest_lag": bool(peak == np.flatnonzero(eligible)[-1])}
 
 
-def direction_split(left, right, speed, dt):
+def direction_split(left, right, speed, dt, direction=(0, 0, 1)):
     """Separate nearby traces by the measured motion and exact axial symbol.
 
     This postprocessing uses grid spacing and the linear reference dispersion.
     It searches no reflector distance and applies no force to the live fields.
     """
     k = np.linspace(0.05, 0.78, 2048)
-    omega = 2 * np.arcsin(dt*np.sqrt(24*(1-np.cos(k)))/2) / dt
+    _, symbol = planar_stencil(direction, k/np.linalg.norm(direction))
+    omega = 2 * np.arcsin(dt*np.sqrt(symbol)/2) / dt
     frequency = -2*np.pi*np.fft.fftfreq(len(left), RECORD_SPACING)
     k_right = np.interp(frequency, omega-speed*k, k, left=0, right=0)
     k_left = np.interp(frequency, omega+speed*k, k, left=0, right=0)

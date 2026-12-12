@@ -39,6 +39,29 @@ theorem flat_carrier_envelope (a : ℂ) (phase : ℝ) :
     ‖a * wavePhase phase‖ = ‖a‖ := by
   rw [norm_mul, wave_phase_norm, mul_one]
 
+/-- For three live records, a measured local reflector delay may be
+subtracted before predicting the third time from the first two. The
+prediction removes any common timing offset and leaves the stated
+combination of measurement residuals. -/
+theorem fringe_range_holdout_residual
+    (x₁ x₂ x₃ t₁ t₂ t₃ d₁ d₂ d₃ a b e₁ e₂ e₃ : ℝ)
+    (hdist : x₂ ≠ x₁)
+    (h₁ : t₁ - d₁ = a+b*x₁+e₁) (h₂ : t₂ - d₂ = a+b*x₂+e₂)
+    (h₃ : t₃ - d₃ = a+b*x₃+e₃) :
+    (t₃-d₃)-((t₁-d₁)+((t₂-d₂)-(t₁-d₁))/(x₂-x₁)*(x₃-x₁)) =
+      e₃-e₁-(e₂-e₁)/(x₂-x₁)*(x₃-x₁) := by
+  rw [h₃, h₂, h₁]
+  field_simp [sub_ne_zero.mpr hdist]
+  ring
+
+/-- The reference forward and reversed Doppler factors multiply to one.
+A live Doppler test can use this without solving for a separate gain
+for each direction. -/
+theorem opposite_doppler_factors (gamma beta : ℝ)
+    (h : gamma^2*(1-beta^2) = 1) :
+    (gamma*(1-beta))*(gamma*(1+beta)) = 1 := by
+  linear_combination h
+
 /-- Both transverse matter components may be occupied. χ remains in the
 vacuum director subspace at the input layer. -/
 def directorClockState (u v c : S → ℂ) : State S :=

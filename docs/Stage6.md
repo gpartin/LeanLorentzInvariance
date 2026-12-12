@@ -1,7 +1,8 @@
 # LORENTZ-006 · Native clocks and signal records
 
-**Status: open.** The Lean clock and emitter lemmas compile. The
-operational frame comparison still requires a qualified apparatus.
+**Status: pass for the tested finite wave apparatus.** The source is a
+prepared light packet. Matter receivers register departure and return,
+and the live interference ruler supplies an independent distance unit.
 
 ## Design preflight
 
@@ -73,7 +74,7 @@ the same pulse settings. The peak in the aligned Ψ difference did not
 follow that time shift. This supports a reflected χ signal while
 leaving the particular Ψ detector's event time unresolved.
 
-## Red team and remaining gate
+## Red team of the first clock and ruler
 
 - The proof of the reference phase rate uses the continuum mass shell
   already justified for the linearized free sector. The live phase fit
@@ -145,7 +146,8 @@ force and nearby matter state. It never uses the directly recorded χ
 echo as a template. The tested grating is a prepared live wave assembly.
 Its effective reflection position and delay have yet to be calibrated
 against the ruler mark. The pulse is also prepared at launch. The
-reflection and reception results leave the operational gate open.
+reflection and reception results supplied the inputs to the fixed-ruler
+experiment below.
 
 The [combined receipt](../experiments/coded_echo.json) includes the
 failed decoders and the local receiver checks. Reproduce the local
@@ -153,3 +155,109 @@ receiver checks with `python experiments/coded_echo.py --average` and
 `python experiments/coded_echo.py --average --refine`. The remaining
 receipt sections come from the same script with no options, `--grating`,
 `--grating --refine`, and `--loading`, respectively.
+
+## Fixed-ruler ranging preflight
+
+Keep the ruler's pair of carrier preparations fixed. Change only the
+location of the grating to place it at successive observed fringe marks.
+Use a mark in front of it as a local reference plane. Measure the elapsed
+phase cycles between the incoming and outgoing pulses there. Measure the
+full delay at the near clock. Use the difference of these elapsed records
+to predict the time at a held-out third distance. Both clocks read the
+phase of the same preparation. Their rates need an independent check.
+
+Qualify each signal record against a target-free run and verify that the
+marks remain separated and registered. Compare predicted and measured
+third-place delays, then check timestep refinement, motion reversal,
+rest, and matched axial and diagonal motion. Report precision from the
+live records. The positive closure requires an independent distance
+scale, calibrated local signal events, a common round-trip speed and the
+clock and Doppler comparisons in the approved plan. No speed or bounce
+time may be supplied to the range fit. The light pulse may be prepared
+for a diagnostic, but the departure and reception timestamps must come
+from the live fields. The reflector and ruler must evolve freely.
+
+## Fixed-ruler and clock results
+
+The ruler is the intensity pattern of the same two weak matter waves in
+each placement. The preparation puts the reflector at successive
+observed dark-to-light fringe cycles. The measurement counts the dark
+intervals between the live clock and the reference mark at both events
+and measures the clock's fractional displacement from its starting
+mark. Sample indices locate these records. They do not supply the
+distance unit. The native variables and centered update are those in
+[Stage 1](Stage1.md), with the same framework lock and action hash.
+
+An early reference receiver picked the trailing edge of the incoming
+wave. The same selection appeared when the reflector was absent and
+shifted with the analysis window. A farther reference mark and a local
+spatial projection separated the two directions. The accepted optical
+record gives a local reflection delay that depends on placement. In the
+fine moving axial runs it changes from about 80.3 to 78.1 phase cycles
+across the three placements. Differences of raw echo times alone can
+therefore hide a changing reflector response.
+
+The correction can use either the local echo lag or the derivative of
+the transfer phase of the two measured echo records. The transfer
+phase divides out the reflector's response before measuring time. For
+the selected carrier, the optical-reference spectral slopes span
+21.322 to 21.390 clock cycles per round-trip fringe interval across rest,
+opposite directions of motion and the diagonal run. The errors on the
+held-out third placement are at most 0.36 cycles. The near receiver's
+record is a native matter response. The optical reference samples χ
+directly, so the reflected light result still needs to be checked with
+an independent matter receiver at the reference mark.
+
+The Doppler experiment sends the same broad pulse from either side of
+the observer in separate replicas. This removes overlap between the
+pulses and provides a spatial reflection control. The stationary matter
+ruler supplies a reference frequency and measures the observer's motion
+by phase and fringe position. The receiver initially gave incorrect
+frequencies after dividing instantaneous drive samples. Using the
+observer's own phase to remove its rapid oscillation and averaging
+before division gives the slow optical signal. The finest axial
+moving clock reads about 0.99681 of the resting rate, within 0.00003
+of the reference from the measured speed. The observed Doppler ratios
+are about 0.92194 and 1.08453. Their product is about 0.99988. Timesteps
+1/128 and 1/256, motion reversal, and the diagonal comparison were
+checked. Each measured Doppler factor is within 0.0013 of the reference.
+
+## Qualified material reflectometer
+
+A wide reference distance separates the near-mirror receiver from the
+grating's matter tail. Its weak receiver is a pair of opposite matter
+carriers in the preparation frame. The first fit used one spatial
+carrier for both directions. It could detect the return while shifting
+its timestamp by several clock cycles when the direction of motion
+changed. The repaired fit uses the incident carrier and the wave-number
+change of the prepared grating. Each direction has its own local
+envelope slope. That fit estimates the return at the counted mark and
+uses neither a reflector distance nor a predicted travel time to
+select the event. The optical readout remains independently available
+for validation.
+
+| Gate | Result |
+| --- | --- |
+| Independent path measurement | A fixed pair of ruler carriers supplies three, four or five measured intervals between the near clock and the reference mark. Paired dark fringes persist from departure to return. The largest observed local spacing spread is about 4.3 percent. The two clock phase rates agree within 0.16 percent. |
+| Native departure, turnaround and return | Two live material receivers register the event records. Separate target-free controls retain the same ruler and all receivers. Both material records distinguish the reflector returns. The material turnaround is within one phase cycle of the independent optical turnaround and survives a later analysis gate. |
+| Common speed in the tested settings | The two material-based estimators give 21.195 to 21.308 phase cycles per round-trip fringe interval across rest, forward and reverse motion, axial and diagonal propagation, and timestep refinement. The slope spread is about 0.53 percent. The first two placements predict the third to within 0.25 phase cycles in every tested setting. |
+| Clock and Doppler | A stationary wave ruler supplies a reference clock and measures the response of the moving clock. Reversing the incident direction reverses the Doppler shift. The product of the opposed Doppler factors differs from one by at most 0.00013. |
+| Lean | The checked statements derive the phase-rate and two-direction Doppler identities for the reference and the error identity for the held-out range. The exact emitter obstruction remains in the same action. The live results are reproducible numerical checks. |
+
+The launch uses the wave-sector reference to prepare an incoming pulse.
+The measured slope is free and expressed in recorded fringe intervals
+and phase cycles. The probe is prepared, and its outgoing passage is
+recorded by the receiver. Emission by a moving source, spatial
+refinement at fixed physical apparatus size, other wave preparations,
+and unrestricted nonlinear Lorentz symmetry are outside this result.
+
+Reproduce the qualified range cases with
+`python experiments/fringe_ranging.py --port-offset 3 --comoving-probe --port-receiver`.
+Add `--fine`, `--momentum 0`, `--momentum -0.45` or
+`--orientation diagonal` for the remaining cases. The `--controls-only`
+flag reruns matched target-free records at all placements. The clock and
+Doppler cases use `python experiments/clock_doppler.py --isolated` with
+the same timestep and orientation flags. Run the receipt checks with
+`python experiments/verify_stage6.py`. See the
+[ranging receipt](../experiments/fringe_ranging_receipt.json) and
+[clock and Doppler receipt](../experiments/clock_doppler_receipt.json).

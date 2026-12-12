@@ -20,6 +20,8 @@ lake env lean checks/Stage2.lean
 lake env lean checks/Stage3.lean
 lake env lean checks/Stage4.lean
 lake env lean checks/Stage5.lean
+lake env lean checks/Stage6.lean
+python experiments/verify_stage6.py
 ```
 
 ## Stage 1
@@ -68,8 +70,12 @@ action. Live controls distinguish this response from a forced launch,
 ordinary rotation of the local comparison direction, and an isolated
 wave. See [the interaction result](docs/Stage5.md).
 
-## Stage 6 research
+## Stage 6
 
-The moving-clock lemmas and numerical reception tests are recorded in
-[the Stage 6 report](docs/Stage6.md). The operational comparison is open.
-Its Lean audit builds separately from the completed stages.
+Two live matter receivers time a reflected light packet using wave phase
+clocks and a fixed interference ruler. Three reflector positions allow a
+held-out timing prediction. The selected finite configurations give
+consistent round-trip speeds at rest, with motion reversal, and on the
+axis and diagonal. Separate signal records check clock rates and Doppler
+shifts. Lean checks the ranging and phase identities. See
+[the measurements and scope](docs/Stage6.md).
