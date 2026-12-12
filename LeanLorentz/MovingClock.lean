@@ -1,0 +1,83 @@
+import LeanLorentz.AlignedInteraction
+import LeanLorentz.PacketSectorReadouts
+
+/-! # Free phase records and a source obstruction for the same action -/
+
+namespace LeanLorentz
+noncomputable section
+open LeanEinstein.V37Substrate BigOperators
+open Stage1Native (c19Bond c3RealPair c3Zero c3Add purePsiDirection pureChiDirection)
+
+/-- The difference of the two carrier phases is constant along the
+trajectory picked by their own beat. No prescribed light speed occurs. -/
+theorem beat_ridge_phase (k₁ k₂ e₁ e₂ : ℝ) (hk : k₁ ≠ k₂) (t : ℝ) :
+    let x := ((e₁-e₂)/(k₁-k₂))*t
+    k₁*x-e₁*t = k₂*x-e₂*t := by
+  dsimp
+  field_simp [sub_ne_zero.mpr hk]
+  ring
+
+theorem beat_reference_velocity (c m k₁ k₂ e₁ e₂ : ℝ)
+    (hk : k₁ ≠ k₂) (he : e₁+e₂ ≠ 0)
+    (h₁ : e₁^2 = m^2+c^2*k₁^2) (h₂ : e₂^2 = m^2+c^2*k₂^2) :
+    (e₁-e₂)/(k₁-k₂) = c^2*(k₁+k₂)/(e₁+e₂) := by
+  apply (div_eq_div_iff (sub_ne_zero.mpr hk) he).2
+  linear_combination h₁ - h₂
+
+/-- In the narrow band continuum target, the carrier phase accumulated
+along its group trajectory is the proper-time rate. Native sampling and
+lattice dispersion must be assessed separately. -/
+theorem reference_group_clock_rate (c m k e : ℝ)
+    (he : e ≠ 0) (hshell : e^2 = m^2+c^2*k^2) :
+    e-k*(c^2*k/e) = m^2/e := by
+  field_simp
+  linear_combination hshell
+
+/-- A flat-frequency complex carrier preserves its pointwise envelope.
+In the aligned tangent, this supplies no moving source profile. -/
+theorem flat_carrier_envelope (a : ℂ) (phase : ℝ) :
+    ‖a * wavePhase phase‖ = ‖a‖ := by
+  rw [norm_mul, wave_phase_norm, mul_one]
+
+/-- Both transverse matter components may be occupied. χ remains in the
+vacuum director subspace at the input layer. -/
+def directorClockState (u v c : S → ℂ) : State S :=
+  ⟨fun i => ![u i, v i, 0], fun i => ![0, 0, c i]⟩
+
+def transverseLightTest (a b : S → ℂ) : S → C3 :=
+  fun i => ![a i, b i, 0]
+
+/-- For this native clock ansatz, no spatial profile, phase or independent
+second channel in transverse Ψ creates a transverse χ force at the layer. -/
+theorem director_clock_no_transverse_emission [Fintype S] (g : C19Lattice S)
+    (u v c a b : S → ℂ) :
+    Stage1Native.chiEulerLagrangeForce chi0 (directorClockState u v c)
+        (c19Bond g) (transverseLightTest a b) -
+      LeanEinstein.FlatClock.variationDelta g (directorClockState u v c)
+        (pureChiDirection (transverseLightTest a b)) = 0 := by
+  simp [Stage1Native.chiEulerLagrangeForce, Stage1Native.lagrangianStateFirstVariation,
+    Stage1Native.potentialFirstVariation, Stage1Native.sitePotentialFirstVariation,
+    Stage1Native.exteriorAreaBondFirstVariation, Stage1Native.bondAreaDifference,
+    Stage1Native.bondAreaFirstVariation, Stage1Native.wedgeFirstVariation,
+    LeanEinstein.FlatClock.variationDelta, LeanEinstein.chiSpatialKineticVariation,
+    directorClockState, pureChiDirection, transverseLightTest, c19Bond, c3RealPair, c3Add,
+    c3Zero, difference, wedge, Fin.sum_univ_three]
+
+/-- The same subspace has zero aligned Ψ force, so its second transverse
+matter component does not provide an escape from the emitter obstruction. -/
+theorem director_clock_no_aligned_matter [Fintype S] (g : C19Lattice S)
+    (u v c z : S → ℂ) :
+    Stage1Native.psiEulerLagrangeForce chi0 (directorClockState u v c)
+        (c19Bond g) (fun i => ![0, 0, z i]) -
+      LeanEinstein.FlatClock.variationDelta g (directorClockState u v c)
+        (purePsiDirection (fun i => ![0, 0, z i])) = 0 := by
+  simp [Stage1Native.psiEulerLagrangeForce, Stage1Native.lagrangianStateFirstVariation,
+    Stage1Native.potentialFirstVariation, Stage1Native.sitePotentialFirstVariation,
+    Stage1Native.exteriorAreaBondFirstVariation, Stage1Native.bondAreaDifference,
+    Stage1Native.bondAreaFirstVariation, Stage1Native.wedgeFirstVariation,
+    LeanEinstein.FlatClock.variationDelta, LeanEinstein.chiSpatialKineticVariation,
+    directorClockState, purePsiDirection, c19Bond, c3RealPair, c3Add,
+    c3Zero, difference, wedge, Fin.sum_univ_three]
+
+end
+end LeanLorentz

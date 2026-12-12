@@ -15,14 +15,14 @@ def difference(field):
     return 6 * (2 * field - np.roll(field, 1, axis=0) - np.roll(field, -1, axis=0))
 
 
-def acceleration(psi, chi):
+def acceleration(psi, chi, lattice_difference=difference):
     p = np.sum(abs(psi) ** 2, axis=-1)
     b = np.sum(abs(chi) ** 2, axis=-1)
-    area = difference(np.cross(chi, psi))
+    area = lattice_difference(np.cross(chi, psi))
     return (
         -(p + b)[:, None] * psi - 2 / CHI0**2 * np.cross(area, chi.conj()),
         -(p + 3 * (b - CHI0**2) ** 5 / CHI0**8)[:, None] * chi
-        - 2 / CHI0**2 * np.cross(psi.conj(), area) - 2 * difference(chi),
+        - 2 / CHI0**2 * np.cross(psi.conj(), area) - 2 * lattice_difference(chi),
     )
 
 

@@ -67,3 +67,9 @@ transverse light and matter inputs. Lean derives the leading term from the
 action. Live controls distinguish this response from a forced launch,
 ordinary rotation of the local comparison direction, and an isolated
 wave. See [the interaction result](docs/Stage5.md).
+
+## Stage 6 research
+
+The moving-clock lemmas and numerical reception tests are recorded in
+[the Stage 6 report](docs/Stage6.md). The operational comparison is open.
+Its Lean audit builds separately from the completed stages.
