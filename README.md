@@ -16,6 +16,7 @@ native moving clocks are later tests.
 lake exe cache get
 lake build
 lake env lean checks/Stage1.lean
+lake env lean checks/Stage2.lean
 ```
 
 ## Stage 1
@@ -28,3 +29,13 @@ before linearization. Its arbitrary middle layer variation gives the two
 reciprocal centered equations in weak form against all complex site fields.
 See [the stage theorem](LeanLorentz/CanonicalAction.lean) and
 [the review](docs/Stage1.md).
+
+## Stage 2
+
+The full quadratic vacuum action separates into a nonpropagating massive
+Ψ component, two propagating massive Ψ components, and three gapless χ
+components. The finite Fourier basis and centered time law are checked
+independently of the preferred light and matter preparations. The light
+witness has the same dispersion as the pinned C19FieldSectors Maxwell
+launch. The transverse matter modes have the same coefficient as the pinned
+free Dirac sector. See [the spectrum and review](docs/Stage2.md).
