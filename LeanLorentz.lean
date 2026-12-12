@@ -1,3 +1,4 @@
 import LeanLorentz.CanonicalAction
 import LeanLorentz.VacuumFourierBasis
 import LeanLorentz.VacuumSectorChecks
+import LeanLorentz.FiniteLatticeDiagnostics

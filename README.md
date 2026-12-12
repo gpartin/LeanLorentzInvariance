@@ -17,6 +17,7 @@ lake exe cache get
 lake build
 lake env lean checks/Stage1.lean
 lake env lean checks/Stage2.lean
+lake env lean checks/Stage3.lean
 ```
 
 ## Stage 1
@@ -39,3 +40,11 @@ independently of the preferred light and matter preparations. The light
 witness has the same dispersion as the pinned C19FieldSectors Maxwell
 launch. The transverse matter modes have the same coefficient as the pinned
 free Dirac sector. See [the spectrum and review](docs/Stage2.md).
+
+## Stage 3
+
+The spatial and temporal errors of the propagating branches are bounded
+separately. Equal-magnitude waves can distinguish directions at finite
+spacing. The aligned Ψ mode also gives an obstruction to ordinary Lorentz
+boosts on the entire raw vacuum spectrum. See [the diagnostics and their
+scope](docs/Stage3.md).
