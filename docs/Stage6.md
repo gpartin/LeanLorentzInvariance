@@ -261,3 +261,9 @@ the same timestep and orientation flags. Run the receipt checks with
 `python experiments/verify_stage6.py`. See the
 [ranging receipt](../experiments/fringe_ranging_receipt.json) and
 [clock and Doppler receipt](../experiments/clock_doppler_receipt.json).
+
+## Rotation follow-up
+
+The [optical rotation check](RotationReadout.md) uses the Stage 6 clock,
+fringe ruler, and material pickup to resolve the C19 directional split
+at rest and with a moving receiver.

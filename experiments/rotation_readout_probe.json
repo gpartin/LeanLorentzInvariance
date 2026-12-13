@@ -1,0 +1,186 @@
+{
+  "histories": [
+    {
+      "setup": {
+        "orientation": "axis",
+        "wave_number": 0.1125,
+        "momentum": 0.45,
+        "sign": 1,
+        "step": 0.0078125,
+        "box": 768,
+        "strength": 1.0,
+        "dark": false
+      },
+      "maximum_aligned_force": 4.06154527293555e-10,
+      "minimum_fringe_contrast": 1.000000022073553,
+      "fringes_per_reference_cycle": 0.001623296480774773,
+      "receiver_clock_per_reference_cycle": 0.9968128599775403,
+      "signed_waves_per_fringe": 0.9999998053873661,
+      "relative_pitch_error": 2.454350257474758e-07,
+      "raw_optical_per_receiver_cycle": 0.018917775908586322,
+      "corrected_optical_per_reference_cycle": 0.020480778472712746,
+      "corrected_phase_line_error": 1.1543247589408126e-07,
+      "ideal_optical_per_reference_cycle": 0.020481470992966815
+    },
+    {
+      "setup": {
+        "orientation": "axis",
+        "wave_number": 0.1125,
+        "momentum": 0.45,
+        "sign": 1,
+        "step": 0.0078125,
+        "box": 768,
+        "strength": 0.5,
+        "dark": false
+      },
+      "maximum_aligned_force": 1.0153866138260624e-10,
+      "minimum_fringe_contrast": 1.0000000055231928,
+      "fringes_per_reference_cycle": 0.0016232962455215122,
+      "receiver_clock_per_reference_cycle": 0.9968128666399174,
+      "signed_waves_per_fringe": 0.9999999513435003,
+      "relative_pitch_error": 6.135160435238873e-08,
+      "raw_optical_per_receiver_cycle": 0.01891776713149835,
+      "corrected_optical_per_reference_cycle": 0.0204807698513127,
+      "corrected_phase_line_error": 3.0430676175289695e-08,
+      "ideal_optical_per_reference_cycle": 0.020481470992966815
+    },
+    {
+      "setup": {
+        "orientation": "axis",
+        "wave_number": 0.1125,
+        "momentum": 0.45,
+        "sign": 1,
+        "step": 0.0078125,
+        "box": 768,
+        "strength": 0.125,
+        "dark": false
+      },
+      "maximum_aligned_force": 6.346166913557322e-12,
+      "minimum_fringe_contrast": 1.0000000003534033,
+      "fringes_per_reference_cycle": 0.0016232961720120832,
+      "receiver_clock_per_reference_cycle": 0.9968128687209058,
+      "signed_waves_per_fringe": 0.9999999969679644,
+      "relative_pitch_error": 3.847996699057887e-09,
+      "raw_optical_per_receiver_cycle": 0.01891776438868486,
+      "corrected_optical_per_reference_cycle": 0.020480767157161173,
+      "corrected_phase_line_error": 3.866674279882191e-09,
+      "ideal_optical_per_reference_cycle": 0.020481470992966815
+    },
+    {
+      "setup": {
+        "orientation": "diagonal",
+        "wave_number": 0.1125,
+        "momentum": 0.45,
+        "sign": 1,
+        "step": 0.0078125,
+        "box": 768,
+        "strength": 1.0,
+        "dark": false
+      },
+      "maximum_aligned_force": 4.0618453272148957e-10,
+      "minimum_fringe_contrast": 1.0000000224380898,
+      "fringes_per_reference_cycle": 0.001623593031667669,
+      "receiver_clock_per_reference_cycle": 0.9968118923688227,
+      "signed_waves_per_fringe": 0.9999997899943709,
+      "relative_pitch_error": 2.685643315514241e-07,
+      "raw_optical_per_receiver_cycle": 0.018917499123749168,
+      "corrected_optical_per_reference_cycle": 0.020480780791133902,
+      "corrected_phase_line_error": 1.1599531211966325e-07,
+      "ideal_optical_per_reference_cycle": 0.020481473271858043
+    },
+    {
+      "setup": {
+        "orientation": "diagonal",
+        "wave_number": 0.1125,
+        "momentum": 0.45,
+        "sign": 1,
+        "step": 0.0078125,
+        "box": 768,
+        "strength": 0.5,
+        "dark": false
+      },
+      "maximum_aligned_force": 1.0154614778123578e-10,
+      "minimum_fringe_contrast": 1.0000000056060927,
+      "fringes_per_reference_cycle": 0.0016235927480890205,
+      "receiver_clock_per_reference_cycle": 0.9968118990292367,
+      "signed_waves_per_fringe": 0.9999999474967889,
+      "relative_pitch_error": 6.713650801959403e-08,
+      "raw_optical_per_receiver_cycle": 0.018917490346479004,
+      "corrected_optical_per_reference_cycle": 0.02048077213998612,
+      "corrected_phase_line_error": 3.0571036300386266e-08,
+      "ideal_optical_per_reference_cycle": 0.020481473271858043
+    },
+    {
+      "setup": {
+        "orientation": "diagonal",
+        "wave_number": 0.1125,
+        "momentum": 0.45,
+        "sign": 1,
+        "step": 0.0078125,
+        "box": 768,
+        "strength": 0.125,
+        "dark": false
+      },
+      "maximum_aligned_force": 6.346634521498188e-12,
+      "minimum_fringe_contrast": 1.0000000003469078,
+      "fringes_per_reference_cycle": 0.001623592659437947,
+      "receiver_clock_per_reference_cycle": 0.9968119011105803,
+      "signed_waves_per_fringe": 0.9999999966932437,
+      "relative_pitch_error": 4.227757588459724e-09,
+      "raw_optical_per_receiver_cycle": 0.018917487603578694,
+      "corrected_optical_per_reference_cycle": 0.020480769436428205,
+      "corrected_phase_line_error": 3.876848782362094e-09,
+      "ideal_optical_per_reference_cycle": 0.020481473271858043
+    }
+  ],
+  "comparisons": [
+    {
+      "wave_number": 0.1125,
+      "momentum": 0.45,
+      "sign": 1,
+      "step": 0.0078125,
+      "box": 768,
+      "strength": 1.0,
+      "squared_clock_ratio_split": 9.49661455701932e-11,
+      "predicted_split": 9.335009436457764e-11,
+      "relative_split_error": 0.017311725463330374,
+      "fractional_split": 1.1319984870818322e-07,
+      "pitch_error": 2.685643315514241e-07,
+      "pitch_budget": 1.669102683201063e-08,
+      "passed": false
+    },
+    {
+      "wave_number": 0.1125,
+      "momentum": 0.45,
+      "sign": 1,
+      "step": 0.0078125,
+      "box": 768,
+      "strength": 0.5,
+      "squared_clock_ratio_split": 9.374759242552003e-11,
+      "predicted_split": 9.335009436457764e-11,
+      "relative_split_error": 0.00425814310792183,
+      "fractional_split": 1.1174742499515019e-07,
+      "pitch_error": 6.713650801959403e-08,
+      "pitch_budget": 1.6691040908464108e-08,
+      "passed": false
+    },
+    {
+      "wave_number": 0.1125,
+      "momentum": 0.45,
+      "sign": 1,
+      "step": 0.0078125,
+      "box": 768,
+      "strength": 0.125,
+      "squared_clock_ratio_split": 9.336227992963464e-11,
+      "predicted_split": 9.335009436457764e-11,
+      "relative_split_error": 0.00013053618359948338,
+      "fractional_split": 1.1128816061830235e-07,
+      "pitch_error": 4.227757588459724e-09,
+      "pitch_budget": 1.669104530739064e-08,
+      "passed": true
+    }
+  ],
+  "maximum_dark_force": 0,
+  "minimum_lit_force": 6.346166913557322e-12,
+  "passed": false
+}
