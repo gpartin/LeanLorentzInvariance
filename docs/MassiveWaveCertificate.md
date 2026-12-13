@@ -104,3 +104,7 @@ All three estimates use the native C19 coefficients and centered phase
 law. The packet results concern prepared free vacuum modes and specified
 readout components. The directional certificate retains a nonzero
 lattice fingerprint.
+
+The [four-component replay](DiracPacketReplay.md) evaluates the derived
+Dirac spinor on the same three-mode fixture in axial and face-diagonal
+boosted frames, with a certified bound and an independent recurrence replay.

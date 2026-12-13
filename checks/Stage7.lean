@@ -3,6 +3,7 @@ import LeanLorentz.FreeWavePhase
 import LeanLorentz.MassiveWaveCertificate
 import LeanLorentz.MatterPacketInterference
 import LeanLorentz.DiracPacketAmplitude
+import LeanLorentz.DiracPacketFrame
 import LeanLorentz.FreeBoostBand
 import LeanLorentz.Obstructions
 import LeanLorentz.MovingClock
@@ -68,7 +69,9 @@ run_cmd do
     ``free_wave_frame_refinement, ``matter_chart_frequency_correction,
     ``massive_wave_frame_refinement, ``massive_wave_interference_bound,
     ``corrected_matter_interference_le_mode_sum, ``centered_dirac_chart_amplitude_bound,
-    ``dirac_axial_packet_interference_bound, ``c19_sixth_moment_sharp_bounds,
+    ``dirac_axial_packet_interference_bound, ``positive_dirac_chart_residual,
+    ``dirac_frame_packet_bound, ``face_diagonal_frame_direction,
+    ``c19_sixth_moment_sharp_bounds,
     ``c19_axis_face_direction_gap, ``centered_equal_wavelength_sharp,
     ``boosted_wave_momentum_radius,
     ``boosted_wave_momentum_matches_shell, ``construct_axially_boosted_free_chart,
