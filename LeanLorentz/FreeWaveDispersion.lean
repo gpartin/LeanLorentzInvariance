@@ -1,5 +1,12 @@
-import LeanLorentz.Certificate
+/-
+Copyright (c) 2026 G. D. Partin and the Lean Pool contributors.
+LeanPool PR #1325 review revisions by Vasily Ilin were adapted for this checkout.
+The imported portions are licensed under Apache-2.0 (LICENSES/Apache-2.0.txt).
+-/
+
+import LeanLorentz.PacketBand
 import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Real.Pi.Bounds
 
 /-! # Direction-independent fourth order and a uniform C19 angular bound -/
 
@@ -64,7 +71,9 @@ private theorem c19_bond_square_le (k : LeanDirac.LatticeMomentum)
         (∑ j : Fin 3, k j ^ 2) := by
       simpa only [mul_comm] using (Finset.sum_mul_sq_le_sq_mul_sq Finset.univ
         (fun j : Fin 3 => k j) (fun j => (LeanDirac.c19Coord j n : ℝ)))
-    _ ≤ _ := by rw [hs]; exact mul_le_mul_of_nonneg_right hReal (by unfold momentumNormSq; positivity)
+    _ ≤ _ := by
+      rw [hs]
+      exact mul_le_mul_of_nonneg_right hReal (by unfold momentumNormSq; positivity)
 
 theorem transport_le_quadratic (k : LeanDirac.LatticeMomentum) :
     LeanDirac.c19TransportSymbol k ≤ 12 * momentumNormSq k := by
@@ -99,7 +108,8 @@ theorem transport_quartic_bounds (k : LeanDirac.LatticeMomentum)
         apply Finset.sum_le_sum
         intro n _
         apply mul_le_mul_of_nonneg_left _ (LeanDirac.c19_weight_positive n).le
-        have h := mul_le_mul_of_nonneg_left (c19_bond_square_le k n) (pow_nonneg (sq_nonneg (p n)) 2)
+        have h := mul_le_mul_of_nonneg_left (c19_bond_square_le k n)
+          (pow_nonneg (sq_nonneg (p n)) 2)
         nlinarith only [h]
       _ = _ := by
         simp_rw [← mul_assoc]
@@ -109,7 +119,8 @@ theorem transport_quartic_bounds (k : LeanDirac.LatticeMomentum)
     centered_bond_quartic_bounds (p n)
       ((LeanDirac.c19_phase_angle_abs_le_two_mul k r hr hk n).trans hsmall)
   have hs : LeanDirac.c19TransportSymbol k = ∑ n, w n * (2*(1-Real.cos (p n))) := by
-    simp [LeanDirac.c19TransportSymbol, LeanDirac.c19Character, LeanDirac.normSq_one_sub_exp_I, w, p]
+    simp [LeanDirac.c19TransportSymbol, LeanDirac.c19Character,
+      LeanDirac.normSq_one_sub_exp_I, w, p]
   rw [hs]
   constructor
   · rw [← hpoly]
@@ -165,9 +176,9 @@ private theorem low_phase_square_difference (x y : ℝ)
   dsimp [a,b] at hprod
   nlinarith only [hprod]
 
-/-- The all-direction sixth-order bound persists for the actual centered
-frequencies, at a common time step. The two branches may have different
-rest gaps, but the compared pair uses the same branch. -/
+/-- The all-direction sixth-order bound holds for squared centered frequencies of two
+equal-wavelength modes on the same branch. Both phases lie in `[0, 1]` and satisfy
+the centered dispersion law at a common positive time step. -/
 theorem centered_equal_wavelength_bound (branch : PropagatingBranch)
     (k k' : LeanDirac.LatticeMomentum) (r dt θ θ' : ℝ)
     (hr : 0 ≤ r) (hk : ∀ j, |k j| ≤ r) (hk' : ∀ j, |k' j| ≤ r)

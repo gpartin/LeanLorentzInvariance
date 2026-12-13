@@ -27,8 +27,9 @@ weight two and twelve directed edge neighbors of weight one.
 The historical LeanEinstein branch and commit recorded in the framework
 lock no longer resolve on GitHub. The reviewed build uses the two
 immutable repository pins above. The local framework specification and
-lock match the recorded hashes, and the complete canonical action is
-explicit in this repository's [Stage 1 module](../LeanLorentz/CanonicalAction.lean).
+lock match the recorded hashes. The [Stage 1 module](../LeanLorentz/CanonicalAction.lean)
+uses the pinned C19FieldSectors action directly and proves its equality
+with the separately pinned LeanDiracDerivation action.
 
 ## Review checks
 
@@ -45,7 +46,7 @@ The review checked the following failure cases.
 | --- | --- |
 | Equality only on a prepared sector | Both action bridges quantify over the original complex fields and velocities at every site. |
 | Cartesian and exterior conventions disagree | `area_bond_cross_density` proves equality for two independent complex bond endpoints. |
-| The χ spring or an incoming term disappears | The explicit action includes the spring. The imported arbitrary direction derivative includes it, and `incident_expansion` resolves both directed orientations. |
+| The χ spring or an incoming term disappears | The pinned action and its arbitrary-direction derivative include the spring. The `incident_expansion` theorem resolves both directed orientations. |
 | Stationarity varies only a selected test field | `canonical_middle_variation` allows an arbitrary joint direction. The equivalence quantifies over every independent complex Ψ and χ test. |
 | A theorem assumes either update | The equivalence starts from the derivative of two adjacent native actions, with independent input layers. |
 

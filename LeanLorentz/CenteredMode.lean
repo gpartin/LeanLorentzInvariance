@@ -1,4 +1,11 @@
+/-
+Copyright (c) 2026 G. D. Partin and the Lean Pool contributors.
+LeanPool PR #1325 review revisions by Vasily Ilin were adapted for this checkout.
+The imported portions are licensed under Apache-2.0 (LICENSES/Apache-2.0.txt).
+-/
+
 import LeanLorentz.VacuumQuadratic
+import Mathlib.Analysis.Complex.Trigonometric
 
 /-! # Centered evolution from a scalar quadratic mode action -/
 
@@ -11,6 +18,7 @@ def modeTwoStepAction (dt frequencySq : ℝ) (p q r : ℂ) : ℝ :=
   (Complex.normSq (q - p) + Complex.normSq (r - q)) / (2 * dt^2) -
     frequencySq * (Complex.normSq p + Complex.normSq q) / 2
 
+/-- The centered recurrence residual from variation of the middle amplitude. -/
 def modeResidual (dt frequencySq : ℝ) (p q r : ℂ) : ℂ :=
   2 * q - p - r - (dt^2 * frequencySq : ℝ) * q
 
@@ -30,7 +38,8 @@ theorem mode_directional_derivative (dt frequencySq : ℝ) (hdt : dt ≠ 0) (p q
   rw [heq]
   have hl := (hasDerivAt_id (0 : ℝ)).const_mul a
   have hq := (hasDerivAt_pow 2 (0 : ℝ)).const_mul b
-  convert ((hasDerivAt_const 0 (modeTwoStepAction dt frequencySq p q r)).fun_add hl).fun_add hq using 1 <;>
+  convert ((hasDerivAt_const 0 (modeTwoStepAction dt frequencySq p q r)).fun_add hl).fun_add hq
+    using 1 <;>
     norm_num [a, id]
 
 /-- The centered recurrence is equivalent to stationarity against every
@@ -56,27 +65,44 @@ theorem mode_stationary_iff (dt frequencySq : ℝ) (hdt : dt ≠ 0) (p q r : ℂ
       ring
     simpa [hR] using mode_directional_derivative dt frequencySq hdt p q r e
 
+/-- The unit complex factor for a real phase angle in radians. -/
+def wavePhase (phase : ℝ) : ℂ := Complex.exp (Complex.I * (phase : ℂ))
+
+/-- The Cartesian form of the phase factor retained for existing callers. -/
 def phaseMultiplier (θ : ℝ) : ℂ := (Real.cos θ : ℂ) + (Real.sin θ : ℂ) * Complex.I
+
+theorem wave_phase_eq_cos_add_sin_mul_I (a : ℝ) :
+    wavePhase a = (Real.cos a : ℂ) + (Real.sin a : ℂ) * Complex.I := by
+  unfold wavePhase
+  rw [mul_comm, Complex.exp_ofReal_mul_I]
 
 /-- The phase of a nonzero mode solves the native recurrence exactly when
 its cosine satisfies the centered time dispersion. -/
+theorem centered_wave_phase_iff (dt frequencySq θ : ℝ) (q : ℂ) (hq : q ≠ 0) :
+    wavePhase θ * q =
+      2 * q - wavePhase (-θ) * q - (dt ^ 2 * frequencySq : ℝ) * q ↔
+    2 * (1 - Real.cos θ) = dt ^ 2 * frequencySq := by
+  have hsum : wavePhase θ + wavePhase (-θ) =
+      (2 * Real.cos θ : ℝ) := by
+    simp [wave_phase_eq_cos_add_sin_mul_I, Real.cos_neg, Real.sin_neg]
+    ring
+  have heq :
+      wavePhase θ * q -
+        (2 * q - wavePhase (-θ) * q - (dt ^ 2 * frequencySq : ℝ) * q) =
+      ((2 * Real.cos θ - 2 + dt ^ 2 * frequencySq : ℝ) : ℂ) * q := by
+    calc
+      _ = (wavePhase θ + wavePhase (-θ) - 2 + (dt ^ 2 * frequencySq : ℝ)) * q := by ring
+      _ = _ := by rw [hsum]; push_cast; ring
+  rw [← sub_eq_zero, heq, mul_eq_zero, or_iff_left hq, Complex.ofReal_eq_zero]
+  constructor <;> intro h <;> linarith
+
+/-- The centered phase law in the Cartesian form of the phase factor. -/
 theorem centered_phase_iff (dt frequencySq θ : ℝ) (q : ℂ) (hq : q ≠ 0) :
     phaseMultiplier θ * q =
       2*q - phaseMultiplier (-θ) * q - (dt^2 * frequencySq : ℝ) * q ↔
     2 * (1 - Real.cos θ) = dt^2 * frequencySq := by
-  have hsum : phaseMultiplier θ + phaseMultiplier (-θ) =
-      (2 * Real.cos θ : ℝ) := by
-    simp [phaseMultiplier, Real.cos_neg, Real.sin_neg]
-    ring
-  have heq :
-      phaseMultiplier θ * q -
-        (2*q - phaseMultiplier (-θ) * q - (dt^2 * frequencySq : ℝ) * q) =
-      ((2 * Real.cos θ - 2 + dt^2 * frequencySq : ℝ) : ℂ) * q := by
-    calc
-      _ = (phaseMultiplier θ + phaseMultiplier (-θ) - 2 + (dt^2 * frequencySq : ℝ)) * q := by ring
-      _ = _ := by rw [hsum]; push_cast; ring
-  rw [← sub_eq_zero, heq, mul_eq_zero, or_iff_left hq, Complex.ofReal_eq_zero]
-  constructor <;> intro h <;> linarith
+  simpa only [wave_phase_eq_cos_add_sin_mul_I, phaseMultiplier] using
+    centered_wave_phase_iff dt frequencySq θ q hq
 
 /-- The closed spectral CFL range is exactly the range with a real time
 phase. The strict interior is the oscillatory part of this range. -/

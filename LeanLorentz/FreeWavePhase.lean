@@ -1,4 +1,11 @@
+/-
+Copyright (c) 2026 G. D. Partin and the Lean Pool contributors.
+LeanPool PR #1325 review revisions by Vasily Ilin were adapted for this checkout.
+The imported portions are licensed under Apache-2.0 (LICENSES/Apache-2.0.txt).
+-/
+
 import LeanLorentz.FreeWaveDispersion
+import LeanLorentz.Certificate
 
 /-! # Free light and matter phase budgets using the exact centered law -/
 
@@ -117,6 +124,7 @@ theorem light_chart_frequency_cubic {I : Type*}
     rw [← hq2]
     ring
 
+/-- The branch-specific centered phase-rate error bound used to compare packet histories. -/
 def freeFrequencyEnvelope (branch : PropagatingBranch) (dt r : ℝ) : ℝ :=
   match branch with
   | .light => r^3
@@ -200,8 +208,10 @@ theorem free_chart_frequency_envelope {I : Type*} {branch : PropagatingBranch}
   · exact light_chart_frequency_envelope chart i hstep
   · exact matter_chart_frequency_envelope chart i
 
-/-- The refined phase errors for two free charts add, while amplitude
-transport errors remain explicit. -/
+/-- Compare two native free packets whose chart steps are at most `1/4` and whose
+reference momenta and observation event transform exactly by the given frame steps.
+The bound includes each chart's native amplitude discrepancies from the common reference
+and the two centered phase errors. -/
 theorem free_wave_frame_refinement {I : Type*} [Fintype I] {branch : PropagatingBranch}
     (a b : PacketChart I branch) (nativeA nativeB reference : I → ℂ)
     (t t' : ℝ) (x x' : Fin 3 → ℝ) (steps : List FrameStep)
@@ -215,24 +225,11 @@ theorem free_wave_frame_refinement {I : Type*} [Fintype I] {branch : Propagating
         ((∑ i, ‖reference i‖) * freeFrequencyEnvelope branch a.dt a.radius)) +
       ((∑ i, ‖nativeB i-reference i‖) + |t'| *
         ((∑ i, ‖reference i‖) * freeFrequencyEnvelope branch b.dt b.radius)) := by
-  let target (chart : PacketChart I branch) (u : ℝ) (y : Fin 3 → ℝ) :=
-    phasePacket reference (fun i => spatialPacketPhase (chart.k i) y)
-      (fun i => Real.sqrt (branchContinuumSq branch (chart.k i))) u
-  have bound (chart : PacketChart I branch) (n : I → ℂ) (u : ℝ) (y : Fin 3 → ℝ)
-      (hstep : chart.dt ≤ 1/4) :
-      ‖chartPacket chart n u y - target chart u y‖ ≤
-        (∑ i, ‖n i-reference i‖) + |u| *
-          ((∑ i, ‖reference i‖) * freeFrequencyEnvelope branch chart.dt chart.radius) := by
-    apply (packet_component_error n reference _ _ _ u).trans
-    apply add_le_add le_rfl
-    apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
-    rw [Finset.sum_mul]
-    exact Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left
-      (free_chart_frequency_envelope chart i hstep) (norm_nonneg _)
-  apply two_frame_packet_bound _ _ (target a t x) (target b t' x') _ _
-    (bound a nativeA t x hstepA) (bound b nativeB t' x' hstepB)
-  unfold target phasePacket
-  simp_rw [← observed_phase_eq branch, hmode, hevent, frame_path_preserves_interval]
+  simpa only [Finset.sum_mul] using
+    chart_packet_comparison a b nativeA nativeB reference t t' x x' _ _
+      (fun i => free_chart_frequency_envelope a i hstepA)
+      (fun i => free_chart_frequency_envelope b i hstepB)
+      (fun i => by rw [hmode i, hevent, frame_path_preserves_interval])
 
 end
 end LeanLorentz

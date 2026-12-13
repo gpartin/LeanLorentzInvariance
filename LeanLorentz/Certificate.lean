@@ -1,3 +1,10 @@
+/-
+Copyright (c) 2026 G. D. Partin and the Lean Pool contributors.
+LeanPool PR #1325 review revisions by Vasily Ilin were adapted for this checkout.
+The imported portions are licensed under Apache-2.0 (LICENSES/Apache-2.0.txt).
+-/
+
+import LeanLorentz.AxialBoost
 import LeanLorentz.PacketSectorReadouts
 import Mathlib.Analysis.SpecialFunctions.Arsinh
 
@@ -25,7 +32,7 @@ theorem branch_frequency_sq_band (branch : PropagatingBranch) (k : LeanDirac.Lat
   cases branch <;> simp only [branchNativeSq, branchMassSq, chi0] <;> constructor <;> linarith
 
 /-- The chart can be built from its momentum band and step. Its phase
-is the positive principal root of the native centered law. -/
+is the nonnegative principal root of the native centered law. -/
 def packetChartOnBand {I : Type*} (branch : PropagatingBranch)
     (k : I → LeanDirac.LatticeMomentum) (dt r : ℝ)
     (hdt : 0 < dt) (hstep : dt ≤ 1/40)
@@ -38,7 +45,8 @@ def packetChartOnBand {I : Type*} (branch : PropagatingBranch)
         (branch_frequency_sq_band branch (k i) r hr hsmall (hk i)).2 (sq_nonneg dt)
       _ ≤ _ := by linarith
   have hroot (i : I) : Real.cos 1 ≤ root i ∧ root i ≤ 1 := by
-    have hcos := LeanDirac.cosine_phase_error_bound 1 (1/2) (by norm_num) (by norm_num) (by norm_num)
+    have hcos := LeanDirac.cosine_phase_error_bound 1 (1 / 2)
+      (by norm_num) (by norm_num) (by norm_num)
     have hgap : 43/48 ≤ 2*(1-Real.cos 1) := by
       have h := (abs_le.mp hcos).1
       norm_num at h
@@ -57,6 +65,7 @@ def packetChartOnBand {I : Type*} (branch : PropagatingBranch)
     unfold root
     ring
 
+/-- A common per-mode frequency error bound in terms of the time step and momentum radius. -/
 def uniformFrequencyBound (dt r : ℝ) : ℝ := Real.sqrt (40*r^4 + 20300*dt^2)
 
 theorem uniform_frequency_bound_tendsto_zero :
@@ -86,7 +95,8 @@ theorem packet_chart_frequency_budget {I : Type*} {branch : PropagatingBranch}
   have hθdt : θ ≤ 21*dt := by
     have hNative := (branch_frequency_sq_band branch (chart.k i) chart.radius
       chart.radiusNonnegative chart.radiusSmall (chart.band i)).2
-    have hlaw : 2*(1-Real.cos θ) = dt^2 * branchNativeSq branch (chart.k i) := chart.phaseLaw i
+    have hlaw : 2 * (1 - Real.cos θ) = dt ^ 2 * branchNativeSq branch (chart.k i) :=
+      chart.phaseLaw i
     rw [hlaw] at h
     have hLower := (abs_le.mp h).1
     have hUpper := mul_le_mul_of_nonneg_left hNative (sq_nonneg dt)
@@ -109,10 +119,12 @@ theorem chart_uniform_budget {I : Type*} [Fintype I] {branch : PropagatingBranch
   exact Finset.sum_le_sum fun i _ =>
     mul_le_mul_of_nonneg_left (packet_chart_frequency_budget chart i) (norm_nonneg _)
 
+/-- An elementary axial boost or spatial rotation of the continuum reference coordinates. -/
 inductive FrameStep where
   | boost (axis : Fin 3) (rapidity : ℝ)
   | rotate (axis : Fin 3) (angle : ℝ)
 
+/-- Apply a reference frame step to the temporal and spatial parts of a four-vector. -/
 def FrameStep.apply : FrameStep → FourVector → FourVector
   | .boost axis η => nativeContinuumBoost axis η
   | .rotate axis θ => nativeContinuumRotation axis θ
@@ -151,39 +163,6 @@ theorem free_packet_frame_certificate {I : Type*} [Fintype I] {branch : Propagat
     (add_le_add (add_le_add le_rfl (chart_uniform_budget a reference t))
       (add_le_add le_rfl (chart_uniform_budget b reference t')))
 
-def axialRestBoostMomentum (η : ℝ) : ℝ :=
-  chi0 * Real.sinh η / LeanDirac.c19ContinuumSpeed
-
-theorem axial_rest_boost_on_mass_shell (η : ℝ) :
-    nativeContinuumBoost 0 η (observedMomentum .matter (axialMomentum 0)) =
-      observedMomentum .matter (axialMomentum (axialRestBoostMomentum η)) := by
-  have hc : 0 < LeanDirac.c19ContinuumSpeed := by unfold LeanDirac.c19ContinuumSpeed; positivity
-  have hc2 : LeanDirac.c19ContinuumSpeed^2 = 12 := by
-    unfold LeanDirac.c19ContinuumSpeed
-    exact Real.sq_sqrt (by norm_num)
-  have hm : 0 < chi0 := by norm_num [chi0]
-  have he0 : Real.sqrt (branchContinuumSq .matter (axialMomentum 0)) = chi0 := by
-    simpa [branchContinuumSq, branchMassSq, axialMomentum, momentumNormSq, Matrix.head_cons,
-      Matrix.tail_cons] using Real.sqrt_sq hm.le
-  have he : Real.sqrt (branchContinuumSq .matter (axialMomentum (axialRestBoostMomentum η))) =
-      chi0 * Real.cosh η := by
-    apply (Real.sqrt_eq_iff_eq_sq (branch_continuum_nonnegative _ _) (by positivity)).2
-    simp [branchContinuumSq, branchMassSq, axialMomentum, momentumNormSq, axialRestBoostMomentum,
-      div_pow, hc2]
-    linear_combination -(chi0^2) * Real.cosh_sq_sub_sinh_sq η
-  have hC : Real.cosh (η/2)^2 + Real.sinh (η/2)^2 = Real.cosh η := by
-    rw [← Real.cosh_two_mul, show 2*(η/2) = η by ring]
-  have hS : 2 * Real.cosh (η/2) * Real.sinh (η/2) = Real.sinh η := by
-    rw [mul_right_comm, ← Real.sinh_two_mul, show 2*(η/2) = η by ring]
-  apply Prod.ext
-  · simp only [nativeContinuumBoost, observedMomentum, he0, he]
-    simp [LeanDirac.covariantObservableFiniteBoostEnergy, axialMomentum, hC, mul_comm]
-  · simp only [nativeContinuumBoost, observedMomentum, he0]
-    funext j
-    fin_cases j <;>
-      simp [LeanDirac.covariantObservableFiniteBoostMomentum, axialMomentum, hS, axialRestBoostMomentum]
-    field_simp
-
 theorem axial_rest_boost_band_iff (η r : ℝ) :
     |axialRestBoostMomentum η| ≤ r ↔
       |Real.sinh η| ≤ LeanDirac.c19ContinuumSpeed*r/chi0 := by
@@ -198,7 +177,8 @@ nonzero boost, with independent centered phases for its two charts. -/
 theorem nonzero_boosted_matter_charts :
     ∃ (η : ℝ) (a b : PacketChart Unit .matter), η ≠ 0 ∧
       a.k () = axialMomentum 0 ∧ b.k () = axialMomentum (1/8) ∧
-      observedMomentum .matter (b.k ()) = nativeContinuumBoost 0 η (observedMomentum .matter (a.k ())) ∧
+      observedMomentum .matter (b.k ()) =
+        nativeContinuumBoost 0 η (observedMomentum .matter (a.k ())) ∧
       chartPacket a (fun _ => 1) 0 (fun _ => 0) = 1 := by
   let c := LeanDirac.c19ContinuumSpeed
   let η := Real.arsinh (c/(8*chi0))

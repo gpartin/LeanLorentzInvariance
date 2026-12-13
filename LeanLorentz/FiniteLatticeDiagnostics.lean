@@ -1,5 +1,13 @@
+/-
+Copyright (c) 2026 G. D. Partin and the Lean Pool contributors.
+LeanPool PR #1325 review revisions by Vasily Ilin were adapted for this checkout.
+The imported portions are licensed under Apache-2.0 (LICENSES/Apache-2.0.txt).
+-/
+
+import LeanLorentz.CenteredMode
 import LeanLorentz.VacuumSectorChecks
 import Mathlib.Data.Fin.Tuple.Reflection
+import LeanDirac.LatticeArtifacts
 
 /-! # Quantitative spatial and temporal defects of the V3.7 vacuum spectrum -/
 
@@ -8,6 +16,7 @@ noncomputable section
 open LeanEinstein.V37Substrate
 open BigOperators
 
+/-- The squared Euclidean length of the lattice wave vector. -/
 def momentumNormSq (k : LeanDirac.LatticeMomentum) : ℝ := k 0^2 + k 1^2 + k 2^2
 
 /-- The exact stencil expressed in the three Cartesian cosines. -/
@@ -21,6 +30,7 @@ theorem transport_cartesian (k : LeanDirac.LatticeMomentum) :
   norm_num [LeanDirac.c19Weight, LeanDirac.c19Coord, Real.cos_add, Real.cos_sub, Real.cos_neg]
   ring
 
+/-- An oblique wave vector with the same length as an axial mode at `π`. -/
 def obliqueWitness : LeanDirac.LatticeMomentum :=
   ![2 * Real.pi / 3, 2 * Real.pi / 3, Real.pi / 3]
 
@@ -46,10 +56,33 @@ This identity controls the angular dependence of the first spatial correction. -
 theorem c19_fourth_moment (k : LeanDirac.LatticeMomentum) :
     (∑ n : LeanDirac.C19Neighbor,
         LeanDirac.c19Weight n * LeanDirac.c19PhaseAngle k n ^ 4) =
-      12 * momentumNormSq k ^ 2 := by
-  simp only [LeanDirac.c19PhaseAngle, Fin.sum_univ_ofNat]
-  norm_num [LeanDirac.c19Weight, LeanDirac.c19Coord, momentumNormSq]
-  ring
+      12 * momentumNormSq k ^ 2 :=
+  LeanDirac.free_fermion_c19_fourth_phase_moment_isotropic k
+
+/-- Exchanging the first and third axes relabels the corresponding face and edge offsets. -/
+private theorem axis_sixth_moment_relabel (r : ℝ) :
+    LeanDirac.freeFermionC19SixthPhaseMoment (axialMomentum r) =
+      LeanDirac.freeFermionC19SixthPhaseMoment (LeanDirac.freeFermionAxisMomentum r) := by
+  let swap : LeanDirac.C19Neighbor → LeanDirac.C19Neighbor :=
+    ![4, 5, 2, 3, 0, 1, 14, 16, 15, 17, 10, 12, 11, 13, 6, 8, 7, 9]
+  have involutive : Function.Involutive swap := by
+    intro n
+    fin_cases n <;> rfl
+  let relabel : LeanDirac.C19Neighbor ≃ LeanDirac.C19Neighbor :=
+    ⟨swap, swap, involutive, involutive⟩
+  have coord (n : LeanDirac.C19Neighbor) :
+      LeanDirac.c19Coord 2 n = LeanDirac.c19Coord 0 (relabel n) := by
+    fin_cases n <;> rfl
+  have weight (n : LeanDirac.C19Neighbor) :
+      LeanDirac.c19Weight n = LeanDirac.c19Weight (relabel n) := by
+    fin_cases n <;> rfl
+  unfold LeanDirac.freeFermionC19SixthPhaseMoment
+  apply Fintype.sum_equiv relabel
+  intro n
+  rw [← weight n]
+  simp only [LeanDirac.c19PhaseAngle, Fin.sum_univ_three, axialMomentum,
+    LeanDirac.freeFermionAxisMomentum, Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, zero_mul, zero_add, add_zero, coord]
 
 /-- At equal length, the sixth bond moment does distinguish an axis and
 a face diagonal. The shared fourth moment therefore does not imply exact
@@ -65,10 +98,18 @@ theorem c19_sixth_moment_axis_face (q : ℝ) :
   have h6 : (Real.sqrt 2)^6 = 8 := by
     rw [show (Real.sqrt 2)^6 = ((Real.sqrt 2)^2)^3 by ring, h]
     norm_num
-  simp only [LeanDirac.c19PhaseAngle, Fin.sum_univ_ofNat]
-  refine ⟨?_, ?_, ?_⟩ <;>
-    norm_num [axialMomentum, momentumNormSq, LeanDirac.c19Weight, LeanDirac.c19Coord] <;>
-    ring_nf <;> simp [h, h6] <;> ring
+  refine ⟨?_, ?_, ?_⟩
+  · norm_num [axialMomentum, momentumNormSq, Matrix.cons_val_two, mul_pow, h]
+    ring
+  · change LeanDirac.freeFermionC19SixthPhaseMoment (axialMomentum (Real.sqrt 2 * q)) = _
+    rw [axis_sixth_moment_relabel, LeanDirac.free_fermion_c19_sixth_axis_moment, mul_pow, h6]
+    ring
+  · have face : (![q, q, 0] : LeanDirac.LatticeMomentum) =
+        LeanDirac.freeFermionFaceDiagonalMomentum q := by
+      funext axis
+      fin_cases axis <;> rfl
+    change LeanDirac.freeFermionC19SixthPhaseMoment ![q, q, 0] = _
+    rw [face, LeanDirac.free_fermion_c19_sixth_face_diagonal_moment]
 
 /-- The two propagating branches have a common leading coefficient of 12
 with a uniform fourth-order error, after subtracting their own rest gaps. -/
@@ -101,7 +142,9 @@ theorem centered_frequency_error (dt θ frequencySq : ℝ) (hdt : dt ≠ 0)
     abs_of_nonneg (sq_nonneg dt)]
   exact div_le_div_of_nonneg_right hb (sq_nonneg dt)
 
+/-- The force coefficient recovered from the centered time dispersion law. -/
 def squaredFrequencyOfPhase (dt θ : ℝ) : ℝ := 2 * (1 - Real.cos θ) / dt^2
+/-- The square of the measured angular phase rate per unit time. -/
 def squaredPhaseRate (dt θ : ℝ) : ℝ := θ^2 / dt^2
 
 /-- The relationship between the derivatives of the measured phase rate

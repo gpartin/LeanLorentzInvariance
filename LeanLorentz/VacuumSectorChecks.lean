@@ -1,5 +1,10 @@
+/-
+Copyright (c) 2026 G. D. Partin and the Lean Pool contributors.
+LeanPool PR #1325 review revisions by Vasily Ilin were adapted for this checkout.
+The imported portions are licensed under Apache-2.0 (LICENSES/Apache-2.0.txt).
+-/
+
 import LeanLorentz.VacuumSpectrum
-import LeanLorentz.CenteredMode
 import LeanEinstein.Stage2.CorkscrewMaxwell
 
 /-! # The registered light and matter branches in the full vacuum spectrum -/
@@ -9,6 +14,7 @@ noncomputable section
 open LeanEinstein.V37Substrate
 open BigOperators
 
+/-- The lattice wave vector along the third Cartesian axis. -/
 def axialMomentum (k : ℝ) : LeanDirac.LatticeMomentum := ![0, 0, k]
 
 theorem axial_transport_symbol (k : ℝ) :
@@ -35,6 +41,7 @@ theorem dirac_frequency_is_transverse_branch (k : LeanDirac.LatticeMomentum) :
     (vacuumSquaredFrequencies k).2.1 =
       LeanDirac.uniformVacuumModalSquare LeanDirac.chi0 k := rfl
 
+/-- A uniform real-axis vacuum field with the canonical amplitude. -/
 def canonicalVacuumAxis : C3 := ![0, 0, 19]
 
 theorem canonical_vacuum_axis_density : density canonicalVacuumAxis = chi0^2 := by

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 G. D. Partin and the Lean Pool contributors.
+LeanPool PR #1325 review revisions by Vasily Ilin were adapted for this checkout.
+The imported portions are licensed under Apache-2.0 (LICENSES/Apache-2.0.txt).
+-/
+
 import LeanLorentz.PacketFrames
 import LeanLorentz.PacketReadout
 import LeanLorentz.NativePacketEvolution
@@ -65,7 +71,8 @@ theorem boosted_dirac_reference_preparation (axis : Fin 3) (rapidity : ℝ)
 /-- The positive-rest, zero-current witness already derived from the
 same action in C19FieldSectors. -/
 theorem pinned_dirac_rest_has_density_and_zero_current :
-    LeanDirac.uniformPhaseSpaceDensity chi0 (fun _ => 0) LeanEinstein.Stage2.FreeDiracSector.rest = 4 ∧
+    LeanDirac.uniformPhaseSpaceDensity chi0 (fun _ => 0)
+        LeanEinstein.Stage2.FreeDiracSector.rest = 4 ∧
       ∀ axis, LeanDirac.uniformPhaseSpaceCurrent axis chi0 (fun _ => 0)
         LeanEinstein.Stage2.FreeDiracSector.rest = 0 :=
   ⟨LeanEinstein.Stage2.FreeDiracSector.rest_mode.1,
@@ -88,13 +95,16 @@ theorem dirac_reference_velocity (energy px py pz : ℝ)
       fun j => (energy : ℂ) * z j := by
     funext j
     have hj := congrFun h j
-    fin_cases j <;>
-      simp [LeanDirac.cubicalStandardBeta, sub_eq_zero] at hj ⊢ <;>
-      first | exact hj | exact hj.symm
+    fin_cases j
+    all_goals
+      first
+      | exact (sub_eq_zero.mp hj).symm
+      | exact (sub_eq_zero.mp (neg_eq_zero.mp hj)).symm
   have heq : LeanDirac.uniformTwoChannelKleinGordonVector chi0 px py pz data =
       LeanDirac.uniformTwoChannelScale (-Complex.I * (energy : ℂ)) data := by
     apply LeanDirac.cubical_phase_readout_injective chi0 px py pz hm
-    rw [LeanDirac.cubical_phase_readout_intertwines _ _ _ _ hm, LeanDirac.cubical_phase_readout_scale]
+    rw [LeanDirac.cubical_phase_readout_intertwines _ _ _ _ hm,
+      LeanDirac.cubical_phase_readout_scale]
     change (fun j => -Complex.I * LeanDirac.cubicalStandardHamiltonian chi0 px py pz z j) =
       fun j => (-Complex.I * (energy : ℂ)) * z j
     rw [heigen]
@@ -105,7 +115,7 @@ theorem dirac_reference_velocity (energy px py pz : ℝ)
 /-- Applied to the actual centered native matter velocity, the Dirac
 component error separates time alignment from the phase-frequency error. -/
 theorem dirac_centered_component_error (dt theta energy px py pz : ℝ)
-    (u : LeanDirac.UniformCell2) (hdt : dt ≠ 0) (hθ : 0 ≤ theta) (j : Fin 4) :
+    (u : LeanDirac.UniformCell2) (hθ : 0 ≤ theta) (j : Fin 4) :
     ‖LeanDirac.cubicalPhaseReadout chi0 px py pz
           (u, fun i => centeredWaveSlope dt (-theta) * u i) j -
         LeanDirac.cubicalPhaseReadout chi0 px py pz
@@ -124,7 +134,7 @@ theorem dirac_centered_component_error (dt theta energy px py pz : ℝ)
         |theta/dt-energy| := by
       rw [← mul_sub, norm_mul, Complex.norm_I, one_mul, ← Complex.ofReal_sub,
         Complex.norm_real, Real.norm_eq_abs]
-    exact h.trans (add_le_add (centered_wave_slope_error dt theta hdt hθ) hrot.le)
+    exact h.trans (add_le_add (centered_wave_slope_error dt theta hθ) hrot.le)
   apply (dirac_readout_velocity_bound chi0 px py pz u _ _ j).trans
   simp only [← sub_mul, norm_mul, ← mul_add]
   norm_num [chi0, Complex.norm_real]
@@ -136,10 +146,10 @@ theorem dirac_centered_component_error (dt theta energy px py pz : ℝ)
 temporal difference, extended componentwise to a prepared finite packet. -/
 def nativeElectricAmplitude (dt theta : ℝ) (a : ℂ) : ℂ := -forwardWaveSlope dt (-theta) * a
 
-theorem electric_readout_error (dt theta : ℝ) (a : ℂ) (hdt : dt ≠ 0) (hθ : |theta| ≤ 1) :
+theorem electric_readout_error (dt theta : ℝ) (a : ℂ) (hθ : |theta| ≤ 1) :
     ‖nativeElectricAmplitude dt theta a - Complex.I * (theta/dt : ℝ) * a‖ ≤
       (theta^2 / |dt|) * ‖a‖ := by
-  have h := forward_wave_slope_error dt (-theta) hdt (by simpa using hθ)
+  have h := forward_wave_slope_error dt (-theta) (by simpa using hθ)
   have he : nativeElectricAmplitude dt theta a - Complex.I * (theta/dt : ℝ) * a =
       -((forwardWaveSlope dt (-theta) - Complex.I * ((-theta)/dt : ℝ)) * a) := by
     simp only [nativeElectricAmplitude, neg_div, Complex.ofReal_neg]
@@ -158,8 +168,8 @@ theorem magnetic_readout_error (firstAngle secondAngle : ℝ) (first second : �
       (Complex.I * (firstAngle : ℂ) * first - Complex.I * (secondAngle : ℂ) * second)‖ ≤
       firstAngle^2 * ‖first‖ + secondAngle^2 * ‖second‖ := by
   unfold nativeCurlComponent
-  have hfirst' := forward_wave_slope_error 1 firstAngle one_ne_zero hfirst
-  have hsecond' := forward_wave_slope_error 1 secondAngle one_ne_zero hsecond
+  have hfirst' := forward_wave_slope_error 1 firstAngle hfirst
+  have hsecond' := forward_wave_slope_error 1 secondAngle hsecond
   simp only [div_one, abs_one] at hfirst' hsecond'
   rw [show forwardWaveSlope 1 firstAngle * first - forwardWaveSlope 1 secondAngle * second -
        (Complex.I * (firstAngle : ℂ) * first - Complex.I * (secondAngle : ℂ) * second) =
@@ -170,8 +180,10 @@ theorem magnetic_readout_error (firstAngle secondAngle : ℝ) (first second : �
   exact add_le_add (mul_le_mul_of_nonneg_right hfirst' (norm_nonneg _))
     (mul_le_mul_of_nonneg_right hsecond' (norm_nonneg _))
 
+/-- The unit time vector in normalized reference coordinates. -/
 def timeDirection : FourVector := (1, 0)
 
+/-- The unit reference vector along Cartesian coordinate `j`. -/
 def spatialDirection (j : Fin 3) : FourVector :=
   (0, fun i => if i = j then 1 else 0)
 
@@ -198,25 +210,8 @@ theorem matched_packet_readout_bound {I : Type*} [Fintype I] {branch : Propagati
     ‖chartPacket a nativeA t x - chartPacket b nativeB t' x'‖ ≤
       ((∑ i, ‖nativeA i-reference i‖) + chartError a reference t) +
         ((∑ i, ‖nativeB i-reference i‖) + chartError b reference t') := by
-  let target (chart : PacketChart I branch) (u : ℝ) (y : Fin 3 → ℝ) :=
-    phasePacket reference (fun i => spatialPacketPhase (chart.k i) y)
-      (fun i => Real.sqrt (branchContinuumSq branch (chart.k i))) u
-  have hb (chart : PacketChart I branch) (n : I → ℂ) (u : ℝ) (y : Fin 3 → ℝ) :
-      ‖chartPacket chart n u y - target chart u y‖ ≤
-        (∑ i, ‖n i-reference i‖) + chartError chart reference u := by
-    apply (packet_component_error n reference _ _ _ u).trans
-    apply add_le_add le_rfl
-    apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
-    apply Finset.sum_le_sum
-    intro i _
-    exact mul_le_mul_of_nonneg_left
-      (branch_frequency_error branch (chart.k i) chart.dt (chart.theta i) chart.radius
-        chart.dtPositive (chart.lowPhase i).1 (chart.lowPhase i).2 chart.radiusNonnegative
-        (chart.band i) chart.radiusSmall (chart.phaseLaw i)) (norm_nonneg _)
-  apply two_frame_packet_bound _ _ (target a t x) (target b t' x') _ _
-    (hb a nativeA t x) (hb b nativeB t' x')
-  unfold target phasePacket
-  simp_rw [← observed_phase_eq branch, hpair]
+  exact chart_packet_comparison a b nativeA nativeB reference t t' x x' _ _
+    (chart_frequency_error a) (chart_frequency_error b) hpair
 
 theorem boosted_packet_readout_bound {I : Type*} [Fintype I] {branch : PropagatingBranch}
     (a b : PacketChart I branch) (nativeA nativeB reference : I → ℂ)

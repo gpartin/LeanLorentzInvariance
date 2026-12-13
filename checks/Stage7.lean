@@ -46,10 +46,15 @@ example {I : Type*} (a : PacketChart I .light) (axis : Fin 3)
 
 example : Real.tanh (Real.log 2) = 3/5 := log_two_reference_speed
 
+-- The algebraic slope identity extends to zero step.
+example (angle : ℝ) : centeredWaveSlope 0 angle = 0 := by
+  simp [centered_wave_slope_eq]
+
 open Lean in
 run_cmd do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
-  for name in #[``canonical_action_eq, ``lorentz_stage1, ``vacuum_modal_action,
+  for name in #[``canonical_action_eq, ``canonical_action_eq_dirac, ``lorentz_stage1,
+    ``vacuum_modal_action, ``chart_packet_comparison, ``centered_wave_slope_eq,
     ``centered_energy_controls, ``packet_chart_synchronous_update, ``packetChartOnBand,
     ``uniform_frequency_bound_tendsto_zero, ``packet_chart_frequency_budget,
     ``axial_rest_boost_band_iff, ``nonzero_boosted_matter_charts,

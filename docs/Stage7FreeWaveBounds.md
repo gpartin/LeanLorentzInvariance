@@ -5,7 +5,7 @@
 This extends `V405-LORENTZ007-BOUNDED-VACUUM-CERTIFICATE-20261213`.
 The open layer is the precision and domain of the existing free-wave
 estimate. Start with the complete quadratic vacuum spectrum of the
-same V3.7 action. Use its exact C19 symbol, positive principal phase
+same V3.7 action. Use its exact C19 symbol, nonnegative principal phase
 of the centered update, and the same continuum frame map and readouts.
 Keep the in-band finite-spacing directional counterexample.
 
@@ -44,7 +44,8 @@ the centered phase law gives the corresponding bound
 |ω_centered(k)² − ω_centered(k')²| ≤ (12/125) q⁶.
 ```
 
-Both phase increments are in `[0,1]`. The existing exact in-band
+Both phase increments are in `[0,1]` and satisfy the centered
+dispersion law at the same positive time step. The existing exact in-band
 counterexample continues to distinguish two equal-length directions
 at finite spacing. See [the Lean dispersion bounds](../LeanLorentz/FreeWaveDispersion.lean)
 and the [original counterexample](../LeanLorentz/Obstructions.lean).
@@ -65,9 +66,10 @@ momentum cube of radius `r≤1/2`, with principal phase in `[0,1]`.
 For finite packets, multiply each endpoint frequency bound by the
 absolute observation time and that chart's sum of reference
 amplitude norms. The two contributions add together with the two
-sums of component-amplitude errors. The theorem uses the established
-frame maps on both reference events and reference momenta. It
-retains the centered native evolution in each chart.
+sums of the caller's component-amplitude discrepancies. Each chart
+has a positive time step at most `1/4`. The reference momenta and
+evaluation event must transform exactly along the given frame path.
+The comparison retains the centered native evolution in each chart.
 
 At `r=0.15` and `dt=0.0025`, the previous generic per-mode phase-rate
 bound was about 0.384. The new bounds are 0.003375 for light and
@@ -86,10 +88,11 @@ cosh(η) r + |sinh(η)| √(m²+36 r²)/√12,
 ```
 
 where `m=0` for light and `m=19` for matter. This suffices for all
-three native boost axes. When the bound fits within the output band,
-Lean constructs the transformed chart using the positive continuum
-energy on the same mass shell and the independently determined
-centered phase on each transformed mode.
+three native boost axes. The whole-packet bound must fit within the
+requested output radius in `[0,1/2]`. The output chart uses one common
+time step satisfying `0 < dt ≤ 1/40` and assigns the exact boosted
+reference four-momentum to every mode. Its native phase uses the
+nonnegative principal frequency, which can be zero for light.
 
 The formal nonzero example works for every finite free light packet
 with input radius at most `1/8`. A boost of rapidity `log 2` fits
@@ -107,3 +110,14 @@ Python verifier rechecks the dependency pins, finite-spacing
 counterexamples and saved apparatus records. An independent
 fixed-seed check also summed the 18 original face and edge terms
 directly and checked the inequalities on 1,200 generated cases.
+
+## LeanPool review revisions
+
+Vasily Ilin's review revisions share the packet comparison proof and the
+axial rest and general boost proofs. The standalone port reuses the pinned
+C19 action and Dirac bond moments and lets the directional bound build
+without importing the field readouts. The slope formulas also hold at zero
+step as algebraic identities. The packet chart conditions above use
+positive time steps.
+[Statement clarifications](https://github.com/LeanPool/lean-pool/commit/2aed9b44bf932740dd5f7acd5b992ac1364e3f91)
+and [proof refactors](https://github.com/LeanPool/lean-pool/commit/e19538f82cda038ad2ec24d4e8ad6874699f0a18).

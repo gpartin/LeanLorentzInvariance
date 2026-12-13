@@ -93,3 +93,10 @@ stages. See [the certificate and top-down audit](docs/Stage7.md).
 The [refined free-wave certificate](docs/Stage7FreeWaveBounds.md) gives
 a uniform directional error, sharper phase bounds for light and matter,
 and a constructive momentum band for whole-packet boosts.
+
+## License
+
+The original standalone work is licensed under [MIT](LICENSE).
+Adapted review contributions from LeanPool PR #1325 retain their
+[Apache 2.0 terms](LICENSES/Apache-2.0.txt) and are attributed in the
+affected files.

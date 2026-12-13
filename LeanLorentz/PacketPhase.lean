@@ -1,3 +1,10 @@
+/-
+Copyright (c) 2026 G. D. Partin and the Lean Pool contributors.
+LeanPool PR #1325 review revisions by Vasily Ilin were adapted for this checkout.
+The imported portions are licensed under Apache-2.0 (LICENSES/Apache-2.0.txt).
+-/
+
+import LeanLorentz.CenteredMode
 import LeanLorentz.FiniteLatticeDiagnostics
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
@@ -7,17 +14,13 @@ namespace LeanLorentz
 noncomputable section
 open BigOperators
 
-def wavePhase (phase : ℝ) : ℂ := Complex.exp (Complex.I * (phase : ℂ))
-
 theorem wave_phase_add (a b : ℝ) : wavePhase (a+b) = wavePhase a * wavePhase b := by
   simp [wavePhase, mul_add, Complex.exp_add]
 
 theorem wave_phase_norm (a : ℝ) : ‖wavePhase a‖ = 1 :=
   Complex.norm_exp_I_mul_ofReal a
 
-theorem wave_phase_eq_multiplier (a : ℝ) : wavePhase a = phaseMultiplier a := by
-  unfold wavePhase phaseMultiplier
-  rw [mul_comm, Complex.exp_ofReal_mul_I]
+theorem wave_phase_eq_multiplier (a : ℝ) : wavePhase a = phaseMultiplier a := wave_phase_eq_cos_add_sin_mul_I a
 
 theorem wave_phase_difference (a b : ℝ) : ‖wavePhase a - wavePhase b‖ ≤ |a-b| := by
   conv_lhs =>
@@ -35,9 +38,8 @@ theorem centered_wave_phase_step (dt θ frequencySq phase : ℝ) (a : ℂ)
   by_cases h : a * wavePhase phase = 0
   · have ha := (mul_eq_zero.mp h).resolve_right (Complex.exp_ne_zero _)
     simp [ha]
-  have hs := (centered_phase_iff dt frequencySq θ (a * wavePhase phase) h).2 hphase
+  have hs := (centered_wave_phase_iff dt frequencySq θ (a * wavePhase phase) h).2 hphase
   rw [show phase - θ = phase + (-θ) by ring, wave_phase_add phase θ, wave_phase_add phase (-θ)]
-  simp only [wave_phase_eq_multiplier θ, wave_phase_eq_multiplier (-θ)]
   linear_combination hs
 
 /-- This finite superposition applies to each prepared field component. -/
@@ -65,6 +67,26 @@ theorem phase_packet_error {I : Type*} [Fintype I] (a : I → ℂ)
       rw [show (phase i - t * omega i) - (phase i - t * reference i) =
         -(t * (omega i - reference i)) by ring, abs_neg, abs_mul]
       ring
+
+/-- Varying both phase and readout amplitude over a packet introduces two
+separate terms. An upstream readout bound can be substituted into the
+amplitude term independently of the frequency error. -/
+theorem packet_component_error {I : Type*} [Fintype I]
+    (a b : I → ℂ) (phase native reference : I → ℝ) (t : ℝ) :
+    ‖phasePacket a phase native t - phasePacket b phase reference t‖ ≤
+      (∑ i, ‖a i - b i‖) + |t| * ∑ i, ‖b i‖ * |native i - reference i| := by
+  have hab : ‖phasePacket a phase native t - phasePacket b phase native t‖ ≤
+      ∑ i, ‖a i - b i‖ := by
+    unfold phasePacket
+    rw [← Finset.sum_sub_distrib]
+    apply (norm_sum_le _ _).trans
+    apply Finset.sum_le_sum
+    intro i _
+    rw [← sub_mul, norm_mul, wave_phase_norm, mul_one]
+  have h := dist_triangle (phasePacket a phase native t) (phasePacket b phase native t)
+    (phasePacket b phase reference t)
+  simp only [dist_eq_norm] at h
+  exact h.trans (add_le_add hab (phase_packet_error b phase native reference t))
 
 /-- Compare two packets in a common observation after separately estimating
 native evolution in each chart. A continuum reference equality must be
