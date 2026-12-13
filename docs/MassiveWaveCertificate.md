@@ -63,3 +63,44 @@ this fixture.
 
 Run `lake build`, `lake env lean checks/Stage7.lean`, and
 `python -B experiments/verify_massive_wave_bound.py`.
+
+## Interference, Dirac amplitudes, and directional sharpness
+
+The interference theorem reconstructs each packet using the corrected
+frequencies. It sums the complex mode amplitudes before taking the norm of
+the difference. The certified phase remainders still add. On matched
+reference events, Lean proves that the corrected-packet difference is
+bounded by the old absolute sum of signed mode shifts. See
+[the interference proof](../LeanLorentz/MatterPacketInterference.lean).
+
+For the same three-mode packet, the exact rational enclosure gives an
+upper bound below **0.000056**, compared with the previous certified
+bound of **0.000072** and the replayed discrepancy of **0.0000441009**.
+The verifier encloses the sine and cosine evaluations using Taylor
+remainders and the two 20-digit bounds for π proved in Mathlib.
+
+The [Dirac packet theorem](../LeanLorentz/DiracPacketAmplitude.lean) computes
+each amplitude from the cubical Dirac readout and the actual centered
+velocity. It constructs the second chart's data from the boosted reference
+spinor, then pulls the actual centered spinor back into the original frame
+before comparing a component. The reference velocity follows from the
+free Dirac residual. For the fixture's time steps and momenta, the
+certified amplitude error per unit sum of the two native position-component
+norms is at most **0.000471** in the first chart and **0.000474** after
+pulling the second chart back. The fixture specifies scalar amplitudes.
+These coefficients give the Dirac amplitude budget for any compatible
+spinor preparation at its momenta.
+
+The [sharp directional bound](../LeanLorentz/FreeWaveDispersion.lean)
+proves the exact sixth-moment range and bounds the eighth-order remainder.
+At equal wave-number magnitude `q`, the native squared-frequency symbol
+has directional spread at most `q⁶/60 + q⁸/560`. An axis and a face
+diagonal realize the `q⁶/60` leading spread. The corresponding centered
+bound is `(36/25)(q⁶/60 + q⁸/560)` when both phases lie in `[0,1]`
+at the same positive time step. This is at least **3.99 times tighter**
+than the earlier centered bound at the fixture's wavelengths.
+
+All three estimates use the native C19 coefficients and centered phase
+law. The packet results concern prepared free vacuum modes and specified
+readout components. The directional certificate retains a nonzero
+lattice fingerprint.

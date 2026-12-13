@@ -95,7 +95,9 @@ a uniform directional error, sharper phase bounds for light and matter,
 and a constructive momentum band for whole-packet boosts.
 The [signed massive-wave certificate](docs/MassiveWaveCertificate.md)
 bounds the same-action matter phase comparison with the leading
-frequency shifts kept together across the two frames.
+frequency shifts kept together across the two frames. Its refinements
+preserve interference, derive the centered Dirac amplitude budget,
+and sharpen the finite-spacing directional estimate.
 
 ## License
 

@@ -82,6 +82,32 @@ def mode_error(dt: Interval, k: tuple[Interval, ...]) -> tuple[Interval, Interva
     return shift, error
 
 
+def trig_enclosure(phase: Interval, parity: int) -> Interval:
+    # These rational endpoints are Real.pi_gt_d20 and Real.pi_lt_d20 in Mathlib.
+    pi = Interval(Fraction("3.14159265358979323846"), Fraction("3.14159265358979323847"))
+    turns = round(phase.midpoint() / (2 * pi.midpoint()))
+    reduced = phase - point(2 * turns) * pi
+    middle = (reduced.low + reduced.high) / 2
+    assert reduced.abs().high < 4
+    degree = 40
+    value = sum(((-1)**((n - parity) // 2) * middle**n / factorial(n)
+                 for n in range(parity, degree + 1, 2)), Fraction(0))
+    # The Taylor remainder and the unit Lipschitz bound cover the entire interval.
+    error = abs(middle)**(degree + 1) / factorial(degree + 1) + (reduced.high - reduced.low) / 2
+    return Interval(value - error, value + error)
+
+
+def corrected_phase(k, time, position, correction) -> Interval:
+    spatial = sum((v * x for v, x in zip(k, position, strict=True)), point(0))
+    return spatial - time * (reference_sq(k).sqrt() + correction)
+
+
+def dirac_amplitude_coefficient(dt, k, shift, error) -> Interval:
+    # The rate is nonnegative; its upper endpoint bounds the centered-velocity term.
+    phase_rate_upper = point((reference_sq(k).sqrt() + shift + error).high)
+    return (dt**2 * phase_rate_upper**3 / point(6) + shift.abs() + error) / point(19)
+
+
 def c19_transport(k: tuple[float, ...]) -> float:
     total = 0.0
     for axis in range(3):
@@ -124,12 +150,36 @@ def main() -> None:
     assert 9 * radius**4 <= 13600 * dt.low**2
     amplitudes = (1.0, 0.4, -0.25)
     bound = point(0)
+    real_gap = point(0)
+    imaginary_gap = point(0)
+    remainder = point(0)
+    dirac_a = []
+    dirac_b = []
+    half_cosine, half_sine = hyperbolic_bounds(Fraction("0.015") / 2)
     for first, second, amplitude in zip(k, boosted, amplitudes, strict=True):
         shift_a, error_a = mode_error(dt, first)
         shift_b, error_b = mode_error(dt, second)
-        pair_error = (t * shift_a - time * shift_b).abs() + t.abs() * error_a + time.abs() * error_b
-        bound += point(str(abs(amplitude))) * pair_error
+        weight = point(str(abs(amplitude)))
+        defect = t.abs() * error_a + time.abs() * error_b
+        bound += weight * ((t * shift_a - time * shift_b).abs() + defect)
+        remainder += weight * defect
+        phase_a = corrected_phase(first, t, x, shift_a)
+        phase_b = corrected_phase(second, time, position, shift_b)
+        real_gap += point(str(amplitude)) * (trig_enclosure(phase_a, 0) - trig_enclosure(phase_b, 0))
+        imaginary_gap += point(str(amplitude)) * (
+            trig_enclosure(phase_a, 1) - trig_enclosure(phase_b, 1))
+        dirac_a.append(dirac_amplitude_coefficient(dt, first, shift_a, error_a).high)
+        dirac_b.append(((half_cosine + half_sine) *
+                        dirac_amplitude_coefficient(dt, second, shift_b, error_b)).high)
     assert bound.high < Fraction("0.000072")
+    interference_bound = (real_gap.abs()**2 + imaginary_gap.abs()**2).sqrt() + remainder
+    assert interference_bound.high < Fraction("0.000056")
+    assert interference_bound.high < Fraction(4, 5) * bound.low
+    assert max(dirac_a) < Fraction("0.000471")
+    assert max(dirac_b) < Fraction("0.000474")
+    largest_s = max(sum((component**2 for component in mode), point(0)).high for mode in k + boosted)
+    directional_gain = Fraction(12, 125) / (Fraction(36, 25) * (Fraction(1, 60) + largest_s / 560))
+    assert directional_gain > Fraction("3.99")
     stage7 = point("1.65") * (t + time) * point(13600) * dt**2 / point(38)
     actual = abs(native_packet(k, amplitudes, t.midpoint(), (7, 2, 5), dt.midpoint()) -
                  native_packet(boosted, amplitudes, time.midpoint(),
@@ -139,6 +189,11 @@ def main() -> None:
     print(f"Previous Stage 7 envelope: {stage7.midpoint():.12g}")
     print(f"Signed bound (upper endpoint, displayed): {float(bound.high):.12g}")
     print("Exact rational check: signed bound < 0.000072")
+    print(f"Interference bound (upper endpoint, displayed): {float(interference_bound.high):.12g}")
+    print("Exact rational check: interference bound < 0.000056")
+    print(f"Dirac amplitude coefficient (maximum in A): {float(max(dirac_a)):.12g}")
+    print(f"Dirac amplitude coefficient (maximum after pulling B back): {float(max(dirac_b)):.12g}")
+    print(f"Directional bound improvement (smallest for fixture wavelengths): {float(directional_gain):.8g}")
 
 
 if __name__ == "__main__":
