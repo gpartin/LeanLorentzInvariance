@@ -93,6 +93,9 @@ stages. See [the certificate and top-down audit](docs/Stage7.md).
 The [refined free-wave certificate](docs/Stage7FreeWaveBounds.md) gives
 a uniform directional error, sharper phase bounds for light and matter,
 and a constructive momentum band for whole-packet boosts.
+The [signed massive-wave certificate](docs/MassiveWaveCertificate.md)
+bounds the same-action matter phase comparison with the leading
+frequency shifts kept together across the two frames.
 
 ## License
 

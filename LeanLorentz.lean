@@ -7,5 +7,6 @@ import LeanLorentz.AlignedInteraction
 import LeanLorentz.MovingClock
 import LeanLorentz.Certificate
 import LeanLorentz.FreeWavePhase
+import LeanLorentz.MassiveWaveCertificate
 import LeanLorentz.FreeBoostBand
 import LeanLorentz.Obstructions

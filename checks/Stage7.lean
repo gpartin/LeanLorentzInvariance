@@ -1,5 +1,6 @@
 import LeanLorentz.Certificate
 import LeanLorentz.FreeWavePhase
+import LeanLorentz.MassiveWaveCertificate
 import LeanLorentz.FreeBoostBand
 import LeanLorentz.Obstructions
 import LeanLorentz.MovingClock
@@ -62,7 +63,8 @@ run_cmd do
     ``transport_quartic_bounds, ``transport_equal_wavelength_bound,
     ``centered_equal_wavelength_bound, ``centered_chart_squared_bounds,
     ``light_chart_frequency_cubic, ``matter_chart_frequency_envelope,
-    ``free_wave_frame_refinement, ``boosted_wave_momentum_radius,
+    ``free_wave_frame_refinement, ``matter_chart_frequency_correction,
+    ``massive_wave_frame_refinement, ``boosted_wave_momentum_radius,
     ``boosted_wave_momentum_matches_shell, ``construct_axially_boosted_free_chart,
     ``log_two_light_packet_boost, ``log_two_reference_speed,
     ``in_band_direction_obstruction, ``centered_aligned_rest_obstruction,
