@@ -11,5 +11,7 @@ import LeanLorentz.MassiveWaveCertificate
 import LeanLorentz.MatterPacketInterference
 import LeanLorentz.DiracPacketAmplitude
 import LeanLorentz.DiracPacketFrame
+import LeanLorentz.DiracPacketWindow
+import LeanLorentz.FixedBoostRefinement
 import LeanLorentz.FreeBoostBand
 import LeanLorentz.Obstructions

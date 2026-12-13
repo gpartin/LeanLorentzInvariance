@@ -4,6 +4,8 @@ import LeanLorentz.MassiveWaveCertificate
 import LeanLorentz.MatterPacketInterference
 import LeanLorentz.DiracPacketAmplitude
 import LeanLorentz.DiracPacketFrame
+import LeanLorentz.DiracPacketWindow
+import LeanLorentz.FixedBoostRefinement
 import LeanLorentz.FreeBoostBand
 import LeanLorentz.Obstructions
 import LeanLorentz.MovingClock
@@ -71,6 +73,12 @@ run_cmd do
     ``corrected_matter_interference_le_mode_sum, ``centered_dirac_chart_amplitude_bound,
     ``dirac_axial_packet_interference_bound, ``positive_dirac_chart_residual,
     ``dirac_frame_packet_bound, ``face_diagonal_frame_direction,
+    ``centered_dirac_amplitude_from_force,
+    ``dirac_joint_packet_bound,
+    ``dirac_packet_window_bound,
+    ``fixed_calibrated_cell_cannot_shrink,
+    ``centered_native_frequency_tendsto,
+    ``fixed_boost_rest_dispersion_floor,
     ``c19_sixth_moment_sharp_bounds,
     ``c19_axis_face_direction_gap, ``centered_equal_wavelength_sharp,
     ``boosted_wave_momentum_radius,

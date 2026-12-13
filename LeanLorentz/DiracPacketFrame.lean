@@ -209,7 +209,7 @@ theorem dirac_frame_packet_bound {I : Type*} [Fintype I]
     rw [hread, covariant_observable_apply_inverse_lorentz_word] at h
     exact h
 
-/-- Conjugate a positive x boost by the inherited quarter-of-a-right-angle rotation.
+/-- Conjugate a positive x boost by the inherited 45-degree rotation.
 Only the two end charts have native histories. -/
 def faceDiagonalFrame (η : ℝ) : List FrameStep :=
   [.rotate 0 (Real.pi / 4), .boost 2 (-η), .rotate 0 (-(Real.pi / 4))]
