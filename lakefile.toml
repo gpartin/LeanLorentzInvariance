@@ -5,6 +5,16 @@ defaultTargets = ["LeanLorentz"]
 name = "LeanLorentz"
 
 [[require]]
-name = "C19FieldSectors"
-git = "https://github.com/gpartin/C19FieldSectors.git"
-rev = "04d1a57326b30c368095cc8e95f18757ae48890e"
+name = "C19Core"
+git = "https://github.com/gpartin/C19Core.git"
+rev = "42fa2f292425e150ec916830c7422ad3d5ef5d6b"
+
+[[require]]
+name = "LeanDiracDerivation"
+git = "https://github.com/gpartin/LeanDiracDerivation.git"
+rev = "340127503e4d5563369b29c740abcf1f6bc2561c"
+
+[[require]]
+name = "LeanMaxwellDerivation"
+git = "https://github.com/gpartin/LeanMaxwellDerivation.git"
+rev = "d097c32c77979b0fdd37470f9c70de91e99d6f5a"

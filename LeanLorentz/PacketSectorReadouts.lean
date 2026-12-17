@@ -1,7 +1,7 @@
 import LeanLorentz.PacketFrames
 import LeanLorentz.PacketReadout
 import LeanLorentz.NativePacketEvolution
-import LeanEinstein.Stage2.FreeDiracSector
+import FieldBridge
 
 /-! # Same-action field readouts used in the packet comparison -/
 

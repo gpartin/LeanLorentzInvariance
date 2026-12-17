@@ -30,7 +30,7 @@ python experiments/verify_stage7.py
 
 The starting action has the flat sixth power χ density well, the directed
 C19 area energy, the full χ spring and unit kinetic weight for both fields.
-The theorem identifies this action with the pinned C19FieldSectors and
+The theorem identifies this action with the C19Core compatibility and
 LeanDiracDerivation actions on arbitrary finite states and velocities,
 before linearization. Its arbitrary middle layer variation gives the two
 reciprocal centered equations in weak form against all complex site fields.
@@ -43,7 +43,7 @@ The full quadratic vacuum action separates into a nonpropagating massive
 Ψ component, two propagating massive Ψ components, and three gapless χ
 components. The finite Fourier basis and centered time law are checked
 independently of the preferred light and matter preparations. The light
-witness has the same dispersion as the pinned C19FieldSectors Maxwell
+witness has the same dispersion as the pinned LeanMaxwellDerivation
 launch. The transverse matter modes have the same coefficient as the pinned
 free Dirac sector. See [the spectrum and review](docs/Stage2.md).
 
@@ -59,7 +59,7 @@ scope](docs/Stage3.md).
 
 The packet comparison evolves finite vacuum superpositions on the centered
 grid and bounds the difference between reconstructed native readouts in
-rotated or boosted charts. It uses the C19FieldSectors Maxwell launch and
+rotated or boosted charts. It uses the LeanMaxwellDerivation launch and
 the free Dirac readout with native mass 19. Both charts must keep the wave
 momenta and timestep in the tested band. See [the first milestone and its
 boundaries](docs/Stage4.md).

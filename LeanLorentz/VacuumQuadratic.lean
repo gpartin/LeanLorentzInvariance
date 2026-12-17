@@ -104,10 +104,10 @@ theorem continuous_vacuum_energy_factor [Fintype S] (g : C19Lattice S)
   unfold vacuumEnergyFactor
   apply Continuous.add _ continuous_const
   apply Continuous.add
-  · apply continuous_finset_sum _ (fun i _ => ?_)
+  · apply continuous_finsetSum _ (fun i _ => ?_)
     simp only [density_line]
     fun_prop
-  · apply continuous_finset_sum _ (fun e _ => ?_)
+  · apply continuous_finsetSum _ (fun e _ => ?_)
     unfold density
     simp only [Fin.sum_univ_three, difference, wedge, c3Line, c3Add, c3ScaleReal]
     simp only [Complex.normSq_apply, Complex.sub_re, Complex.sub_im, Complex.add_re,
