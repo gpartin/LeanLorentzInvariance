@@ -22,7 +22,15 @@
 @@ -4,0 +19,2 @@
 +
 +@[expose] public section
-@@ -122 +138,2 @@
+@@ -16,0 +33 @@
++/-- Real probe supported along the third component. -/
+@@ -19,0 +37 @@
++/-- Crossing state with profiles in mutually orthogonal directions. -/
+@@ -22,0 +41 @@
++/-- Neighbor value minus the originating site value on a directed bond. -/
+@@ -25,0 +45 @@
++/-- Weighted sum of site minus neighbor differences. -/
+@@ -122 +142,2 @@
 -        (Stage1Native.stateLine (crossingState u v) (Stage1Native.pureChiDirection e) t) next) 0 0) :
 +        (Stage1Native.stateLine (crossingState u v)
 +          (Stage1Native.pureChiDirection e) t) next) 0 0) :
@@ -839,6 +847,8 @@
 @@ -61 +77 @@
 -    (h : gamma^2*(1-beta^2) = 1) :
 +    (h : gamma ^ 2 * (1 - beta ^ 2) = 1) :
+@@ -69,0 +86 @@
++/-- Test field confined to the first two components. -/
 --- a/LeanPool/C19FreeWaveLorentz/NativePacketEvolution.lean
 +++ b/LeanPool/C19FreeWaveLorentz/NativePacketEvolution.lean
 @@ -1 +1,15 @@

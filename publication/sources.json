@@ -3,13 +3,13 @@
   "repository": "LeanLorentzInvariance",
   "toolchain": "leanprover/lean4:v4.36.0",
   "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
-  "patch": "9827d81fc3f459284e67843b3e45cc6a92c9e78bb836db6586617f6a41c69670",
+  "patch": "a9a5478d31dc637038e621bdd592f79cb59f08af1598e65508591a22e5804db4",
   "modules": [
     {
       "file": "LeanPool/C19FreeWaveLorentz/AlignedInteraction.lean",
       "source": "LeanLorentz/AlignedInteraction.lean",
       "input": "9d55df8df8748e1b5ca6726c0715ff16f713cfd9b01068be3826ca71df2650ab",
-      "output": "2d8ad07e15b593b305a8bfd07192d9af274439d872f5e20c790c550aab743c7b",
+      "output": "2bc06a3854b011709709b1fd534c918455ee1ce0302b549ce3df9b80b3e5fee3",
       "role": "proof"
     },
     {
@@ -128,7 +128,7 @@
       "file": "LeanPool/C19FreeWaveLorentz/MovingClock.lean",
       "source": "LeanLorentz/MovingClock.lean",
       "input": "08105b8f3e9459f56d3643df898144808feb2a3a56da161e9224b13c0bb17b35",
-      "output": "6881ef69151914f1ab32c49ad39f933acfc6805d51c061fc418ba1a336a32f62",
+      "output": "9777b358aa0eda311404787c17dcd878bc54e5d8536e195a35f864dd4d3e442b",
       "role": "proof"
     },
     {
