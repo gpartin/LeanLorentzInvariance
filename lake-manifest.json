@@ -5,8 +5,8 @@
     {
       "type": "git",
       "url": "https://github.com/gpartin/LeanGravityDerivation.git",
-      "rev": "dc23a2b0e899feb807e326cf0e5ec1b8f2194670",
-      "inputRev": "dc23a2b0e899feb807e326cf0e5ec1b8f2194670",
+      "rev": "dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d",
+      "inputRev": "dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d",
       "subDir": null,
       "scope": "",
       "inherited": false,
@@ -17,8 +17,8 @@
     {
       "type": "git",
       "url": "https://github.com/gpartin/LeanMaxwellDerivation.git",
-      "rev": "d097c32c77979b0fdd37470f9c70de91e99d6f5a",
-      "inputRev": "d097c32c77979b0fdd37470f9c70de91e99d6f5a",
+      "rev": "cf286dd640731f6266bc4b017abcd0c9f0197813",
+      "inputRev": "cf286dd640731f6266bc4b017abcd0c9f0197813",
       "subDir": null,
       "scope": "",
       "inherited": false,
@@ -29,8 +29,8 @@
     {
       "type": "git",
       "url": "https://github.com/gpartin/LeanDiracDerivation.git",
-      "rev": "88320fa6e5e5be5f8333c09e674867fc4c8947a1",
-      "inputRev": "88320fa6e5e5be5f8333c09e674867fc4c8947a1",
+      "rev": "ea8060a4994a36c8b0f7c457f859759a680bc1de",
+      "inputRev": "ea8060a4994a36c8b0f7c457f859759a680bc1de",
       "subDir": null,
       "scope": "",
       "inherited": false,
@@ -41,8 +41,8 @@
     {
       "type": "git",
       "url": "https://github.com/gpartin/C19Core.git",
-      "rev": "42fa2f292425e150ec916830c7422ad3d5ef5d6b",
-      "inputRev": "42fa2f292425e150ec916830c7422ad3d5ef5d6b",
+      "rev": "256162ba4119650411258c4776638458ad21a481",
+      "inputRev": "256162ba4119650411258c4776638458ad21a481",
       "subDir": null,
       "scope": "",
       "inherited": false,
