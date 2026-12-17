@@ -1,0 +1,1865 @@
+--- a/LeanPool/C19FreeWaveLorentz/AlignedInteraction.lean
++++ b/LeanPool/C19FreeWaveLorentz/AlignedInteraction.lean
+@@ -1,2 +1,16 @@
+-import LeanLorentz.CanonicalAction
+-import LeanDirac.FinitePeriodicTangent
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanLorentzInvariance at commit
++ba1c66eb7764d62e64ec71a0d7cdf13090886ab1.
++The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
++-/
++
++module
++
++public import LeanPool.C19FreeWaveLorentz.CanonicalAction
++public import LeanPool.LatticeDiracDerivation.FinitePeriodicTangent
+@@ -4,0 +19,2 @@
++
++@[expose] public section
+@@ -122 +138,2 @@
+-        (Stage1Native.stateLine (crossingState u v) (Stage1Native.pureChiDirection e) t) next) 0 0) :
++        (Stage1Native.stateLine (crossingState u v)
++          (Stage1Native.pureChiDirection e) t) next) 0 0) :
+--- a/LeanPool/C19FreeWaveLorentz/AxialBoost.lean
++++ b/LeanPool/C19FreeWaveLorentz/AxialBoost.lean
+@@ -3 +3 @@
+-Released under Apache 2.0 license as described in the file LICENSE-LeanPool.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -12 +12 @@
+-The upstream MIT notice is included in REVIEWED-SOURCES.md.
++The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
+@@ -14,0 +15 @@
++module
+@@ -16,2 +17 @@
+-
+-import LeanLorentz.PacketFrames
++public import LeanPool.C19FreeWaveLorentz.PacketFrames
+@@ -22 +22 @@
+-
++@[expose] public section
+@@ -167,0 +168,21 @@
++/-- The lattice-coordinate axial momentum of a massive rest mode after a reference boost. -/
++def axialRestBoostMomentum (η : ℝ) : ℝ :=
++  chi0 * Real.sinh η / LeanDirac.c19ContinuumSpeed
++
++theorem axial_rest_boost_on_mass_shell (η : ℝ) :
++    nativeContinuumBoost 0 η (observedMomentum .matter (axialMomentum 0)) =
++      observedMomentum .matter (axialMomentum (axialRestBoostMomentum η)) := by
++  have hm : 0 < chi0 := by norm_num [chi0]
++  have he : Real.sqrt (branchContinuumSq .matter (axialMomentum 0)) = chi0 := by
++    simpa [branchContinuumSq, branchMassSq, axialMomentum, momentumNormSq, Matrix.head_cons,
++      Matrix.tail_cons] using Real.sqrt_sq hm.le
++  have hk : boostedWaveMomentum .matter 0 η (axialMomentum 0) =
++      axialMomentum (axialRestBoostMomentum η) := by
++    funext j
++    unfold boostedWaveMomentum nativeContinuumBoost observedMomentum
++    simp only [he, LeanDirac.covariantObservableFiniteBoostMomentum]
++    fin_cases j <;>
++      simp [axialMomentum, boost_half_sinh, axialRestBoostMomentum, mul_comm]
++  rw [← hk]
++  exact (boosted_wave_momentum_matches_shell .matter 0 η (axialMomentum 0)).symm
++
+--- a/LeanPool/C19FreeWaveLorentz/CanonicalAction.lean
++++ b/LeanPool/C19FreeWaveLorentz/CanonicalAction.lean
+@@ -1,2 +1,16 @@
+-import C19Core.Stationarity
+-import LeanDirac.SubstrateAction
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanLorentzInvariance at commit
++d57b98dc2b62998b4b7b140c95c5940babd85f2a.
++The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
++-/
++
++module
++
++public import LeanPool.C19FieldSectors.Stage1.Equations
++public import LeanPool.LatticeDiracDerivation.SubstrateAction
+@@ -6,4 +20,4 @@
+-The action is the pinned V3.7 finite C19 action. This stage exposes the position
+-energy in local terms and connects its two-step action to the unrestricted
+-centered equations. The tests in the variational statement are independent
+-complex site fields.
++The action is the pinned V3.7 finite C19 action. This stage expresses the area
++bond density using the Cartesian cross product and connects the inherited
++two-step action to the unrestricted centered equations. The variational
++statement uses independent complex site fields.
+@@ -10,0 +25,2 @@
++
++@[expose] public section
+@@ -15 +30,0 @@
+-open BigOperators
+@@ -34,10 +49,3 @@
+-def canonicalAction [Fintype S] (g : C19Lattice S) (q : State S) (v : Velocity S) :
+-    ℝ :=
+-  (∑ i, density (v.psiDot i)) / 2 + (∑ i, density (v.chiDot i)) / 2 -
+-    ((∑ i, ((density (q.chi i) - 19^2)^6 / (4 * 19^8) +
+-        density (q.chi i) * density (q.psi i) / 2 + density (q.psi i)^2 / 4)) +
+-      (∑ e : C19Edge S, c19Weight e.2 / (2 * 19^2) *
+-        density (difference (wedge (q.chi e.1) (q.psi e.1))
+-          (wedge (q.chi (g.neighbor e.1 e.2)) (q.psi (g.neighbor e.1 e.2))))) +
+-      ∑ e : C19Edge S, c19Weight e.2 / 2 *
+-        density (difference (q.chi e.1) (q.chi (g.neighbor e.1 e.2))))
++/-- The real-valued V3.7 action for two complex fields on a finite C19 lattice. -/
++abbrev canonicalAction [Fintype S] (g : C19Lattice S) (q : State S) (v : Velocity S) : ℝ :=
++  action g q v
+@@ -46,2 +54 @@
+-    (v : Velocity S) : canonicalAction g q v = action g q v := by
+-  simp only [canonicalAction, action, kinetic, potential, radialWell, chi0, one_mul]
++    (v : Velocity S) : canonicalAction g q v = action g q v := rfl
+@@ -56 +63,2 @@
+-  rw [canonical_action_eq, LeanDirac.normalized_substrate_action_uses_equal_grade_kinetic_weight]
++  change action g q v = _
++  rw [LeanDirac.normalized_substrate_action_uses_equal_grade_kinetic_weight]
+@@ -59 +67,2 @@
+-def canonicalTwoStepAction [Fintype S] (g : C19Lattice S) (dt : ℝ)
++/-- The sum of two left-endpoint discrete actions with shared middle state `q`. -/
++abbrev canonicalTwoStepAction [Fintype S] (g : C19Lattice S) (dt : ℝ)
+@@ -61,2 +70 @@
+-  dt * canonicalAction g p (Stage1Native.stateDifferenceVelocity dt p q) +
+-  dt * canonicalAction g q (Stage1Native.stateDifferenceVelocity dt q r)
++  LeanEinstein.Stage1.twoStepAction g dt p q r
+@@ -66,2 +74 @@
+-    canonicalTwoStepAction g dt p q r = LeanEinstein.Stage1.twoStepAction g dt p q r := by
+-  simp only [canonicalTwoStepAction, LeanEinstein.Stage1.twoStepAction, canonical_action_eq]
++    canonicalTwoStepAction g dt p q r = LeanEinstein.Stage1.twoStepAction g dt p q r := rfl
+@@ -80,5 +87 @@
+-  have same (p q r : State S) :
+-      canonicalTwoStepAction g dt p q r = LeanEinstein.FlatClock.twoStepAction g dt p q r :=
+-    (canonical_two_step_eq g dt p q r).trans rfl
+-  simpa only [same] using
+-    LeanEinstein.FlatClock.middle_variation g dt p q r u
++  exact LeanEinstein.FlatClock.middle_variation g dt p q r u
+@@ -91,2 +94,4 @@
+-      HasDerivAt (fun t => canonicalTwoStepAction g dt p (stateLine q (purePsiDirection e) t) r) 0 0 ∧
+-      HasDerivAt (fun t => canonicalTwoStepAction g dt p (stateLine q (pureChiDirection e) t) r) 0 0) ↔
++       HasDerivAt
++         (fun t => canonicalTwoStepAction g dt p (stateLine q (purePsiDirection e) t) r) 0 0 ∧
++       HasDerivAt
++         (fun t => canonicalTwoStepAction g dt p (stateLine q (pureChiDirection e) t) r) 0 0) ↔
+@@ -100,2 +105 @@
+-  simpa only [canonical_two_step_eq] using
+-    LeanEinstein.Stage1.equations_of_motion g dt hdt p q r
++  exact LeanEinstein.Stage1.equations_of_motion g dt hdt p q r
+--- a/LeanPool/C19FreeWaveLorentz/CenteredMode.lean
++++ b/LeanPool/C19FreeWaveLorentz/CenteredMode.lean
+@@ -1 +1,16 @@
+-import LeanLorentz.VacuumQuadratic
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanLorentzInvariance at commit
++d57b98dc2b62998b4b7b140c95c5940babd85f2a.
++The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
++-/
++
++module
++
++public import LeanPool.C19FreeWaveLorentz.VacuumQuadratic
++public import Mathlib.Analysis.Complex.Trigonometric
+@@ -3,0 +19,2 @@
++
++@[expose] public section
+@@ -11 +28 @@
+-  (Complex.normSq (q - p) + Complex.normSq (r - q)) / (2 * dt^2) -
++  (Complex.normSq (q - p) + Complex.normSq (r - q)) / (2 * dt ^ 2) -
+@@ -13,0 +31 @@
++/-- The centered recurrence residual from variation of the middle amplitude. -/
+@@ -15 +33 @@
+-  2 * q - p - r - (dt^2 * frequencySq : ℝ) * q
++  2 * q - p - r - (dt ^ 2 * frequencySq : ℝ) * q
+@@ -19,3 +37,3 @@
+-      ((modeResidual dt frequencySq p q r * star e).re / dt^2) 0 := by
+-  let a := (modeResidual dt frequencySq p q r * star e).re / dt^2
+-  let b := Complex.normSq e / dt^2 - frequencySq * Complex.normSq e / 2
++      ((modeResidual dt frequencySq p q r * star e).re / dt ^ 2) 0 := by
++  let a := (modeResidual dt frequencySq p q r * star e).re / dt ^ 2
++  let b := Complex.normSq e / dt ^ 2 - frequencySq * Complex.normSq e / 2
+@@ -24 +42 @@
+-      (fun t : ℝ => modeTwoStepAction dt frequencySq p q r + a*t + b*t^2) := by
++      (fun t : ℝ => modeTwoStepAction dt frequencySq p q r + a * t + b * t ^ 2) := by
+@@ -33 +51,2 @@
+-  convert ((hasDerivAt_const 0 (modeTwoStepAction dt frequencySq p q r)).fun_add hl).fun_add hq using 1 <;>
++  convert ((hasDerivAt_const 0 (modeTwoStepAction dt frequencySq p q r)).fun_add hl).fun_add hq
++    using 1 <;>
+@@ -41 +60 @@
+-      r = 2 * q - p - (dt^2 * frequencySq : ℝ) * q := by
++      r = 2 * q - p - (dt ^ 2 * frequencySq : ℝ) * q := by
+@@ -46 +65 @@
+-    change (R * star R).re / dt^2 = 0 at hzero
++    change (R * star R).re / dt ^ 2 = 0 at hzero
+@@ -52 +71 @@
+-    linear_combination -hR
++    linear_combination - hR
+@@ -59 +78,10 @@
+-def phaseMultiplier (θ : ℝ) : ℂ := (Real.cos θ : ℂ) + (Real.sin θ : ℂ) * Complex.I
++/-- The unit complex factor for a real phase angle in radians. -/
++def wavePhase (phase : ℝ) : ℂ := Complex.exp (Complex.I * (phase : ℂ))
++
++/-- The scalar recurrence's phase factor. -/
++abbrev phaseMultiplier := wavePhase
++
++theorem wave_phase_eq_cos_add_sin_mul_I (a : ℝ) :
++    wavePhase a = (Real.cos a : ℂ) + (Real.sin a : ℂ) * Complex.I := by
++  unfold wavePhase
++  rw [mul_comm, Complex.exp_ofReal_mul_I]
+@@ -64,4 +92,4 @@
+-    phaseMultiplier θ * q =
+-      2*q - phaseMultiplier (-θ) * q - (dt^2 * frequencySq : ℝ) * q ↔
+-    2 * (1 - Real.cos θ) = dt^2 * frequencySq := by
+-  have hsum : phaseMultiplier θ + phaseMultiplier (-θ) =
++    wavePhase θ * q =
++      2 * q - wavePhase (-θ) * q - (dt ^ 2 * frequencySq : ℝ) * q ↔
++    2 * (1 - Real.cos θ) = dt ^ 2 * frequencySq := by
++  have hsum : wavePhase θ + wavePhase (-θ) =
+@@ -69 +97 @@
+-    simp [phaseMultiplier, Real.cos_neg, Real.sin_neg]
++    simp [wave_phase_eq_cos_add_sin_mul_I, Real.cos_neg, Real.sin_neg]
+@@ -72,3 +100,3 @@
+-      phaseMultiplier θ * q -
+-        (2*q - phaseMultiplier (-θ) * q - (dt^2 * frequencySq : ℝ) * q) =
+-      ((2 * Real.cos θ - 2 + dt^2 * frequencySq : ℝ) : ℂ) * q := by
++      wavePhase θ * q -
++        (2 * q - wavePhase (-θ) * q - (dt ^ 2 * frequencySq : ℝ) * q) =
++      ((2 * Real.cos θ - 2 + dt ^ 2 * frequencySq : ℝ) : ℂ) * q := by
+@@ -76 +104 @@
+-      _ = (phaseMultiplier θ + phaseMultiplier (-θ) - 2 + (dt^2 * frequencySq : ℝ)) * q := by ring
++      _ = (wavePhase θ + wavePhase (-θ) - 2 + (dt ^ 2 * frequencySq : ℝ)) * q := by ring
+@@ -84,2 +112,2 @@
+-    (∃ θ : ℝ, 2 * (1 - Real.cos θ) = dt^2 * frequencySq) ↔
+-      0 ≤ dt^2 * frequencySq ∧ dt^2 * frequencySq ≤ 4 := by
++    (∃ θ : ℝ, 2 * (1 - Real.cos θ) = dt ^ 2 * frequencySq) ↔
++      0 ≤ dt ^ 2 * frequencySq ∧ dt ^ 2 * frequencySq ≤ 4 := by
+@@ -90,3 +118,3 @@
+-    refine ⟨Real.arccos (1 - dt^2 * frequencySq / 2), ?_⟩
+-    rw [Real.cos_arccos (by linarith : -1 ≤ 1 - dt^2 * frequencySq / 2)
+-      (by linarith : 1 - dt^2 * frequencySq / 2 ≤ 1)]
++    refine ⟨Real.arccos (1 - dt ^ 2 * frequencySq / 2), ?_⟩
++    rw [Real.cos_arccos (by linarith : -1 ≤ 1 - dt ^ 2 * frequencySq / 2)
++      (by linarith : 1 - dt ^ 2 * frequencySq / 2 ≤ 1)]
+@@ -109 +137 @@
+-    2 * min (1 - μ/4) (μ/4) * (Complex.normSq p + Complex.normSq q) ≤
++    2 * min (1 - μ / 4) (μ / 4) * (Complex.normSq p + Complex.normSq q) ≤
+@@ -112 +140 @@
+-      (1 - μ/4) * Complex.normSq (q - p) + (μ/4) * Complex.normSq (q + p) := by
++      (1 - μ / 4) * Complex.normSq (q - p) + (μ / 4) * Complex.normSq (q + p) := by
+@@ -121 +149 @@
+-    _ = min (1 - μ/4) (μ/4) *
++    _ = min (1 - μ / 4) (μ / 4) *
+--- a/LeanPool/C19FreeWaveLorentz/CenteredSecant.lean
++++ b/LeanPool/C19FreeWaveLorentz/CenteredSecant.lean
+@@ -3 +3 @@
+-Released under Apache 2.0 license as described in the file LICENSE-LeanPool.
++Released under Apache 2.0 license as described in the file LICENSE.
+--- a/LeanPool/C19FreeWaveLorentz/Certificate.lean
++++ b/LeanPool/C19FreeWaveLorentz/Certificate.lean
+@@ -1,2 +1,17 @@
+-import LeanLorentz.PacketSectorReadouts
+-import Mathlib.Analysis.SpecialFunctions.Arsinh
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanLorentzInvariance at commit
++d57b98dc2b62998b4b7b140c95c5940babd85f2a.
++The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
++-/
++
++module
++
++public import LeanPool.C19FreeWaveLorentz.AxialBoost
++public import LeanPool.C19FreeWaveLorentz.PacketSectorReadouts
++public import Mathlib.Analysis.SpecialFunctions.Arsinh
+@@ -4,0 +20,2 @@
++
++@[expose] public section
+@@ -12 +29 @@
+-    (r : ℝ) (hr : 0 ≤ r) (hsmall : 2*r ≤ 1) (hk : ∀ j, |k j| ≤ r) :
++    (r : ℝ) (hr : 0 ≤ r) (hsmall : 2 * r ≤ 1) (hk : ∀ j, |k j| ≤ r) :
+@@ -14,2 +31,2 @@
+-  have hr' : r ≤ 1/2 := by linarith
+-  have hcoord (j : Fin 3) : k j ^ 2 ≤ (1/2 : ℝ)^2 := by
++  have hr' : r ≤ 1 / 2 := by linarith
++  have hcoord (j : Fin 3) : k j ^ 2 ≤ (1 / 2 : ℝ) ^ 2 := by
+@@ -18 +35 @@
+-  have hnorm : momentumNormSq k ≤ 3/4 := by
++  have hnorm : momentumNormSq k ≤ 3 / 4 := by
+@@ -23 +40 @@
+-  change LeanDirac.c19TransportSymbol k - 12*momentumNormSq k ≤ 40*r^4 at hs
++  change LeanDirac.c19TransportSymbol k - 12 * momentumNormSq k ≤ 40 * r ^ 4 at hs
+@@ -28 +45 @@
+-is the positive principal root of the native centered law. -/
++is the nonnegative principal root of the native centered law. -/
+@@ -31,3 +48,3 @@
+-    (hdt : 0 < dt) (hstep : dt ≤ 1/40)
+-    (hr : 0 ≤ r) (hsmall : 2*r ≤ 1) (hk : ∀ i j, |k i j| ≤ r) : PacketChart I branch := by
+-  let root i := 1 - dt^2 * branchNativeSq branch (k i) / 2
++    (hdt : 0 < dt) (hstep : dt ≤ 1 / 40)
++    (hr : 0 ≤ r) (hsmall : 2 * r ≤ 1) (hk : ∀ i j, |k i j| ≤ r) : PacketChart I branch := by
++  let root i := 1 - dt ^ 2 * branchNativeSq branch (k i) / 2
+@@ -35 +52 @@
+-  have hmax (i : I) : dt^2 * branchNativeSq branch (k i) ≤ 373 / 1600 := by
++  have hmax (i : I) : dt ^ 2 * branchNativeSq branch (k i) ≤ 373 / 1600 := by
+@@ -37 +54 @@
+-      _ ≤ dt^2 * 373 := mul_le_mul_of_nonneg_left
++      _ ≤ dt ^ 2 * 373 := mul_le_mul_of_nonneg_left
+@@ -41,2 +58,3 @@
+-    have hcos := LeanDirac.cosine_phase_error_bound 1 (1/2) (by norm_num) (by norm_num) (by norm_num)
+-    have hgap : 43/48 ≤ 2*(1-Real.cos 1) := by
++    have hcos := LeanDirac.cosine_phase_error_bound 1 (1 / 2)
++      (by norm_num) (by norm_num) (by norm_num)
++    have hgap : 43 / 48 ≤ 2 * (1 - Real.cos 1) := by
+@@ -60 +78,2 @@
+-def uniformFrequencyBound (dt r : ℝ) : ℝ := Real.sqrt (40*r^4 + 20300*dt^2)
++/-- A common per-mode frequency error bound in terms of the time step and momentum radius. -/
++def uniformFrequencyBound (dt r : ℝ) : ℝ := Real.sqrt (40 * r ^ 4 + 20300 * dt ^ 2)
+@@ -80,2 +99,2 @@
+-  have hθ2 : θ^2 ≤ 1 := by nlinarith
+-  have hfour : θ^4 ≤ θ^2 := by
++  have hθ2 : θ ^ 2 ≤ 1 := by nlinarith
++  have hfour : θ ^ 4 ≤ θ ^ 2 := by
+@@ -84 +103 @@
+-  have h := LeanDirac.cosine_phase_error_bound θ (θ/2) (by positivity)
++  have h := LeanDirac.cosine_phase_error_bound θ (θ / 2) (by positivity)
+@@ -86 +105 @@
+-  have hθdt : θ ≤ 21*dt := by
++  have hθdt : θ ≤ 21 * dt := by
+@@ -89 +108,2 @@
+-    have hlaw : 2*(1-Real.cos θ) = dt^2 * branchNativeSq branch (chart.k i) := chart.phaseLaw i
++    have hlaw : 2 * (1 - Real.cos θ) = dt ^ 2 * branchNativeSq branch (chart.k i) :=
++      chart.phaseLaw i
+@@ -93 +113 @@
+-    have hSq : θ^2 ≤ (21*dt)^2 := by nlinarith [hLower, hUpper, hfour, sq_nonneg dt]
++    have hSq : θ ^ 2 ≤ (21 * dt) ^ 2 := by nlinarith [hLower, hUpper, hfour, sq_nonneg dt]
+@@ -97,2 +117,2 @@
+-  have hd0 : 0 < dt^2 := sq_pos_of_pos chart.dtPositive
+-  have hbudget : (5/48 : ℝ)*θ^4 / dt^2 ≤ 20300*dt^2 := by
++  have hd0 : 0 < dt ^ 2 := sq_pos_of_pos chart.dtPositive
++  have hbudget : (5 / 48 : ℝ) * θ ^ 4 / dt ^ 2 ≤ 20300 * dt ^ 2 := by
+@@ -111,0 +132 @@
++/-- An elementary axial boost or spatial rotation of the continuum reference coordinates. -/
+@@ -115,0 +137 @@
++/-- Apply a reference frame step to the temporal and spatial parts of a four-vector. -/
+@@ -142 +164 @@
+-      ((∑ i, ‖nativeA i-reference i‖) +
++      ((∑ i, ‖nativeA i - reference i‖) +
+@@ -144 +166 @@
+-      ((∑ i, ‖nativeB i-reference i‖) +
++      ((∑ i, ‖nativeB i - reference i‖) +
+@@ -154,33 +175,0 @@
+-def axialRestBoostMomentum (η : ℝ) : ℝ :=
+-  chi0 * Real.sinh η / LeanDirac.c19ContinuumSpeed
+-
+-theorem axial_rest_boost_on_mass_shell (η : ℝ) :
+-    nativeContinuumBoost 0 η (observedMomentum .matter (axialMomentum 0)) =
+-      observedMomentum .matter (axialMomentum (axialRestBoostMomentum η)) := by
+-  have hc : 0 < LeanDirac.c19ContinuumSpeed := by unfold LeanDirac.c19ContinuumSpeed; positivity
+-  have hc2 : LeanDirac.c19ContinuumSpeed^2 = 12 := by
+-    unfold LeanDirac.c19ContinuumSpeed
+-    exact Real.sq_sqrt (by norm_num)
+-  have hm : 0 < chi0 := by norm_num [chi0]
+-  have he0 : Real.sqrt (branchContinuumSq .matter (axialMomentum 0)) = chi0 := by
+-    simpa [branchContinuumSq, branchMassSq, axialMomentum, momentumNormSq, Matrix.head_cons,
+-      Matrix.tail_cons] using Real.sqrt_sq hm.le
+-  have he : Real.sqrt (branchContinuumSq .matter (axialMomentum (axialRestBoostMomentum η))) =
+-      chi0 * Real.cosh η := by
+-    apply (Real.sqrt_eq_iff_eq_sq (branch_continuum_nonnegative _ _) (by positivity)).2
+-    simp [branchContinuumSq, branchMassSq, axialMomentum, momentumNormSq, axialRestBoostMomentum,
+-      div_pow, hc2]
+-    linear_combination -(chi0^2) * Real.cosh_sq_sub_sinh_sq η
+-  have hC : Real.cosh (η/2)^2 + Real.sinh (η/2)^2 = Real.cosh η := by
+-    rw [← Real.cosh_two_mul, show 2*(η/2) = η by ring]
+-  have hS : 2 * Real.cosh (η/2) * Real.sinh (η/2) = Real.sinh η := by
+-    rw [mul_right_comm, ← Real.sinh_two_mul, show 2*(η/2) = η by ring]
+-  apply Prod.ext
+-  · simp only [nativeContinuumBoost, observedMomentum, he0, he]
+-    simp [LeanDirac.covariantObservableFiniteBoostEnergy, axialMomentum, hC, mul_comm]
+-  · simp only [nativeContinuumBoost, observedMomentum, he0]
+-    funext j
+-    fin_cases j <;>
+-      simp [LeanDirac.covariantObservableFiniteBoostMomentum, axialMomentum, hS, axialRestBoostMomentum]
+-    field_simp
+-
+@@ -189 +178 @@
+-      |Real.sinh η| ≤ LeanDirac.c19ContinuumSpeed*r/chi0 := by
++      |Real.sinh η| ≤ LeanDirac.c19ContinuumSpeed * r / chi0 := by
+@@ -200,2 +189,3 @@
+-      a.k () = axialMomentum 0 ∧ b.k () = axialMomentum (1/8) ∧
+-      observedMomentum .matter (b.k ()) = nativeContinuumBoost 0 η (observedMomentum .matter (a.k ())) ∧
++      a.k () = axialMomentum 0 ∧ b.k () = axialMomentum (1 / 8) ∧
++      observedMomentum .matter (b.k ()) =
++        nativeContinuumBoost 0 η (observedMomentum .matter (a.k ())) ∧
+@@ -204 +194 @@
+-  let η := Real.arsinh (c/(8*chi0))
++  let η := Real.arsinh (c / (8 * chi0))
+@@ -209 +199 @@
+-    have h := Real.sinh_arsinh (c/(8*chi0))
++    have h := Real.sinh_arsinh (c / (8 * chi0))
+@@ -213 +203 @@
+-  have hp : axialRestBoostMomentum η = 1/8 := by
++  have hp : axialRestBoostMomentum η = 1 / 8 := by
+@@ -216 +206 @@
+-    change chi0 * (c/(8*chi0)) / c = _
++    change chi0 * (c / (8 * chi0)) / c = _
+@@ -218 +208 @@
+-  let a := packetChartOnBand .matter (fun _ : Unit => axialMomentum 0) (1/80) (1/4)
++  let a := packetChartOnBand .matter (fun _ : Unit => axialMomentum 0) (1 / 80) (1 / 4)
+@@ -222 +212 @@
+-  let b := packetChartOnBand .matter (fun _ : Unit => axialMomentum (1/8)) (1/80) (1/4)
++  let b := packetChartOnBand .matter (fun _ : Unit => axialMomentum (1 / 8)) (1 / 80) (1 / 4)
+@@ -227 +217 @@
+-  · change observedMomentum .matter (axialMomentum (1/8)) =
++  · change observedMomentum .matter (axialMomentum (1 / 8)) =
+--- a/LeanPool/C19FreeWaveLorentz/CommonClock.lean
++++ b/LeanPool/C19FreeWaveLorentz/CommonClock.lean
+@@ -3 +3 @@
+-Released under Apache 2.0 license as described in the file LICENSE-LeanPool.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -6,0 +7 @@
++module
+@@ -8,5 +9,4 @@
+-
+-import LeanLorentz.FixedBoostRefinement
+-import LeanLorentz.RotationReadout
+-import LeanLorentz.PairedAsymptotics
+-import LeanLorentz.PairedRotation
++public import LeanPool.C19FreeWaveLorentz.FixedBoostRefinement
++public import LeanPool.C19FreeWaveLorentz.RotationReadout
++public import LeanPool.C19FreeWaveLorentz.PairedAsymptotics
++public import LeanPool.C19FreeWaveLorentz.PairedRotation
+@@ -21 +21 @@
+-
++@[expose] public section
+--- a/LeanPool/C19FreeWaveLorentz/DiracPacketAmplitude.lean
++++ b/LeanPool/C19FreeWaveLorentz/DiracPacketAmplitude.lean
+@@ -3 +3 @@
+-Released under Apache 2.0 license as described in the file LICENSE-LeanPool.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -9 +9 @@
+-The upstream MIT notice is included in REVIEWED-SOURCES.md.
++The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
+@@ -12,4 +12,4 @@
+-
+-
+-import LeanLorentz.MatterPacketInterference
+-import LeanDirac.GeneratedLorentzTransformations
++module
++
++public import LeanPool.C19FreeWaveLorentz.MatterPacketInterference
++public import LeanPool.LatticeDiracDerivation.GeneratedLorentzTransformations
+@@ -19 +19 @@
+-
++@[expose] public section
+@@ -76 +76 @@
+-    (mode.2 0) (mode.2 1) (mode.2 2) data.1 chart.dtPositive.ne' (chart.lowPhase i).1 j).trans ?_
++    (mode.2 0) (mode.2 1) (mode.2 2) data.1 (chart.lowPhase i).1 j).trans ?_
+@@ -81 +80,0 @@
+-set_option maxHeartbeats 600000 in
+--- a/LeanPool/C19FreeWaveLorentz/DiracPacketFrame.lean
++++ b/LeanPool/C19FreeWaveLorentz/DiracPacketFrame.lean
+@@ -3 +3 @@
+-Released under Apache 2.0 license as described in the file LICENSE-LeanPool.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -9 +9 @@
+-The upstream MIT notice is included in REVIEWED-SOURCES.md.
++The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
+@@ -11,0 +12 @@
++module
+@@ -13,2 +14 @@
+-
+-import LeanLorentz.DiracPacketAmplitude
++public import LeanPool.C19FreeWaveLorentz.DiracPacketAmplitude
+@@ -18 +18 @@
+-
++@[expose] public section
+--- a/LeanPool/C19FreeWaveLorentz/DiracPacketWindow.lean
++++ b/LeanPool/C19FreeWaveLorentz/DiracPacketWindow.lean
+@@ -3 +3 @@
+-Released under Apache 2.0 license as described in the file LICENSE-LeanPool.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -9 +9 @@
+-The upstream MIT notice is included in REVIEWED-SOURCES.md.
++The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
+@@ -12,3 +12,3 @@
+-
+-
+-import LeanLorentz.DiracPacketFrame
++module
++
++public import LeanPool.C19FreeWaveLorentz.DiracPacketFrame
+@@ -18 +18 @@
+-
++@[expose] public section
+@@ -57 +57 @@
+-  rw [centered_wave_slope_eq _ _ chart.dtPositive.ne', Real.sin_neg, neg_div, Complex.ofReal_neg, ← native_centered_rate_eq]
++  rw [centered_wave_slope_eq, Real.sin_neg, neg_div, Complex.ofReal_neg, ← native_centered_rate_eq]
+--- a/LeanPool/C19FreeWaveLorentz/FiniteLatticeDiagnostics.lean
++++ b/LeanPool/C19FreeWaveLorentz/FiniteLatticeDiagnostics.lean
+@@ -1 +1,19 @@
+-import LeanLorentz.VacuumSectorChecks
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanLorentzInvariance at commit
++d57b98dc2b62998b4b7b140c95c5940babd85f2a.
++The reused stencil moments and axis relabeling incorporate Vilin97's LeanPool PR #1325 revision
++e19538f82cda038ad2ec24d4e8ad6874699f0a18.
++The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
++-/
++
++module
++
++public import LeanPool.C19FreeWaveLorentz.VacuumSectorChecks
++public import Mathlib.Data.Fin.Tuple.Reflection
++import LeanPool.LatticeDiracDerivation.LatticeArtifacts
+@@ -3,0 +22,2 @@
++
++@[expose] public section
+@@ -10,3 +30,3 @@
+-def momentumNormSq (k : LeanDirac.LatticeMomentum) : ℝ := k 0^2 + k 1^2 + k 2^2
+-
+-set_option maxHeartbeats 1800000 in
++/-- The squared Euclidean length of the lattice wave vector. -/
++def momentumNormSq (k : LeanDirac.LatticeMomentum) : ℝ := k 0 ^ 2 + k 1 ^ 2 + k 2 ^ 2
++
+@@ -20,3 +40,2 @@
+-    LeanDirac.normSq_one_sub_exp_I]
+-  norm_num [LeanDirac.c19Weight, LeanDirac.c19PhaseAngle, LeanDirac.c19Coord,
+-    Fin.sum_univ_succ, Real.cos_add, Real.cos_sub, Real.cos_neg]
++    LeanDirac.normSq_one_sub_exp_I, LeanDirac.c19PhaseAngle, Fin.sum_univ_ofNat]
++  norm_num [LeanDirac.c19Weight, LeanDirac.c19Coord, Real.cos_add, Real.cos_sub, Real.cos_neg]
+@@ -24,0 +44 @@
++/-- An oblique wave vector with the same length as an axial mode at `π`. -/
+@@ -34 +54 @@
+-  have hc : Real.cos (2 * Real.pi / 3) = -(1/2 : ℝ) := by
++  have hc : Real.cos (2 * Real.pi / 3) = -(1 / 2 : ℝ) := by
+@@ -45 +64,0 @@
+-set_option maxHeartbeats 1800000 in
+@@ -51,6 +70,28 @@
+-      12 * momentumNormSq k ^ 2 := by
+-  norm_num [LeanDirac.c19Weight, LeanDirac.c19PhaseAngle, LeanDirac.c19Coord,
+-    Fin.sum_univ_succ, momentumNormSq]
+-  ring
+-
+-set_option maxHeartbeats 1800000 in
++      12 * momentumNormSq k ^ 2 :=
++  LeanDirac.free_fermion_c19_fourth_phase_moment_isotropic k
++
++/-- Exchanging the first and third axes relabels the corresponding face and edge offsets. -/
++private theorem axis_sixth_moment_relabel (r : ℝ) :
++    LeanDirac.freeFermionC19SixthPhaseMoment (axialMomentum r) =
++      LeanDirac.freeFermionC19SixthPhaseMoment (LeanDirac.freeFermionAxisMomentum r) := by
++  let swap : LeanDirac.C19Neighbor → LeanDirac.C19Neighbor :=
++    ![4, 5, 2, 3, 0, 1, 14, 16, 15, 17, 10, 12, 11, 13, 6, 8, 7, 9]
++  have involutive : Function.Involutive swap := by
++    intro n
++    fin_cases n <;> rfl
++  let relabel : LeanDirac.C19Neighbor ≃ LeanDirac.C19Neighbor :=
++    ⟨swap, swap, involutive, involutive⟩
++  have coord (n : LeanDirac.C19Neighbor) :
++      LeanDirac.c19Coord 2 n = LeanDirac.c19Coord 0 (relabel n) := by
++    fin_cases n <;> rfl
++  have weight (n : LeanDirac.C19Neighbor) :
++      LeanDirac.c19Weight n = LeanDirac.c19Weight (relabel n) := by
++    fin_cases n <;> rfl
++  unfold LeanDirac.freeFermionC19SixthPhaseMoment
++  apply Fintype.sum_equiv relabel
++  intro n
++  rw [← weight n]
++  simp only [LeanDirac.c19PhaseAngle, Fin.sum_univ_three, axialMomentum,
++    LeanDirac.freeFermionAxisMomentum, Matrix.cons_val_zero, Matrix.cons_val_one,
++    Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, zero_mul, zero_add, add_zero, coord]
++
+@@ -64,2 +105,2 @@
+-      (∑ n, LeanDirac.c19Weight n * LeanDirac.c19PhaseAngle axis n ^ 6) = 96*q^6 ∧
+-      (∑ n, LeanDirac.c19Weight n * LeanDirac.c19PhaseAngle face n ^ 6) = 144*q^6 := by
++      (∑ n, LeanDirac.c19Weight n * LeanDirac.c19PhaseAngle axis n ^ 6) = 96 * q ^ 6 ∧
++      (∑ n, LeanDirac.c19Weight n * LeanDirac.c19PhaseAngle face n ^ 6) = 144 * q ^ 6 := by
+@@ -67,3 +108,3 @@
+-  have h : (Real.sqrt 2)^2 = 2 := Real.sq_sqrt (by norm_num)
+-  have h6 : (Real.sqrt 2)^6 = 8 := by
+-    rw [show (Real.sqrt 2)^6 = ((Real.sqrt 2)^2)^3 by ring, h]
++  have h : (Real.sqrt 2) ^ 2 = 2 := Real.sq_sqrt (by norm_num)
++  have h6 : (Real.sqrt 2) ^ 6 = 8 := by
++    rw [show (Real.sqrt 2) ^ 6 = ((Real.sqrt 2) ^ 2) ^ 3 by ring, h]
+@@ -71,4 +112,12 @@
+-  refine ⟨?_, ?_, ?_⟩ <;>
+-    norm_num [axialMomentum, momentumNormSq, LeanDirac.c19Weight,
+-      LeanDirac.c19PhaseAngle, LeanDirac.c19Coord, Fin.sum_univ_succ] <;>
+-    ring_nf <;> simp [h, h6] <;> ring
++  refine ⟨?_, ?_, ?_⟩
++  · norm_num [axialMomentum, momentumNormSq, Matrix.cons_val_two, mul_pow, h]
++    ring
++  · change LeanDirac.freeFermionC19SixthPhaseMoment (axialMomentum (Real.sqrt 2 * q)) = _
++    rw [axis_sixth_moment_relabel, LeanDirac.free_fermion_c19_sixth_axis_moment, mul_pow, h6]
++    ring
++  · have face : (![q, q, 0] : LeanDirac.LatticeMomentum) =
++        LeanDirac.freeFermionFaceDiagonalMomentum q := by
++      funext axis
++      fin_cases axis <;> rfl
++    change LeanDirac.freeFermionC19SixthPhaseMoment ![q, q, 0] = _
++    rw [face, LeanDirac.free_fermion_c19_sixth_face_diagonal_moment]
+@@ -80,2 +129,2 @@
+-    |(vacuumSquaredFrequencies k).2.1 - chi0^2 - 12 * momentumNormSq k| ≤ 40 * radius^4 ∧
+-    |(vacuumSquaredFrequencies k).2.2 - 12 * momentumNormSq k| ≤ 40 * radius^4 := by
++    |(vacuumSquaredFrequencies k).2.1 - chi0 ^ 2 - 12 * momentumNormSq k| ≤ 40 * radius ^ 4 ∧
++    |(vacuumSquaredFrequencies k).2.2 - 12 * momentumNormSq k| ≤ 40 * radius ^ 4 := by
+@@ -83 +132 @@
+-  change |LeanDirac.c19TransportSymbol k - 12 * momentumNormSq k| ≤ 40 * radius^4 at b
++  change |LeanDirac.c19TransportSymbol k - 12 * momentumNormSq k| ≤ 40 * radius ^ 4 at b
+@@ -89,2 +138,2 @@
+-    (hθ : |θ| ≤ 1) (hphase : 2 * (1 - Real.cos θ) = dt^2 * frequencySq) :
+-    |(θ / dt)^2 - frequencySq| ≤ (5 / 48 : ℝ) * θ^4 / dt^2 := by
++    (hθ : |θ| ≤ 1) (hphase : 2 * (1 - Real.cos θ) = dt ^ 2 * frequencySq) :
++    |(θ / dt) ^ 2 - frequencySq| ≤ (5 / 48 : ℝ) * θ ^ 4 / dt ^ 2 := by
+@@ -93 +142 @@
+-  have ha : |θ|^4 = θ^4 := by
++  have ha : |θ|^4 = θ ^ 4 := by
+@@ -95 +144 @@
+-      _ = (|θ|^2)^2 := by ring
++      _ = (|θ|^2) ^ 2 := by ring
+@@ -97 +146 @@
+-  have hb : |θ^2 - dt^2 * frequencySq| ≤ (5/48 : ℝ) * θ^4 := by
++  have hb : |θ ^ 2 - dt ^ 2 * frequencySq| ≤ (5 / 48 : ℝ) * θ ^ 4 := by
+@@ -100,4 +149,4 @@
+-      _ ≤ (5/3 : ℝ) * (|θ|/2)^4 := b
+-      _ = (5/48 : ℝ) * θ^4 := by rw [div_pow, ha]; ring
+-  rw [div_pow, show θ^2 / dt^2 - frequencySq =
+-    (θ^2 - dt^2 * frequencySq) / dt^2 by field_simp, abs_div,
++      _ ≤ (5 / 3 : ℝ) * (|θ|/2) ^ 4 := b
++      _ = (5 / 48 : ℝ) * θ ^ 4 := by rw [div_pow, ha]; ring
++  rw [div_pow, show θ ^ 2 / dt ^ 2 - frequencySq =
++    (θ ^ 2 - dt ^ 2 * frequencySq) / dt ^ 2 by field_simp, abs_div,
+@@ -107,2 +156,4 @@
+-def squaredFrequencyOfPhase (dt θ : ℝ) : ℝ := 2 * (1 - Real.cos θ) / dt^2
+-def squaredPhaseRate (dt θ : ℝ) : ℝ := θ^2 / dt^2
++/-- The force coefficient recovered from the centered time dispersion law. -/
++def squaredFrequencyOfPhase (dt θ : ℝ) : ℝ := 2 * (1 - Real.cos θ) / dt ^ 2
++/-- The square of the measured angular phase rate per unit time. -/
++def squaredPhaseRate (dt θ : ℝ) : ℝ := θ ^ 2 / dt ^ 2
+@@ -114,2 +165,2 @@
+-    HasDerivAt (squaredFrequencyOfPhase dt) (2 * Real.sin θ / dt^2) θ ∧
+-    HasDerivAt (squaredPhaseRate dt) (2 * θ / dt^2) θ := by
++    HasDerivAt (squaredFrequencyOfPhase dt) (2 * Real.sin θ / dt ^ 2) θ ∧
++    HasDerivAt (squaredPhaseRate dt) (2 * θ / dt ^ 2) θ := by
+@@ -119,2 +170,4 @@
+-        (dt^2) using 1 <;> simp
+-  · convert (hasDerivAt_pow 2 θ).div_const (dt^2) using 1 <;> norm_num
++        (dt ^ 2) using 1
++    simp
++  · convert (hasDerivAt_pow 2 θ).div_const (dt ^ 2) using 1
++    norm_num
+@@ -123 +176 @@
+-    squaredFrequencyOfPhase (1/19) (Real.pi/3) = chi0^2 := by
++    squaredFrequencyOfPhase (1 / 19) (Real.pi / 3) = chi0 ^ 2 := by
+@@ -129 +182 @@
+-    (hpos : 0 < momentumNormSq k) (hsmall : 12 * momentumNormSq k < chi0^2) :
++    (hpos : 0 < momentumNormSq k) (hsmall : 12 * momentumNormSq k < chi0 ^ 2) :
+@@ -153 +206 @@
+-  exact mul_left_cancel₀ hc ((div_left_inj' hb').mp hspeed)
++  exact mul_left_cancel₀ hc ((div_left_inj₀ hb').mp hspeed)
+--- a/LeanPool/C19FreeWaveLorentz/FixedBoostRefinement.lean
++++ b/LeanPool/C19FreeWaveLorentz/FixedBoostRefinement.lean
+@@ -3 +3 @@
+-Released under Apache 2.0 license as described in the file LICENSE-LeanPool.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -9 +9 @@
+-The upstream MIT notice is included in REVIEWED-SOURCES.md.
++The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
+@@ -11,0 +12 @@
++module
+@@ -13,3 +14,2 @@
+-
+-import LeanLorentz.FreeWavePhase
+-import LeanLorentz.FreeBoostBand
++public import LeanPool.C19FreeWaveLorentz.FreeWavePhase
++public import LeanPool.C19FreeWaveLorentz.FreeBoostBand
+@@ -19 +19 @@
+-
++@[expose] public section
+--- a/LeanPool/C19FreeWaveLorentz/FreeBoostBand.lean
++++ b/LeanPool/C19FreeWaveLorentz/FreeBoostBand.lean
+@@ -1 +0,0 @@
+-import LeanLorentz.AxialBoost
+@@ -4 +3 @@
+-Released under Apache 2.0 license as described in the file LICENSE-LeanPool.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -11 +10 @@
+-The upstream MIT notice is included in REVIEWED-SOURCES.md.
++The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
+@@ -13,0 +13 @@
++module
+@@ -15,2 +15 @@
+-
+-import LeanLorentz.Certificate
++public import LeanPool.C19FreeWaveLorentz.Certificate
+@@ -20 +19 @@
+-
++@[expose] public section
+--- a/LeanPool/C19FreeWaveLorentz/FreeWaveDispersion.lean
++++ b/LeanPool/C19FreeWaveLorentz/FreeWaveDispersion.lean
+@@ -3 +3 @@
+-Released under Apache 2.0 license as described in the file LICENSE-LeanPool.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -12 +12 @@
+-The upstream MIT notice is included in REVIEWED-SOURCES.md.
++The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
+@@ -15,5 +15,5 @@
+-
+-
+-import LeanLorentz.PacketBand
+-import LeanDirac.LatticeArtifacts
+-import Mathlib.Analysis.Calculus.Taylor
++module
++
++public import LeanPool.C19FreeWaveLorentz.PacketBand
++public import LeanPool.LatticeDiracDerivation.LatticeArtifacts
++public import Mathlib.Analysis.Calculus.Taylor
+@@ -24 +24 @@
+-
++@[expose] public section
+--- a/LeanPool/C19FreeWaveLorentz/FreeWavePhase.lean
++++ b/LeanPool/C19FreeWaveLorentz/FreeWavePhase.lean
+@@ -1 +0,0 @@
+-import LeanLorentz.ReviewedComparison
+@@ -4 +3 @@
+-Released under Apache 2.0 license as described in the file LICENSE-LeanPool.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -13 +12 @@
+-The upstream MIT notice is included in REVIEWED-SOURCES.md.
++The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
+@@ -16,4 +15,4 @@
+-
+-
+-import LeanLorentz.FreeWaveDispersion
+-import LeanLorentz.Certificate
++module
++
++public import LeanPool.C19FreeWaveLorentz.FreeWaveDispersion
++public import LeanPool.C19FreeWaveLorentz.Certificate
+@@ -23 +22 @@
+-
++@[expose] public section
+--- a/LeanPool/C19FreeWaveLorentz/MassiveWaveCertificate.lean
++++ b/LeanPool/C19FreeWaveLorentz/MassiveWaveCertificate.lean
+@@ -3 +3 @@
+-Released under Apache 2.0 license as described in the file LICENSE-LeanPool.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -10 +10 @@
+-The upstream MIT notice is included in REVIEWED-SOURCES.md.
++The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
+@@ -13,3 +13,3 @@
+-
+-
+-import LeanLorentz.FreeWavePhase
++module
++
++public import LeanPool.C19FreeWaveLorentz.FreeWavePhase
+@@ -19 +19 @@
+-
++@[expose] public section
+--- a/LeanPool/C19FreeWaveLorentz/MatterPacketInterference.lean
++++ b/LeanPool/C19FreeWaveLorentz/MatterPacketInterference.lean
+@@ -3 +3 @@
+-Released under Apache 2.0 license as described in the file LICENSE-LeanPool.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -9 +9 @@
+-The upstream MIT notice is included in REVIEWED-SOURCES.md.
++The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
+@@ -11,0 +12 @@
++module
+@@ -13,2 +14 @@
+-
+-import LeanLorentz.MassiveWaveCertificate
++public import LeanPool.C19FreeWaveLorentz.MassiveWaveCertificate
+@@ -18 +18 @@
+-
++@[expose] public section
+--- a/LeanPool/C19FreeWaveLorentz/MovingClock.lean
++++ b/LeanPool/C19FreeWaveLorentz/MovingClock.lean
+@@ -1,2 +1,16 @@
+-import LeanLorentz.AlignedInteraction
+-import LeanLorentz.PacketSectorReadouts
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanLorentzInvariance at commit
++ba1c66eb7764d62e64ec71a0d7cdf13090886ab1.
++The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
++-/
++
++module
++
++public import LeanPool.C19FreeWaveLorentz.AlignedInteraction
++public import LeanPool.C19FreeWaveLorentz.PacketSectorReadouts
+@@ -4,0 +19,2 @@
++
++@[expose] public section
+@@ -21,3 +37,3 @@
+-    (hk : k₁ ≠ k₂) (he : e₁+e₂ ≠ 0)
+-    (h₁ : e₁^2 = m^2+c^2*k₁^2) (h₂ : e₂^2 = m^2+c^2*k₂^2) :
+-    (e₁-e₂)/(k₁-k₂) = c^2*(k₁+k₂)/(e₁+e₂) := by
++    (hk : k₁ ≠ k₂) (he : e₁ + e₂ ≠ 0)
++    (h₁ : e₁ ^ 2 = m ^ 2 + c ^ 2 * k₁ ^ 2) (h₂ : e₂ ^ 2 = m ^ 2 + c ^ 2 * k₂ ^ 2) :
++    (e₁ - e₂) / (k₁ - k₂) = c ^ 2 * (k₁ + k₂) / (e₁ + e₂) := by
+@@ -31 +47 @@
+-    (he : e ≠ 0) (hshell : e^2 = m^2+c^2*k^2) :
++    (he : e ≠ 0) (hshell : e ^ 2 = m ^ 2 + c ^ 2 * k ^ 2) :
+@@ -49,2 +65,2 @@
+-    (h₁ : t₁ - d₁ = a+b*x₁+e₁) (h₂ : t₂ - d₂ = a+b*x₂+e₂)
+-    (h₃ : t₃ - d₃ = a+b*x₃+e₃) :
++    (h₁ : t₁ - d₁ = a + b * x₁ + e₁) (h₂ : t₂ - d₂ = a + b * x₂ + e₂)
++    (h₃ : t₃ - d₃ = a + b * x₃ + e₃) :
+@@ -61 +77 @@
+-    (h : gamma^2*(1-beta^2) = 1) :
++    (h : gamma ^ 2 * (1 - beta ^ 2) = 1) :
+--- a/LeanPool/C19FreeWaveLorentz/NativePacketEvolution.lean
++++ b/LeanPool/C19FreeWaveLorentz/NativePacketEvolution.lean
+@@ -1 +1,15 @@
+-import LeanLorentz.PacketBand
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanLorentzInvariance at commit
++d57b98dc2b62998b4b7b140c95c5940babd85f2a.
++The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
++-/
++
++module
++
++public import LeanPool.C19FreeWaveLorentz.PacketBand
+@@ -3,0 +18,2 @@
++
++@[expose] public section
+@@ -16,0 +33 @@
++/-- A spatial plane wave on the infinite lattice with an overall phase offset and amplitude. -/
+@@ -40,2 +57,2 @@
+-  change (branchMassSq branch : ℂ)*q + 2*(∑ n : LeanDirac.C19Neighbor,
+-    (LeanDirac.c19Weight n : ℂ)*(q-q*LeanDirac.c19Character k n)) = _
++  change (branchMassSq branch : ℂ) * q + 2 * (∑ n : LeanDirac.C19Neighbor,
++    (LeanDirac.c19Weight n : ℂ) * (q - q * LeanDirac.c19Character k n)) = _
+@@ -43 +60 @@
+-      (LeanDirac.c19Weight n : ℂ)*(q-q*LeanDirac.c19Character k n)) =
++      (LeanDirac.c19Weight n : ℂ) * (q - q * LeanDirac.c19Character k n)) =
+@@ -45 +62 @@
+-        (LeanDirac.c19Weight n : ℂ)*(1-LeanDirac.c19Character k n))*q := by
++        (LeanDirac.c19Weight n : ℂ) * (1 - LeanDirac.c19Character k n)) * q := by
+@@ -55 +72,2 @@
+-    nativeBranchOperator branch (fun i => ∑ j, q j i) x = ∑ j, nativeBranchOperator branch (q j) x := by
++    nativeBranchOperator branch (fun i => ∑ j, q j i) x =
++      ∑ j, nativeBranchOperator branch (q j) x := by
+@@ -68,4 +86,4 @@
+-    (hphase : 2*(1-Real.cos theta) = dt^2 * branchNativeSq branch k) :
+-    nativeModeHistory k theta a (n+1) i =
+-      2*nativeModeHistory k theta a n i - nativeModeHistory k theta a (n-1) i -
+-        (dt^2 : ℝ)*nativeBranchOperator branch (nativeModeHistory k theta a n) i := by
++    (hphase : 2 * (1 - Real.cos theta) = dt ^ 2 * branchNativeSq branch k) :
++    nativeModeHistory k theta a (n + 1) i =
++      2 * nativeModeHistory k theta a n i - nativeModeHistory k theta a (n - 1) i -
++        (dt ^ 2 : ℝ) * nativeBranchOperator branch (nativeModeHistory k theta a n) i := by
+@@ -73,2 +91,2 @@
+-    (LeanDirac.latticePhase k i - (n : ℝ)*theta) a (by simpa using hphase)
+-  rw [show nativeModeHistory k theta a n = nativePlane k (-(n : ℝ)*theta) a from rfl,
++    (LeanDirac.latticePhase k i - (n : ℝ) * theta) a (by simpa using hphase)
++  rw [show nativeModeHistory k theta a n = nativePlane k (-(n : ℝ) * theta) a from rfl,
+@@ -79 +97 @@
+-    LeanDirac.latticePhase k i - ↑n*theta + (-theta) by ring,
++    LeanDirac.latticePhase k i - ↑n * theta + (-theta) by ring,
+@@ -81 +99 @@
+-      LeanDirac.latticePhase k i - ↑n*theta - (-theta) by ring,
++      LeanDirac.latticePhase k i - ↑n * theta - (-theta) by ring,
+@@ -83 +101 @@
+-      LeanDirac.latticePhase k i - ↑n*theta by ring]
++      LeanDirac.latticePhase k i - ↑n * theta by ring]
+@@ -90,5 +108,5 @@
+-    (hphase : ∀ j, 2*(1-Real.cos (theta j)) = dt^2 * branchNativeSq branch (k j)) :
+-    (∑ j, nativeModeHistory (k j) (theta j) (a j) (n+1) i) =
+-      2*(∑ j, nativeModeHistory (k j) (theta j) (a j) n i) -
+-      (∑ j, nativeModeHistory (k j) (theta j) (a j) (n-1) i) -
+-      (dt^2 : ℝ)*nativeBranchOperator branch
++    (hphase : ∀ j, 2 * (1 - Real.cos (theta j)) = dt ^ 2 * branchNativeSq branch (k j)) :
++    (∑ j, nativeModeHistory (k j) (theta j) (a j) (n + 1) i) =
++      2 * (∑ j, nativeModeHistory (k j) (theta j) (a j) n i) -
++      (∑ j, nativeModeHistory (k j) (theta j) (a j) (n - 1) i) -
++      (dt ^ 2 : ℝ) * nativeBranchOperator branch
+--- a/LeanPool/C19FreeWaveLorentz/Obstructions.lean
++++ b/LeanPool/C19FreeWaveLorentz/Obstructions.lean
+@@ -1,2 +1,16 @@
+-import LeanLorentz.FiniteLatticeDiagnostics
+-import Mathlib.Analysis.Real.Pi.Bounds
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanLorentzInvariance at commit
++d57b98dc2b62998b4b7b140c95c5940babd85f2a.
++The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
++-/
++
++module
++
++public import LeanPool.C19FreeWaveLorentz.FiniteLatticeDiagnostics
++public import Mathlib.Analysis.Real.Pi.Bounds
+@@ -4,0 +19,2 @@
++
++@[expose] public section
+@@ -10 +26,2 @@
+-def obliqueMomentum (q : ℝ) : LeanDirac.LatticeMomentum := ![2*q, 2*q, q]
++/-- The oblique wave vector paired with the axial vector of length `3 * q`. -/
++def obliqueMomentum (q : ℝ) : LeanDirac.LatticeMomentum := ![2 * q, 2 * q, q]
+@@ -14,2 +31,2 @@
+-      LeanDirac.c19TransportSymbol (axialMomentum (3*q)) =
+-        32*(1-Real.cos q)^3*(1+Real.cos q) := by
++      LeanDirac.c19TransportSymbol (axialMomentum (3 * q)) =
++        32 * (1 - Real.cos q) ^ 3 * (1 + Real.cos q) := by
+@@ -24,2 +41,2 @@
+-theorem in_band_direction_obstruction (q : ℝ) (hq : 0 < q) (hqmax : q ≤ 1/6) :
+-    let a := axialMomentum (3*q)
++theorem in_band_direction_obstruction (q : ℝ) (hq : 0 < q) (hqmax : q ≤ 1 / 6) :
++    let a := axialMomentum (3 * q)
+@@ -27 +44 @@
+-    (∀ j, |a j| ≤ 1/2 ∧ |b j| ≤ 1/2) ∧ momentumNormSq a = momentumNormSq b ∧
++    (∀ j, |a j| ≤ 1 / 2 ∧ |b j| ≤ 1 / 2) ∧ momentumNormSq a = momentumNormSq b ∧
+@@ -32 +49 @@
+-    have htwo : |2*q| ≤ 1/2 := by rw [abs_of_nonneg (by positivity)]; linarith
++    have htwo : |2 * q| ≤ 1 / 2 := by rw [abs_of_nonneg (by positivity)]; linarith
+@@ -34,3 +51,3 @@
+-    · exact ⟨by change |(0 : ℝ)| ≤ 1/2; norm_num, htwo⟩
+-    · exact ⟨by change |(0 : ℝ)| ≤ 1/2; norm_num, htwo⟩
+-    · change |3*q| ≤ 1/2 ∧ |q| ≤ 1/2
++    · exact ⟨by change |(0 : ℝ)| ≤ 1 / 2; norm_num, htwo⟩
++    · exact ⟨by change |(0 : ℝ)| ≤ 1 / 2; norm_num, htwo⟩
++    · change |3 * q| ≤ 1 / 2 ∧ |q| ≤ 1 / 2
+@@ -54,2 +71,2 @@
+-    (haligned : 2*(1-Real.cos θ) = dt^2*chi0^2)
+-    (hpos : 0 < momentumNormSq k) (htimelike : 12*momentumNormSq k < (θ/dt)^2) :
++    (haligned : 2 * (1 - Real.cos θ) = dt ^ 2 * chi0 ^ 2)
++    (hpos : 0 < momentumNormSq k) (htimelike : 12 * momentumNormSq k < (θ / dt) ^ 2) :
+@@ -57,2 +74,2 @@
+-      (2*(1-Real.cos rest) = dt^2*chi0^2 ∨ 2*(1-Real.cos rest) = 0) ∧
+-      (rest/dt)^2 = (θ/dt)^2 - 12*momentumNormSq k := by
++      (2 * (1 - Real.cos rest) = dt ^ 2 * chi0 ^ 2 ∨ 2 * (1 - Real.cos rest) = 0) ∧
++      (rest / dt) ^ 2 = (θ / dt) ^ 2 - 12 * momentumNormSq k := by
+--- a/LeanPool/C19FreeWaveLorentz/PacketBand.lean
++++ b/LeanPool/C19FreeWaveLorentz/PacketBand.lean
+@@ -1 +1,15 @@
+-import LeanLorentz.PacketPhase
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanLorentzInvariance at commit
++d57b98dc2b62998b4b7b140c95c5940babd85f2a.
++The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
++-/
++
++module
++
++public import LeanPool.C19FreeWaveLorentz.PacketPhase
+@@ -3,0 +18,2 @@
++
++@[expose] public section
+@@ -9,0 +26 @@
++/-- The massless and massive transverse free branches of the uniform-vacuum tangent. -/
+@@ -13,0 +31 @@
++/-- The squared rest frequency, zero for light and the squared vacuum amplitude for matter. -/
+@@ -16 +34 @@
+-  | .matter => chi0^2
++  | .matter => chi0 ^ 2
+@@ -17,0 +36 @@
++/-- The squared frequency coefficient of the exact centered recurrence on this branch. -/
+@@ -20,0 +40 @@
++/-- The squared reference frequency obtained from the quadratic part of the C19 symbol. -/
+@@ -36 +56 @@
+-    |a-b| ≤ Real.sqrt |a^2-b^2| := by
++    |a - b| ≤ Real.sqrt |a ^ 2 - b ^ 2| := by
+@@ -38 +58 @@
+-  have hab : |a-b| ≤ a+b := by
++  have hab : |a - b| ≤ a + b := by
+@@ -42 +62 @@
+-    |a-b|^2 ≤ |a-b| * (a+b) := by
++    |a - b|^2 ≤ |a - b| * (a + b) := by
+@@ -45,2 +65,2 @@
+-    _ = |a^2-b^2| := by
+-      rw [show a^2-b^2 = (a-b)*(a+b) by ring, abs_mul, abs_of_nonneg (add_nonneg ha hb)]
++    _ = |a ^ 2 - b ^ 2| := by
++      rw [show a ^ 2 - b ^ 2 = (a - b) * (a + b) by ring, abs_mul, abs_of_nonneg (add_nonneg ha hb)]
+@@ -47,0 +68,2 @@
++/-- A frequency error bound for a mode with a given centered phase increment and momentum radius.
++-/
+@@ -49 +71 @@
+-  Real.sqrt (40 * radius^4 + (5/48 : ℝ) * θ^4 / dt^2)
++  Real.sqrt (40 * radius ^ 4 + (5 / 48 : ℝ) * θ ^ 4 / dt ^ 2)
+@@ -55,3 +77,3 @@
+-    (hr : 0 ≤ radius) (hk : ∀ j, |k j| ≤ radius) (hsmall : 2*radius ≤ 1)
+-    (hphase : 2*(1-Real.cos θ) = dt^2 * branchNativeSq branch k) :
+-    |θ/dt - Real.sqrt (branchContinuumSq branch k)| ≤ branchFreqBound dt θ radius := by
++    (hr : 0 ≤ radius) (hk : ∀ j, |k j| ≤ radius) (hsmall : 2 * radius ≤ 1)
++    (hphase : 2 * (1 - Real.cos θ) = dt ^ 2 * branchNativeSq branch k) :
++    |θ / dt - Real.sqrt (branchContinuumSq branch k)| ≤ branchFreqBound dt θ radius := by
+@@ -61 +83 @@
+-  have hs : |branchNativeSq branch k - branchContinuumSq branch k| ≤ 40 * radius^4 := by
++  have hs : |branchNativeSq branch k - branchContinuumSq branch k| ≤ 40 * radius ^ 4 := by
+@@ -65 +87 @@
+-          (vacuumSquaredFrequencies k).2.1 - chi0^2 - 12*momentumNormSq k := by
++          (vacuumSquaredFrequencies k).2.1 - chi0 ^ 2 - 12 * momentumNormSq k := by
+@@ -75 +97 @@
+-    _ ≤ |(θ/dt)^2 - branchNativeSq branch k| +
++    _ ≤ |(θ / dt) ^ 2 - branchNativeSq branch k| +
+@@ -83 +105 @@
+-    (dt radius t : ℝ) (hdt : 0 < dt) (hr : 0 ≤ radius) (hsmall : 2*radius ≤ 1)
++    (dt radius t : ℝ) (hdt : 0 < dt) (hr : 0 ≤ radius) (hsmall : 2 * radius ≤ 1)
+@@ -85,2 +107,2 @@
+-    (hphase : ∀ i, 2*(1-Real.cos (theta i)) = dt^2 * branchNativeSq branch (k i)) :
+-    ‖phasePacket amplitude phase (fun i => theta i/dt) t -
++    (hphase : ∀ i, 2 * (1 - Real.cos (theta i)) = dt ^ 2 * branchNativeSq branch (k i)) :
++    ‖phasePacket amplitude phase (fun i => theta i / dt) t -
+--- a/LeanPool/C19FreeWaveLorentz/PacketFrames.lean
++++ b/LeanPool/C19FreeWaveLorentz/PacketFrames.lean
+@@ -1,2 +1,18 @@
+-import LeanLorentz.PacketBand
+-import LeanDirac.CovariantSolutionTransport
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanLorentzInvariance at commit
++d57b98dc2b62998b4b7b140c95c5940babd85f2a.
++The shared chart comparison incorporates Vilin97's LeanPool PR #1325 revision
++e19538f82cda038ad2ec24d4e8ad6874699f0a18.
++The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
++-/
++
++module
++
++public import LeanPool.C19FreeWaveLorentz.PacketBand
++public import LeanPool.LatticeDiracDerivation.CovariantSolutionTransport
+@@ -4,0 +21,2 @@
++
++@[expose] public section
+@@ -9,0 +28 @@
++/-- A temporal coordinate and three spatial coordinates in units with normalized cone speed. -/
+@@ -11,0 +31 @@
++/-- The Minkowski bilinear pairing with positive temporal sign. -/
+@@ -13,2 +33,3 @@
+-  a.1*b.1 - a.2 0*b.2 0 - a.2 1*b.2 1 - a.2 2*b.2 2
+-
++  a.1 * b.1 - a.2 0 * b.2 0 - a.2 1 * b.2 1 - a.2 2 * b.2 2
++
++/-- The axial reference boost inherited from the oriented cube's covariant Dirac readout. -/
+@@ -18,0 +40 @@
++/-- The reference rotation of the spatial coordinates with time left fixed. -/
+@@ -27,6 +49,6 @@
+-  let C := c^2-s^2
+-  let S := 2*c*s
+-  have hunit : c^2+s^2 = 1 := Real.cos_sq_add_sin_sq _
+-  have hCS : C^2+S^2 = 1 := by
+-    calc
+-      _ = (c^2+s^2)^2 := by dsimp [C, S]; ring
++  let C := c ^ 2 - s ^ 2
++  let S := 2 * c * s
++  have hunit : c ^ 2 + s ^ 2 = 1 := Real.cos_sq_add_sin_sq _
++  have hCS : C ^ 2 + S ^ 2 = 1 := by
++    calc
++      _ = (c ^ 2 + s ^ 2) ^ 2 := by dsimp [C, S]; ring
+@@ -35,3 +57,3 @@
+-      (C*p+S*q)*(C*x+S*y) + (-S*p+C*q)*(-S*x+C*y) = p*x+q*y := by
+-    calc
+-      _ = (C^2+S^2)*(p*x+q*y) := by ring
++      (C * p + S * q) * (C * x + S * y) + (-S * p + C * q) * (-S * x + C * y) = p * x + q * y := by
++    calc
++      _ = (C ^ 2 + S ^ 2) * (p * x + q * y) := by ring
+@@ -42,6 +64,9 @@
+-  · simp [nativeContinuumRotation, intervalPair, LeanDirac.covariantObservableFiniteRotationMomentum]
+-    linear_combination -mix (a.2 0) (a.2 1) (b.2 0) (b.2 1)
+-  · simp [nativeContinuumRotation, intervalPair, LeanDirac.covariantObservableFiniteRotationMomentum]
+-    linear_combination -mix (a.2 0) (a.2 2) (b.2 0) (b.2 2)
+-  · simp [nativeContinuumRotation, intervalPair, LeanDirac.covariantObservableFiniteRotationMomentum]
+-    linear_combination -mix (a.2 2) (a.2 1) (b.2 2) (b.2 1)
++  · simp [nativeContinuumRotation, intervalPair,
++      LeanDirac.covariantObservableFiniteRotationMomentum]
++    linear_combination - mix (a.2 0) (a.2 1) (b.2 0) (b.2 1)
++  · simp [nativeContinuumRotation, intervalPair,
++      LeanDirac.covariantObservableFiniteRotationMomentum]
++    linear_combination - mix (a.2 0) (a.2 2) (b.2 0) (b.2 2)
++  · simp [nativeContinuumRotation, intervalPair,
++      LeanDirac.covariantObservableFiniteRotationMomentum]
++    linear_combination - mix (a.2 2) (a.2 1) (b.2 2) (b.2 1)
+@@ -54,3 +79,3 @@
+-  have hC : C^2 - S^2 = 1 := by
+-    calc
+-      _ = (Real.cosh (rapidity / 2)^2 - Real.sinh (rapidity / 2)^2)^2 := by
++  have hC : C ^ 2 - S ^ 2 = 1 := by
++    calc
++      _ = (Real.cosh (rapidity / 2) ^ 2 - Real.sinh (rapidity / 2) ^ 2) ^ 2 := by
+@@ -60,4 +85,4 @@
+-  have mix (s e p t x : ℝ) (hs : s^2 = S^2) :
+-      (C*e+s*p)*(C*t+s*x) - (C*p+s*e)*(C*x+s*t) = e*t - p*x := by
+-    calc
+-      _ = (C^2-s^2)*(e*t-p*x) := by ring
++  have mix (s e p t x : ℝ) (hs : s ^ 2 = S ^ 2) :
++      (C * e + s * p) * (C * t + s * x) - (C * p + s * e) * (C * x + s * t) = e * t - p * x := by
++    calc
++      _ = (C ^ 2 - s ^ 2) * (e * t - p * x) := by ring
+@@ -65 +90 @@
+-  have hminus : (-S)^2 = S^2 := by ring
++  have hminus : (-S) ^ 2 = S ^ 2 := by ring
+@@ -86,0 +112 @@
++/-- The reference four-momentum formed from the branch energy and speed-scaled lattice momentum. -/
+@@ -90,0 +117 @@
++/-- Reference event coordinates with distance expressed as travel time at the limiting speed. -/
+@@ -93,0 +121 @@
++/-- The spatial contribution to a mode's phase at the position `x`. -/
+@@ -107,0 +136 @@
++  /-- Lattice wave vector for each packet mode. -/
+@@ -108,0 +138 @@
++  /-- Principal centered time phase increment for each mode. -/
+@@ -109,0 +140 @@
++  /-- Time between successive native slices in this chart. -/
+@@ -110,0 +142 @@
++  /-- A common upper bound on the absolute value of each momentum coordinate. -/
+@@ -114 +146 @@
+-  radiusSmall : 2*radius ≤ 1
++  radiusSmall : 2 * radius ≤ 1
+@@ -117 +149 @@
+-  phaseLaw : ∀ i, 2*(1-Real.cos (theta i)) = dt^2 * branchNativeSq branch (k i)
++  phaseLaw : ∀ i, 2 * (1 - Real.cos (theta i)) = dt ^ 2 * branchNativeSq branch (k i)
+@@ -125,0 +158,2 @@
++/-- The accumulated error bound from replacing the chart's native phase rates by reference rates.
++-/
+@@ -128,0 +163,39 @@
++
++theorem chart_frequency_error {I : Type*} {branch : PropagatingBranch}
++    (chart : PacketChart I branch) (i : I) :
++    |chart.theta i / chart.dt - Real.sqrt (branchContinuumSq branch (chart.k i))| ≤
++      branchFreqBound chart.dt (chart.theta i) chart.radius :=
++  branch_frequency_error branch (chart.k i) chart.dt (chart.theta i) chart.radius
++    chart.dtPositive (chart.lowPhase i).1 (chart.lowPhase i).2 chart.radiusNonnegative
++    (chart.band i) chart.radiusSmall (chart.phaseLaw i)
++
++/-- Compare two chart packets using any per-mode frequency bounds when their reference
++phase pairings agree. The two native amplitude discrepancies are kept separate. -/
++theorem chart_packet_comparison {I : Type*} [Fintype I] {branch : PropagatingBranch}
++    (a b : PacketChart I branch) (nativeA nativeB reference : I → ℂ)
++    (t t' : ℝ) (x x' : Fin 3 → ℝ) (errorA errorB : I → ℝ)
++    (herrorA : ∀ i,
++      |a.theta i / a.dt - Real.sqrt (branchContinuumSq branch (a.k i))| ≤ errorA i)
++    (herrorB : ∀ i,
++      |b.theta i / b.dt - Real.sqrt (branchContinuumSq branch (b.k i))| ≤ errorB i)
++    (hpair : ∀ i, intervalPair (observedMomentum branch (b.k i)) (observedEvent t' x') =
++      intervalPair (observedMomentum branch (a.k i)) (observedEvent t x)) :
++    ‖chartPacket a nativeA t x - chartPacket b nativeB t' x'‖ ≤
++      ((∑ i, ‖nativeA i - reference i‖) + |t| * ∑ i, ‖reference i‖ * errorA i) +
++      ((∑ i, ‖nativeB i - reference i‖) + |t'| * ∑ i, ‖reference i‖ * errorB i) := by
++  let target (chart : PacketChart I branch) (u : ℝ) (y : Fin 3 → ℝ) :=
++    phasePacket reference (fun i => spatialPacketPhase (chart.k i) y)
++      (fun i => Real.sqrt (branchContinuumSq branch (chart.k i))) u
++  have bound (chart : PacketChart I branch) (native : I → ℂ) (u : ℝ) (y : Fin 3 → ℝ)
++      (error : I → ℝ) (h : ∀ i,
++        |chart.theta i / chart.dt - Real.sqrt (branchContinuumSq branch (chart.k i))| ≤ error i) :
++      ‖chartPacket chart native u y - target chart u y‖ ≤
++        (∑ i, ‖native i - reference i‖) + |u| * ∑ i, ‖reference i‖ * error i := by
++    apply (packet_component_error native reference _ _ _ u).trans
++    apply add_le_add le_rfl
++    apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
++    exact Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (h i) (norm_nonneg _)
++  apply two_frame_packet_bound _ _ (target a t x) (target b t' x') _ _
++    (bound a nativeA t x errorA herrorA) (bound b nativeB t' x' errorB herrorB)
++  unfold target phasePacket
++  simp_rw [← observed_phase_eq branch, hpair]
+@@ -142,11 +215,4 @@
+-  let reference (chart : PacketChart I branch) (u : ℝ) (y : Fin 3 → ℝ) :=
+-    phasePacket amplitude (fun i => spatialPacketPhase (chart.k i) y)
+-      (fun i => Real.sqrt (branchContinuumSq branch (chart.k i))) u
+-  have h (chart : PacketChart I branch) (u : ℝ) (y : Fin 3 → ℝ) :
+-      ‖chartPacket chart amplitude u y - reference chart u y‖ ≤ chartError chart amplitude u :=
+-    propagating_packet_bound branch chart.k _ chart.theta amplitude chart.dt chart.radius u
+-      chart.dtPositive chart.radiusNonnegative chart.radiusSmall chart.band chart.lowPhase chart.phaseLaw
+-  apply two_frame_packet_bound _ _ (reference a t x) (reference b t' x') _ _
+-    (h a t x) (h b t' x')
+-  unfold reference phasePacket
+-  simp_rw [← observed_phase_eq branch, hmode, hevent, native_boost_preserves_interval_pair]
++  simpa only [chartError, sub_self, norm_zero, Finset.sum_const_zero, zero_add] using
++    chart_packet_comparison a b amplitude amplitude amplitude t t' x x' _ _
++      (chart_frequency_error a) (chart_frequency_error b)
++      (fun i => by rw [hmode i, hevent, native_boost_preserves_interval_pair])
+@@ -158,2 +224,3 @@
+-  (a.1 + s*k.1, fun j => a.2 j + s*k.2 j)
+-
++  (a.1 + s * k.1, fun j => a.2 j + s * k.2 j)
++
++/-- The component ordering with time first and the three spatial coordinates after it. -/
+@@ -162,0 +230 @@
++/-- The antisymmetric Fourier field amplitude built from wave vector and polarization. -/
+@@ -211 +279 @@
+-  let s := -b.1/k'.1
++  let s := -b.1 / k'.1
+@@ -217 +285 @@
+-  · change b.1 + (-b.1/k'.1)*k'.1 = 0
++  · change b.1 + (-b.1 / k'.1) * k'.1 = 0
+@@ -221 +289 @@
+-        intervalPair k' b + s*intervalPair k' k' := by
++        intervalPair k' b + s * intervalPair k' k' := by
+--- a/LeanPool/C19FreeWaveLorentz/PacketPhase.lean
++++ b/LeanPool/C19FreeWaveLorentz/PacketPhase.lean
+@@ -1,2 +1,17 @@
+-import LeanLorentz.FiniteLatticeDiagnostics
+-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanLorentzInvariance at commit
++d57b98dc2b62998b4b7b140c95c5940babd85f2a.
++The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
++-/
++
++module
++
++public import LeanPool.C19FreeWaveLorentz.CenteredMode
++public import LeanPool.C19FreeWaveLorentz.FiniteLatticeDiagnostics
++public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+@@ -4,0 +20,2 @@
++
++@[expose] public section
+@@ -10,3 +27 @@
+-def wavePhase (phase : ℝ) : ℂ := Complex.exp (Complex.I * (phase : ℂ))
+-
+-theorem wave_phase_add (a b : ℝ) : wavePhase (a+b) = wavePhase a * wavePhase b := by
++theorem wave_phase_add (a b : ℝ) : wavePhase (a + b) = wavePhase a * wavePhase b := by
+@@ -18,3 +33 @@
+-theorem wave_phase_eq_multiplier (a : ℝ) : wavePhase a = phaseMultiplier a := by
+-  unfold wavePhase phaseMultiplier
+-  rw [mul_comm, Complex.exp_ofReal_mul_I]
++theorem wave_phase_eq_multiplier (a : ℝ) : wavePhase a = phaseMultiplier a := rfl
+@@ -22 +35 @@
+-theorem wave_phase_difference (a b : ℝ) : ‖wavePhase a - wavePhase b‖ ≤ |a-b| := by
++theorem wave_phase_difference (a b : ℝ) : ‖wavePhase a - wavePhase b‖ ≤ |a - b| := by
+@@ -24 +37 @@
+-    rw [show a = b + (a-b) by ring, wave_phase_add]
++    rw [show a = b + (a - b) by ring, wave_phase_add]
+@@ -31 +44 @@
+-    (hphase : 2 * (1 - Real.cos θ) = dt^2 * frequencySq) :
++    (hphase : 2 * (1 - Real.cos θ) = dt ^ 2 * frequencySq) :
+@@ -34 +47 @@
+-        (dt^2 * frequencySq : ℝ) * (a * wavePhase phase) := by
++        (dt ^ 2 * frequencySq : ℝ) * (a * wavePhase phase) := by
+@@ -40 +52,0 @@
+-  simp only [wave_phase_eq_multiplier θ, wave_phase_eq_multiplier (-θ)]
+@@ -68,0 +81,20 @@
++/-- Varying both phase and readout amplitude over a packet introduces two
++separate terms. An upstream readout bound can be substituted into the
++amplitude term independently of the frequency error. -/
++theorem packet_component_error {I : Type*} [Fintype I]
++    (a b : I → ℂ) (phase native reference : I → ℝ) (t : ℝ) :
++    ‖phasePacket a phase native t - phasePacket b phase reference t‖ ≤
++      (∑ i, ‖a i - b i‖) + |t| * ∑ i, ‖b i‖ * |native i - reference i| := by
++  have hab : ‖phasePacket a phase native t - phasePacket b phase native t‖ ≤
++      ∑ i, ‖a i - b i‖ := by
++    unfold phasePacket
++    rw [← Finset.sum_sub_distrib]
++    apply (norm_sum_le _ _).trans
++    apply Finset.sum_le_sum
++    intro i _
++    rw [← sub_mul, norm_mul, wave_phase_norm, mul_one]
++  have h := dist_triangle (phasePacket a phase native t) (phasePacket b phase native t)
++    (phasePacket b phase reference t)
++  simp only [dist_eq_norm] at h
++  exact h.trans (add_le_add hab (phase_packet_error b phase native reference t))
++
+@@ -73,4 +105,4 @@
+-    (boundA boundB : ℝ) (ha : ‖nativeA-referenceA‖ ≤ boundA)
+-    (hb : ‖nativeB-referenceB‖ ≤ boundB) (hr : referenceA = referenceB) :
+-    ‖nativeA-nativeB‖ ≤ boundA + boundB := by
+-  have he : nativeA-nativeB = (nativeA-referenceA) - (nativeB-referenceB) := by rw [hr]; ring
++    (boundA boundB : ℝ) (ha : ‖nativeA - referenceA‖ ≤ boundA)
++    (hb : ‖nativeB - referenceB‖ ≤ boundB) (hr : referenceA = referenceB) :
++    ‖nativeA - nativeB‖ ≤ boundA + boundB := by
++  have he : nativeA - nativeB = (nativeA - referenceA) - (nativeB - referenceB) := by rw [hr]; ring
+--- a/LeanPool/C19FreeWaveLorentz/PacketReadout.lean
++++ b/LeanPool/C19FreeWaveLorentz/PacketReadout.lean
+@@ -1,2 +1,16 @@
+-import LeanLorentz.PacketBand
+-import LeanDirac.FirstPrinciplesFreeDirac
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanLorentzInvariance at commit
++d57b98dc2b62998b4b7b140c95c5940babd85f2a.
++The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
++-/
++
++module
++
++public import LeanPool.C19FreeWaveLorentz.PacketBand
++public import LeanPool.LatticeDiracDerivation.FirstPrinciplesFreeDirac
+@@ -5,0 +20,2 @@
++@[expose] public section
++
+@@ -8 +23,0 @@
+-open BigOperators
+@@ -15,3 +30,2 @@
+-theorem forward_wave_slope_error (step angle : ℝ) (hs : step ≠ 0) (ha : |angle| ≤ 1) :
+-    ‖forwardWaveSlope step angle - Complex.I * (angle / step : ℝ)‖ ≤ angle^2 / |step| := by
+-  have hstep : (step : ℂ) ≠ 0 := by exact_mod_cast hs
++theorem forward_wave_slope_error (step angle : ℝ) (ha : |angle| ≤ 1) :
++    ‖forwardWaveSlope step angle - Complex.I * (angle / step : ℝ)‖ ≤ angle ^ 2 / |step| := by
+@@ -21,2 +35 @@
+-    simp only [forwardWaveSlope, wavePhase, Complex.ofReal_div]
+-    field_simp
++    simp only [forwardWaveSlope, wavePhase, Complex.ofReal_div, ← mul_div_assoc, ← sub_div]
+@@ -28,0 +42 @@
++/-- The centered difference multiplier on a wave whose phase advances by `angle` per step. -/
+@@ -32 +46 @@
+-theorem centered_wave_slope_eq (step angle : ℝ) (hstep : step ≠ 0) :
++theorem centered_wave_slope_eq (step angle : ℝ) :
+@@ -34,4 +48,6 @@
+-  have hs : (step : ℂ) ≠ 0 := by exact_mod_cast hstep
+-  simp [centeredWaveSlope, wave_phase_eq_multiplier, phaseMultiplier, Real.cos_neg, Real.sin_neg]
+-  field_simp
+-  ring
++  have hn : wavePhase angle - wavePhase (-angle) =
++      2 * (Complex.I * (Real.sin angle : ℂ)) := by
++    simp only [wave_phase_eq_cos_add_sin_mul_I, Real.cos_neg, Real.sin_neg, Complex.ofReal_neg]
++    ring
++  rw [centeredWaveSlope, hn, mul_div_mul_left _ _ (by norm_num : (2 : ℂ) ≠ 0),
++    Complex.ofReal_div, mul_div_assoc]
+@@ -41 +57 @@
+-theorem centered_wave_slope_error (step angle : ℝ) (hs : step ≠ 0) (ha : 0 ≤ angle) :
++theorem centered_wave_slope_error (step angle : ℝ) (ha : 0 ≤ angle) :
+@@ -43,2 +59,2 @@
+-      angle^3 / (6 * |step|) := by
+-  rw [centered_wave_slope_eq step angle hs, ← mul_sub, norm_mul, Complex.norm_I, one_mul,
++      angle ^ 3 / (6 * |step|) := by
++  rw [centered_wave_slope_eq step angle, ← mul_sub, norm_mul, Complex.norm_I, one_mul,
+@@ -49 +65 @@
+-  have h : |Real.sin angle - angle| ≤ angle^3/6 := by
++  have h : |Real.sin angle - angle| ≤ angle ^ 3 / 6 := by
+@@ -51 +67 @@
+-    constructor <;> linarith [show 0 ≤ angle^3 by positivity]
++    constructor <;> linarith [show 0 ≤ angle ^ 3 by positivity]
+@@ -69 +85 @@
+-  have left : ‖a 0-b 0‖/‖mass‖ ≤ (‖a 0-b 0‖+‖a 1-b 1‖)/‖mass‖ :=
++  have left : ‖a 0 - b 0‖ / ‖mass‖ ≤ (‖a 0 - b 0‖ + ‖a 1 - b 1‖) / ‖mass‖ :=
+@@ -71 +87 @@
+-  have right : ‖a 1-b 1‖/‖mass‖ ≤ (‖a 0-b 0‖+‖a 1-b 1‖)/‖mass‖ :=
++  have right : ‖a 1 - b 1‖ / ‖mass‖ ≤ (‖a 0 - b 0‖ + ‖a 1 - b 1‖) / ‖mass‖ :=
+@@ -73 +89 @@
+-  have cancel (c x y : ℂ) : c+x-(c+y)=x-y := by ring
++  have cancel (c x y : ℂ) : c + x - (c + y)=x - y := by ring
+@@ -77,20 +92,0 @@
+-/-- Varying both phase and readout amplitude over a packet introduces two
+-separate terms. An upstream readout bound can be substituted into the
+-amplitude term independently of the frequency error. -/
+-theorem packet_component_error {I : Type*} [Fintype I]
+-    (a b : I → ℂ) (phase native reference : I → ℝ) (t : ℝ) :
+-    ‖phasePacket a phase native t - phasePacket b phase reference t‖ ≤
+-      (∑ i, ‖a i-b i‖) + |t| * ∑ i, ‖b i‖ * |native i-reference i| := by
+-  have hab : ‖phasePacket a phase native t - phasePacket b phase native t‖ ≤
+-      ∑ i, ‖a i-b i‖ := by
+-    unfold phasePacket
+-    rw [← Finset.sum_sub_distrib]
+-    apply (norm_sum_le _ _).trans
+-    apply Finset.sum_le_sum
+-    intro i _
+-    rw [← sub_mul, norm_mul, wave_phase_norm, mul_one]
+-  have h := dist_triangle (phasePacket a phase native t) (phasePacket b phase native t)
+-    (phasePacket b phase reference t)
+-  simp only [dist_eq_norm] at h
+-  exact h.trans (add_le_add hab (phase_packet_error b phase native reference t))
+-
+--- a/LeanPool/C19FreeWaveLorentz/PacketSectorReadouts.lean
++++ b/LeanPool/C19FreeWaveLorentz/PacketSectorReadouts.lean
+@@ -1,4 +1,18 @@
+-import LeanLorentz.PacketFrames
+-import LeanLorentz.PacketReadout
+-import LeanLorentz.NativePacketEvolution
+-import FieldBridge
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanLorentzInvariance at commit
++d57b98dc2b62998b4b7b140c95c5940babd85f2a.
++The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
++-/
++
++module
++
++public import LeanPool.C19FreeWaveLorentz.PacketFrames
++public import LeanPool.C19FreeWaveLorentz.PacketReadout
++public import LeanPool.C19FreeWaveLorentz.NativePacketEvolution
++public import LeanPool.C19FieldSectors.Stage2.FreeDiracSector
+@@ -6,0 +21,2 @@
++
++@[expose] public section
+@@ -29,5 +45,5 @@
+-    chartPacket chart a (((n+1 : ℤ) : ℝ)*chart.dt) (fun j => ↑(x j)) =
+-      2*chartPacket chart a ((n : ℝ)*chart.dt) (fun j => ↑(x j)) -
+-      chartPacket chart a (((n-1 : ℤ) : ℝ)*chart.dt) (fun j => ↑(x j)) -
+-      (chart.dt^2 : ℝ)*nativeBranchOperator branch
+-        (fun y => chartPacket chart a ((n : ℝ)*chart.dt) (fun j => ↑(y j))) x := by
++    chartPacket chart a (((n + 1 : ℤ) : ℝ) * chart.dt) (fun j => ↑(x j)) =
++      2 * chartPacket chart a ((n : ℝ) * chart.dt) (fun j => ↑(x j)) -
++      chartPacket chart a (((n - 1 : ℤ) : ℝ) * chart.dt) (fun j => ↑(x j)) -
++      (chart.dt ^ 2 : ℝ) * nativeBranchOperator branch
++        (fun y => chartPacket chart a ((n : ℝ) * chart.dt) (fun j => ↑(y j))) x := by
+@@ -68 +84,2 @@
+-    LeanDirac.uniformPhaseSpaceDensity chi0 (fun _ => 0) LeanEinstein.Stage2.FreeDiracSector.rest = 4 ∧
++    LeanDirac.uniformPhaseSpaceDensity chi0 (fun _ => 0)
++        LeanEinstein.Stage2.FreeDiracSector.rest = 4 ∧
+@@ -91,3 +108,5 @@
+-    fin_cases j <;>
+-      simp [LeanDirac.cubicalStandardBeta, sub_eq_zero] at hj ⊢ <;>
+-      first | exact hj | exact hj.symm
++    fin_cases j
++    all_goals
++      first
++      | exact (sub_eq_zero.mp hj).symm
++      | exact (sub_eq_zero.mp (neg_eq_zero.mp hj)).symm
+@@ -97 +116,2 @@
+-    rw [LeanDirac.cubical_phase_readout_intertwines _ _ _ _ hm, LeanDirac.cubical_phase_readout_scale]
++    rw [LeanDirac.cubical_phase_readout_intertwines _ _ _ _ hm,
++      LeanDirac.cubical_phase_readout_scale]
+@@ -108 +128 @@
+-    (u : LeanDirac.UniformCell2) (hdt : dt ≠ 0) (hθ : 0 ≤ theta) (j : Fin 4) :
++    (u : LeanDirac.UniformCell2) (hθ : 0 ≤ theta) (j : Fin 4) :
+@@ -113 +133 @@
+-      (theta^3/(6*|dt|) + |theta/dt-energy|) * (‖u 0‖+‖u 1‖) / 19 := by
++      (theta ^ 3 / (6 * |dt|) + |theta / dt - energy|) * (‖u 0‖ + ‖u 1‖) / 19 := by
+@@ -117,2 +137,2 @@
+-      theta^3/(6*|dt|) + |theta/dt-energy| := by
+-    rw [hneg, show -centeredWaveSlope dt theta - -Complex.I * (energy : ℂ) =
++      theta ^ 3 / (6 * |dt|) + |theta / dt - energy| := by
++    rw [hneg, show - centeredWaveSlope dt theta - -Complex.I * (energy : ℂ) =
+@@ -120 +140 @@
+-    have h := dist_triangle (centeredWaveSlope dt theta) (Complex.I * (theta/dt : ℝ))
++    have h := dist_triangle (centeredWaveSlope dt theta) (Complex.I * (theta / dt : ℝ))
+@@ -123,2 +143,2 @@
+-    have hrot : ‖Complex.I * (theta/dt : ℝ) - Complex.I * (energy : ℂ)‖ =
+-        |theta/dt-energy| := by
++    have hrot : ‖Complex.I * (theta / dt : ℝ) - Complex.I * (energy : ℂ)‖ =
++        |theta / dt - energy| := by
+@@ -127 +147 @@
+-    exact h.trans (add_le_add (centered_wave_slope_error dt theta hdt hθ) hrot.le)
++    exact h.trans (add_le_add (centered_wave_slope_error dt theta hθ) hrot.le)
+@@ -139,6 +159,6 @@
+-theorem electric_readout_error (dt theta : ℝ) (a : ℂ) (hdt : dt ≠ 0) (hθ : |theta| ≤ 1) :
+-    ‖nativeElectricAmplitude dt theta a - Complex.I * (theta/dt : ℝ) * a‖ ≤
+-      (theta^2 / |dt|) * ‖a‖ := by
+-  have h := forward_wave_slope_error dt (-theta) hdt (by simpa using hθ)
+-  have he : nativeElectricAmplitude dt theta a - Complex.I * (theta/dt : ℝ) * a =
+-      -((forwardWaveSlope dt (-theta) - Complex.I * ((-theta)/dt : ℝ)) * a) := by
++theorem electric_readout_error (dt theta : ℝ) (a : ℂ) (hθ : |theta| ≤ 1) :
++    ‖nativeElectricAmplitude dt theta a - Complex.I * (theta / dt : ℝ) * a‖ ≤
++      (theta ^ 2 / |dt|) * ‖a‖ := by
++  have h := forward_wave_slope_error dt (-theta) (by simpa using hθ)
++  have he : nativeElectricAmplitude dt theta a - Complex.I * (theta / dt : ℝ) * a =
++      -((forwardWaveSlope dt (-theta) - Complex.I * ((-theta) / dt : ℝ)) * a) := by
+@@ -159 +179 @@
+-      firstAngle^2 * ‖first‖ + secondAngle^2 * ‖second‖ := by
++      firstAngle ^ 2 * ‖first‖ + secondAngle ^ 2 * ‖second‖ := by
+@@ -161,2 +181,2 @@
+-  have hfirst' := forward_wave_slope_error 1 firstAngle one_ne_zero hfirst
+-  have hsecond' := forward_wave_slope_error 1 secondAngle one_ne_zero hsecond
++  have hfirst' := forward_wave_slope_error 1 firstAngle hfirst
++  have hsecond' := forward_wave_slope_error 1 secondAngle hsecond
+@@ -166,2 +186,2 @@
+-      (forwardWaveSlope 1 firstAngle - Complex.I * (firstAngle : ℂ))*first -
+-        (forwardWaveSlope 1 secondAngle - Complex.I * (secondAngle : ℂ))*second by ring]
++      (forwardWaveSlope 1 firstAngle - Complex.I * (firstAngle : ℂ)) * first -
++        (forwardWaveSlope 1 secondAngle - Complex.I * (secondAngle : ℂ)) * second by ring]
+@@ -172,0 +193 @@
++/-- The unit time vector in normalized reference coordinates. -/
+@@ -174,0 +196 @@
++/-- The unit reference vector along Cartesian coordinate `j`. -/
+@@ -185 +207 @@
+-      -(frequency*a j) ∧
++      -(frequency * a j) ∧
+@@ -187 +209 @@
+-      LeanDirac.c19ContinuumSpeed * (k i*a j - k j*a i) := by
++      LeanDirac.c19ContinuumSpeed * (k i * a j - k j * a i) := by
+@@ -199,21 +221,4 @@
+-      ((∑ i, ‖nativeA i-reference i‖) + chartError a reference t) +
+-        ((∑ i, ‖nativeB i-reference i‖) + chartError b reference t') := by
+-  let target (chart : PacketChart I branch) (u : ℝ) (y : Fin 3 → ℝ) :=
+-    phasePacket reference (fun i => spatialPacketPhase (chart.k i) y)
+-      (fun i => Real.sqrt (branchContinuumSq branch (chart.k i))) u
+-  have hb (chart : PacketChart I branch) (n : I → ℂ) (u : ℝ) (y : Fin 3 → ℝ) :
+-      ‖chartPacket chart n u y - target chart u y‖ ≤
+-        (∑ i, ‖n i-reference i‖) + chartError chart reference u := by
+-    apply (packet_component_error n reference _ _ _ u).trans
+-    apply add_le_add le_rfl
+-    apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
+-    apply Finset.sum_le_sum
+-    intro i _
+-    exact mul_le_mul_of_nonneg_left
+-      (branch_frequency_error branch (chart.k i) chart.dt (chart.theta i) chart.radius
+-        chart.dtPositive (chart.lowPhase i).1 (chart.lowPhase i).2 chart.radiusNonnegative
+-        (chart.band i) chart.radiusSmall (chart.phaseLaw i)) (norm_nonneg _)
+-  apply two_frame_packet_bound _ _ (target a t x) (target b t' x') _ _
+-    (hb a nativeA t x) (hb b nativeB t' x')
+-  unfold target phasePacket
+-  simp_rw [← observed_phase_eq branch, hpair]
++      ((∑ i, ‖nativeA i - reference i‖) + chartError a reference t) +
++        ((∑ i, ‖nativeB i - reference i‖) + chartError b reference t') := by
++  exact chart_packet_comparison a b nativeA nativeB reference t t' x x' _ _
++    (chart_frequency_error a) (chart_frequency_error b) hpair
+@@ -228,2 +233,2 @@
+-      ((∑ i, ‖nativeA i-reference i‖) + chartError a reference t) +
+-        ((∑ i, ‖nativeB i-reference i‖) + chartError b reference t') :=
++      ((∑ i, ‖nativeA i - reference i‖) + chartError a reference t) +
++        ((∑ i, ‖nativeB i - reference i‖) + chartError b reference t') :=
+@@ -240,2 +245,2 @@
+-      ((∑ i, ‖nativeA i-reference i‖) + chartError a reference t) +
+-        ((∑ i, ‖nativeB i-reference i‖) + chartError b reference t') :=
++      ((∑ i, ‖nativeA i - reference i‖) + chartError a reference t) +
++        ((∑ i, ‖nativeB i - reference i‖) + chartError b reference t') :=
+--- a/LeanPool/C19FreeWaveLorentz/PairedAsymptotics.lean
++++ b/LeanPool/C19FreeWaveLorentz/PairedAsymptotics.lean
+@@ -3 +3 @@
+-Released under Apache 2.0 license as described in the file LICENSE-LeanPool.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -9,2 +9,2 @@
+-public import LeanLorentz.RelativeRemainder
+-public import LeanLorentz.PairedLimit
++public import LeanPool.C19FreeWaveLorentz.RelativeRemainder
++public import LeanPool.C19FreeWaveLorentz.PairedLimit
+--- a/LeanPool/C19FreeWaveLorentz/PairedCalibration.lean
++++ b/LeanPool/C19FreeWaveLorentz/PairedCalibration.lean
+@@ -3 +3 @@
+-Released under Apache 2.0 license as described in the file LICENSE-LeanPool.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -9 +9 @@
+-public import LeanLorentz.CenteredSecant
++public import LeanPool.C19FreeWaveLorentz.CenteredSecant
+--- a/LeanPool/C19FreeWaveLorentz/PairedLimit.lean
++++ b/LeanPool/C19FreeWaveLorentz/PairedLimit.lean
+@@ -3 +3 @@
+-Released under Apache 2.0 license as described in the file LICENSE-LeanPool.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -9 +9 @@
+-public import LeanLorentz.PairedCalibration
++public import LeanPool.C19FreeWaveLorentz.PairedCalibration
+--- a/LeanPool/C19FreeWaveLorentz/PairedRotation.lean
++++ b/LeanPool/C19FreeWaveLorentz/PairedRotation.lean
+@@ -3 +3 @@
+-Released under Apache 2.0 license as described in the file LICENSE-LeanPool.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -6,0 +7 @@
++module
+@@ -8,3 +9,2 @@
+-
+-import LeanLorentz.PairedLimit
+-import LeanLorentz.FreeWaveDispersion
++public import LeanPool.C19FreeWaveLorentz.PairedLimit
++public import LeanPool.C19FreeWaveLorentz.FreeWaveDispersion
+@@ -20 +20 @@
+-
++@[expose] public section
+--- a/LeanPool/C19FreeWaveLorentz/RelativeRemainder.lean
++++ b/LeanPool/C19FreeWaveLorentz/RelativeRemainder.lean
+@@ -3 +3 @@
+-Released under Apache 2.0 license as described in the file LICENSE-LeanPool.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -9 +9 @@
+-public import LeanLorentz.PairedCalibration
++public import LeanPool.C19FreeWaveLorentz.PairedCalibration
+--- a/LeanPool/C19FreeWaveLorentz/RotationReadout.lean
++++ b/LeanPool/C19FreeWaveLorentz/RotationReadout.lean
+@@ -1 +0,0 @@
+-import LeanLorentz.ReviewedComparison
+@@ -4 +3 @@
+-Released under Apache 2.0 license as described in the file LICENSE-LeanPool.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -10 +9 @@
+-The upstream MIT notice is included in REVIEWED-SOURCES.md.
++The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
+@@ -13,5 +12,5 @@
+-
+-
+-import LeanLorentz.FreeWaveDispersion
+-import LeanLorentz.PacketPhase
+-import C19Core.Compatibility.Infinite
++module
++
++public import LeanPool.C19FreeWaveLorentz.FreeWaveDispersion
++public import LeanPool.C19FreeWaveLorentz.PacketPhase
++public import LeanPool.C19FieldSectors.Stage1.OrbitTools
+@@ -21 +20 @@
+-
++@[expose] public section
+--- a/LeanPool/C19FreeWaveLorentz/VacuumFourierBasis.lean
++++ b/LeanPool/C19FreeWaveLorentz/VacuumFourierBasis.lean
+@@ -1,2 +1,16 @@
+-import LeanLorentz.VacuumSpectrum
+-import Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanLorentzInvariance at commit
++d57b98dc2b62998b4b7b140c95c5940babd85f2a.
++The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
++-/
++
++module
++
++public import LeanPool.C19FreeWaveLorentz.VacuumSpectrum
++public import Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
+@@ -4,0 +19,2 @@
++
++@[expose] public section
+@@ -9,0 +26 @@
++/-- A quantized C19 Fourier mode viewed as an additive character on the periodic cube. -/
+--- a/LeanPool/C19FreeWaveLorentz/VacuumQuadratic.lean
++++ b/LeanPool/C19FreeWaveLorentz/VacuumQuadratic.lean
+@@ -1 +1,15 @@
+-import LeanLorentz.CanonicalAction
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanLorentzInvariance at commit
++d57b98dc2b62998b4b7b140c95c5940babd85f2a.
++The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
++-/
++
++module
++
++public import LeanPool.C19FreeWaveLorentz.CanonicalAction
+@@ -3,0 +18,2 @@
++
++@[expose] public section
+@@ -16 +32 @@
+-    density (c3ScaleReal t a) = t^2 * density a := by
++    density (c3ScaleReal t a) = t ^ 2 * density a := by
+@@ -25 +41 @@
+-    density (c3Line c a t) = density c + 2 * t * c3RealPair c a + t^2 * density a := by
++    density (c3Line c a t) = density c + 2 * t * c3RealPair c a + t ^ 2 * density a := by
+@@ -57 +73 @@
+-  (∑ i, (t^4 * (2 * c3RealPair c (u.chi i) + t * density (u.chi i))^6 / (4 * chi0^8) +
++  (∑ i, (t ^ 4 * (2 * c3RealPair c (u.chi i) + t * density (u.chi i)) ^ 6 / (4 * chi0 ^ 8) +
+@@ -59,2 +75,2 @@
+-    t^2 * density (u.psi i)^2 / 4)) +
+-  (∑ e : C19Edge S, c19Weight e.2 / (2 * chi0^2) *
++    t ^ 2 * density (u.psi i) ^ 2 / 4)) +
++  (∑ e : C19Edge S, c19Weight e.2 / (2 * chi0 ^ 2) *
+@@ -68,2 +84,2 @@
+-    (c : C3) (hc : density c = chi0^2) (u : State S) (t : ℝ) :
+-    potential g (stateLine (vacuum c) u t) = t^2 * vacuumEnergyFactor g c u t := by
++    (c : C3) (hc : density c = chi0 ^ 2) (u : State S) (t : ℝ) :
++    potential g (stateLine (vacuum c) u t) = t ^ 2 * vacuumEnergyFactor g c u t := by
+@@ -77 +93 @@
+-      have h : density (c3Line c (u.chi i) t) - chi0^2 =
++      have h : density (c3Line c (u.chi i) t) - chi0 ^ 2 =
+@@ -88,2 +104,2 @@
+-  (∑ i, chi0^2 * density (u.psi i) / 2) +
+-  (∑ e : C19Edge S, c19Weight e.2 / (2 * chi0^2) *
++  (∑ i, chi0 ^ 2 * density (u.psi i) / 2) +
++  (∑ e : C19Edge S, c19Weight e.2 / (2 * chi0 ^ 2) *
+@@ -95 +111 @@
+-    (c : C3) (hc : density c = chi0^2) (u : State S) :
++    (c : C3) (hc : density c = chi0 ^ 2) (u : State S) :
+@@ -120,2 +136,2 @@
+-    (c : C3) (hc : density c = chi0^2) (u : State S) :
+-    Tendsto (fun t => potential g (stateLine (vacuum c) u t) / t^2)
++    (c : C3) (hc : density c = chi0 ^ 2) (u : State S) :
++    Tendsto (fun t => potential g (stateLine (vacuum c) u t) / t ^ 2)
+@@ -135 +151 @@
+-    (c : C3) (hc : density c = chi0^2) (u : State S) (v : Velocity S) (t : ℝ) :
++    (c : C3) (hc : density c = chi0 ^ 2) (u : State S) (v : Velocity S) (t : ℝ) :
+@@ -137 +153 @@
+-      t^2 * (kinetic v - vacuumEnergyFactor g c u t) := by
++      t ^ 2 * (kinetic v - vacuumEnergyFactor g c u t) := by
+@@ -153 +169 @@
+-    (c : C3) (hc : density c = chi0^2) (u : State S) (v : Velocity S) :
++    (c : C3) (hc : density c = chi0 ^ 2) (u : State S) (v : Velocity S) :
+--- a/LeanPool/C19FreeWaveLorentz/VacuumSectorChecks.lean
++++ b/LeanPool/C19FreeWaveLorentz/VacuumSectorChecks.lean
+@@ -1,5 +1,16 @@
+-import LeanLorentz.VacuumSpectrum
+-import LeanLorentz.CenteredMode
+-import LeanMaxwellDerivation.Maxwell
+--- Retain the gravity names available to clients before the sector split.
+-import LeanGravityDerivation.Stage2.PopulatedFamily
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanLorentzInvariance at commit
++d57b98dc2b62998b4b7b140c95c5940babd85f2a.
++The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
++-/
++
++module
++
++public import LeanPool.C19FreeWaveLorentz.VacuumSpectrum
++public import LeanPool.C19FieldSectors.Stage2.CorkscrewMaxwell
+@@ -7,0 +19,2 @@
++
++@[expose] public section
+@@ -13,0 +27 @@
++/-- The lattice wave vector along the third Cartesian axis. -/
+@@ -28 +42 @@
+-      LeanEinstein.ApprovedLight.step^2 * (vacuumSquaredFrequencies (axialMomentum k)).2.2 := by
++      LeanEinstein.ApprovedLight.step ^ 2 * (vacuumSquaredFrequencies (axialMomentum k)).2.2 := by
+@@ -39,0 +54 @@
++/-- A uniform real-axis vacuum field with the canonical amplitude. -/
+@@ -42 +57 @@
+-theorem canonical_vacuum_axis_density : density canonicalVacuumAxis = chi0^2 := by
++theorem canonical_vacuum_axis_density : density canonicalVacuumAxis = chi0 ^ 2 := by
+@@ -49 +64 @@
+-      density p = chi0^2 ∧ wedge canonicalVacuumAxis p = 0 ∧
++      density p = chi0 ^ 2 ∧ wedge canonicalVacuumAxis p = 0 ∧
+--- a/LeanPool/C19FreeWaveLorentz/VacuumSpectrum.lean
++++ b/LeanPool/C19FreeWaveLorentz/VacuumSpectrum.lean
+@@ -1,2 +1,17 @@
+-import LeanLorentz.VacuumQuadratic
+-import LeanDirac.FinitePeriodicTangent
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanLorentzInvariance at commit
++d57b98dc2b62998b4b7b140c95c5940babd85f2a.
++The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
++-/
++
++module
++
++public import LeanPool.C19FreeWaveLorentz.VacuumQuadratic
++public import LeanPool.C19FieldSectors.Stage1.OrbitTools
++public import LeanPool.LatticeDiracDerivation.FinitePeriodicTangent
+@@ -5,0 +21,2 @@
++@[expose] public section
++
+@@ -6,0 +24,2 @@
++
++open Stage1Native (c3ScaleComplex)
+@@ -11 +30,2 @@
+-def complexScale (z : ℂ) (u : C3) : C3 := fun j => z * u j
++/-- Componentwise multiplication of a three-component field by one complex scalar. -/
++abbrev complexScale (z : ℂ) (u : C3) : C3 := c3ScaleComplex z u
+@@ -14,2 +34,2 @@
+-    density (complexScale z u) = Complex.normSq z * density u := by
+-  unfold density complexScale
++    density (c3ScaleComplex z u) = Complex.normSq z * density u := by
++  unfold density c3ScaleComplex
+@@ -20 +40 @@
+-    wedge c (complexScale z u) = complexScale z (wedge c u) := by
++    wedge c (c3ScaleComplex z u) = c3ScaleComplex z (wedge c u) := by
+@@ -22 +42 @@
+-  fin_cases j <;> simp [wedge, complexScale] <;> ring
++  fin_cases j <;> simp [wedge, c3ScaleComplex] <;> ring
+@@ -25 +45 @@
+-    density (difference (complexScale z u) (complexScale (z * w) u)) =
++    density (difference (c3ScaleComplex z u) (c3ScaleComplex (z * w) u)) =
+@@ -27,2 +47,2 @@
+-  have he : difference (complexScale z u) (complexScale (z * w) u) =
+-      complexScale (z * (-(1 - w))) u := by
++  have he : difference (c3ScaleComplex z u) (c3ScaleComplex (z * w) u) =
++      c3ScaleComplex (z * (-(1 - w))) u := by
+@@ -30 +50 @@
+-    simp [difference, complexScale]
++    simp [difference, c3ScaleComplex]
+@@ -39 +59 @@
+-  ⟨fun i => complexScale (mode.character i) p, fun i => complexScale (mode.character i) d⟩
++  ⟨fun i => c3ScaleComplex (mode.character i) p, fun i => c3ScaleComplex (mode.character i) d⟩
+@@ -40,0 +61 @@
++/-- A Fourier-mode velocity with separate amplitudes for the two native fields. -/
+@@ -44 +65 @@
+-  ⟨fun i => complexScale (mode.character i) p, fun i => complexScale (mode.character i) d⟩
++  ⟨fun i => c3ScaleComplex (mode.character i) p, fun i => c3ScaleComplex (mode.character i) d⟩
+@@ -60 +81 @@
+-        ⟨fun i => complexScale (character i) p, fun i => complexScale (character i) d⟩ =
++        ⟨fun i => c3ScaleComplex (character i) p, fun i => c3ScaleComplex (character i) d⟩ =
+@@ -62,2 +83,2 @@
+-        (chi0^2 * density p +
+-          (∑ n, c19Weight n * Complex.normSq (1 - step n)) / chi0^2 * density (wedge c p) +
++        (chi0 ^ 2 * density p +
++          (∑ n, c19Weight n * Complex.normSq (1 - step n)) / chi0 ^ 2 * density (wedge c p) +
+@@ -69 +90 @@
+-  have hp : (∑ n, c19Weight n / (2 * chi0^2) *
++  have hp : (∑ n, c19Weight n / (2 * chi0 ^ 2) *
+@@ -72 +93 @@
+-        (density (wedge c p) / (2 * chi0^2)) := by
++        (density (wedge c p) / (2 * chi0 ^ 2)) := by
+@@ -87 +108 @@
+-        (chi0^2 * density p + LeanDirac.c19TransportSymbol k / chi0^2 * density (wedge c p) +
++        (chi0 ^ 2 * density p + LeanDirac.c19TransportSymbol k / chi0 ^ 2 * density (wedge c p) +
+@@ -96 +117 @@
+-  (chi0^2, chi0^2 + LeanDirac.c19TransportSymbol k, LeanDirac.c19TransportSymbol k)
++  (chi0 ^ 2, chi0 ^ 2 + LeanDirac.c19TransportSymbol k, LeanDirac.c19TransportSymbol k)
+@@ -119 +140 @@
+-    (hc : density c = chi0^2) (hb : (∑ j, star (c j) * b j) = 0) :
++    (hc : density c = chi0 ^ 2) (hb : (∑ j, star (c j) * b j) = 0) :
+@@ -123,2 +144,2 @@
+-        (chi0^2 * (Complex.normSq z * density c) +
+-          (chi0^2 + LeanDirac.c19TransportSymbol k) * density b +
++        (chi0 ^ 2 * (Complex.normSq z * density c) +
++          (chi0 ^ 2 + LeanDirac.c19TransportSymbol k) * density b +
+@@ -138 +159 @@
+-    (hc : density c = chi0^2) (hb : (∑ j, star (c j) * b j) = 0)
++    (hc : density c = chi0 ^ 2) (hb : (∑ j, star (c j) * b j) = 0)

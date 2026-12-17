@@ -1,0 +1,254 @@
+{
+  "project": "C19FreeWaveLorentz",
+  "repository": "LeanLorentzInvariance",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "patch": "9827d81fc3f459284e67843b3e45cc6a92c9e78bb836db6586617f6a41c69670",
+  "modules": [
+    {
+      "file": "LeanPool/C19FreeWaveLorentz/AlignedInteraction.lean",
+      "source": "LeanLorentz/AlignedInteraction.lean",
+      "input": "9d55df8df8748e1b5ca6726c0715ff16f713cfd9b01068be3826ca71df2650ab",
+      "output": "2d8ad07e15b593b305a8bfd07192d9af274439d872f5e20c790c550aab743c7b",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FreeWaveLorentz/AxialBoost.lean",
+      "source": "LeanLorentz/AxialBoost.lean",
+      "input": "55ade95c6f1e4535bd78d8d008735bded4c5aea4508dfb750e53b4c35f7d9e32",
+      "output": "8b8553fa7a7086451893d9e4811c5c8b43521f09165bf56f3fe11d1d59c617ee",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FreeWaveLorentz/CanonicalAction.lean",
+      "source": "LeanLorentz/CanonicalAction.lean",
+      "input": "ff714268db6b8f3af2d90153f3f0b649745ee1c7f2cc9102aacd50284e51c73a",
+      "output": "74131ccdf7b4a4e97a7b5589915d32a23e95f2e82ab3bbe72a47b35171a3dbf3",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FreeWaveLorentz/CenteredMode.lean",
+      "source": "LeanLorentz/CenteredMode.lean",
+      "input": "6b8638421bb9b5d60d74856b0c36b749e49ab9de3923ae5d369a0dec5db8e2ec",
+      "output": "6c41e52a064d19205a94b0b5accb778a8b1d58f2962de6391915a2a254929418",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FreeWaveLorentz/CenteredSecant.lean",
+      "source": "LeanLorentz/CenteredSecant.lean",
+      "input": "6948a146308de2cdcf9033b249880caf5ee0defe13034dc02b02f1f779058b72",
+      "output": "77e23e677c09c673c4ed234ed9202dfca80f6926045008692a2e0d066e09521c",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FreeWaveLorentz/Certificate.lean",
+      "source": "LeanLorentz/Certificate.lean",
+      "input": "58be65cb45f5067ca2b0dc70a505d2cca42dc8fcb2a9c73c3e43ae5f57996a03",
+      "output": "2a6128fd6393ea5ba52353476fac6cc601c6c4ded2a3e13bfb42cc3635620a50",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FreeWaveLorentz/CommonClock.lean",
+      "source": "LeanLorentz/CommonClock.lean",
+      "input": "834bcc53917aad6806268fa01df3bd6d68f5d1ffbe80ceea632927a4aebe2599",
+      "output": "9ba0e233f39cecb59c3d7b0c00a1a28ee44b85f28db1d50cb10a458f3cd78891",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FreeWaveLorentz/DiracPacketAmplitude.lean",
+      "source": "LeanLorentz/DiracPacketAmplitude.lean",
+      "input": "eccf1731fa956dfb798395eee70f9aef0860a85c30f943e63005a0cb7f287446",
+      "output": "2d919f0d18da0d0c5c7b3442bbd462f4f4d0c49f34b968fa43bead416642e692",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FreeWaveLorentz/DiracPacketFrame.lean",
+      "source": "LeanLorentz/DiracPacketFrame.lean",
+      "input": "d8e4b7f8b825759664586e639c2e33379c874f60d53f82d81a49b4ae7db0a743",
+      "output": "4aee6d3e57c63e08d5e2bb43d2ce34dc7e483b8a54f5cab6e77edb25b610b840",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FreeWaveLorentz/DiracPacketWindow.lean",
+      "source": "LeanLorentz/DiracPacketWindow.lean",
+      "input": "c2a0c889f6c6fc0e376a4ce744c8e216af90cf3301ac2ab3b6e32c3dbcad87d0",
+      "output": "ed929b5021b441dee110014d3a4ee38121e3e23a5ca15e7848f7cef1074e62c8",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FreeWaveLorentz/FiniteLatticeDiagnostics.lean",
+      "source": "LeanLorentz/FiniteLatticeDiagnostics.lean",
+      "input": "a6d22dd382f217579b45ba2a78d4af2243166cf89f29761d3750b1d575d2721d",
+      "output": "65ca2c5f99438a07093855962c00f0510bc0e579babcb72a36af523839f867cf",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FreeWaveLorentz/FixedBoostRefinement.lean",
+      "source": "LeanLorentz/FixedBoostRefinement.lean",
+      "input": "77e701250af129dfa563244fc618df39f439c73686d5d176c4f857fa3ef563a7",
+      "output": "cfd6ce088f853c967abdb74c2869158033a641e1156b38aec1cb165c6d40c2b5",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FreeWaveLorentz/FreeBoostBand.lean",
+      "source": "LeanLorentz/FreeBoostBand.lean",
+      "input": "77b30d85482a6fdff194c848698b9a7c2bafc309ee50b36ec28fa2f913aea976",
+      "output": "f948919d7279d3d81ee4db1699cdff5f6f575b7a386406921be863c8aea4a167",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FreeWaveLorentz/FreeWaveDispersion.lean",
+      "source": "LeanLorentz/FreeWaveDispersion.lean",
+      "input": "743006cb9b4c543b6e9482cc28e735433cefe37de0bbf5bed728ecde7ff21f9f",
+      "output": "d7208c87bd11687071ad18549c8ed5fcf381e640672487d3986b0ed74f5a1eb1",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FreeWaveLorentz/FreeWavePhase.lean",
+      "source": "LeanLorentz/FreeWavePhase.lean",
+      "input": "eb84eeb0d08aa8ed702873226e39af75f1483c3e9a787d2ad352ff59fe575fd0",
+      "output": "9705e6681184bc38e21ecff41b174d26be872c0bed86e4aabc7cd2bf203ea7f4",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FreeWaveLorentz/MassiveWaveCertificate.lean",
+      "source": "LeanLorentz/MassiveWaveCertificate.lean",
+      "input": "2abeef6f8e06f664a2aadaf1461432db54debbb013a078a9846a89085d1662ef",
+      "output": "f06add2137f624f2eed201ab7a8466683e0911e127e081add8903f55fd3c6556",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FreeWaveLorentz/MatterPacketInterference.lean",
+      "source": "LeanLorentz/MatterPacketInterference.lean",
+      "input": "3809af0b9418dd0cbb172da8cdac0f819f65f013d82c548ffabc2f92a084510c",
+      "output": "bbe9fde8c5dbc02abbbe216652f74bb77cc8db6f5ad857e0d3b105d0cbbd43f9",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FreeWaveLorentz/MovingClock.lean",
+      "source": "LeanLorentz/MovingClock.lean",
+      "input": "08105b8f3e9459f56d3643df898144808feb2a3a56da161e9224b13c0bb17b35",
+      "output": "6881ef69151914f1ab32c49ad39f933acfc6805d51c061fc418ba1a336a32f62",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FreeWaveLorentz/NativePacketEvolution.lean",
+      "source": "LeanLorentz/NativePacketEvolution.lean",
+      "input": "4631e3959fb5ee462783dccf262b53028a9ba99085fb0e4c592a7ed23438e7bc",
+      "output": "ca13a865bae33a2fc0402db8d0a583e79abc85c6877ecf0e99932dca4d923e43",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FreeWaveLorentz/Obstructions.lean",
+      "source": "LeanLorentz/Obstructions.lean",
+      "input": "56ff70694cdc224b5f704525d03cf03ce8fa66e3b22552a048352bbc9e816a94",
+      "output": "d11ece2cbdbe9910a7b9fb75e01f741ab5a1d97d5c7aa3261349d5c3cc88caff",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FreeWaveLorentz/PacketBand.lean",
+      "source": "LeanLorentz/PacketBand.lean",
+      "input": "a04981385ff639ce33324fc520e41121f9676a784ed212f7bbe869167ef770b0",
+      "output": "d5a4420cf9121837e6a1e64c431cf956a261a29477577ad1b9bec68d95fe6ad1",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FreeWaveLorentz/PacketFrames.lean",
+      "source": "LeanLorentz/PacketFrames.lean",
+      "input": "0658c909107609c0790a8e6d765f84ba17673e5e9dcb63456cd86e1634559a6d",
+      "output": "08287a0b30a6df72a6fc1b7225835cd0db0414b284f353b330f9f87c9e519df5",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FreeWaveLorentz/PacketPhase.lean",
+      "source": "LeanLorentz/PacketPhase.lean",
+      "input": "9b0b7ef5312a2293f335ddd226198913f5f8fb4c4702dd51c2b25182aabee462",
+      "output": "a6da9e6b46e29918214513d2e7a0952c284a44163914e2ac7b38190dcce0c8c2",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FreeWaveLorentz/PacketReadout.lean",
+      "source": "LeanLorentz/PacketReadout.lean",
+      "input": "8762ff2609d45a9cd74a1c2515f578adee24427b18fd226946d2232db9c64362",
+      "output": "77f921a59ce72d777daeaa4b33afd275b6f394e50a6fb87b476e9909f865ed4f",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FreeWaveLorentz/PacketSectorReadouts.lean",
+      "source": "LeanLorentz/PacketSectorReadouts.lean",
+      "input": "b2253210ec428716c0eecb8a11af12a9b302566e071077c16e6ab4d3bb0134cb",
+      "output": "4150ce6eb2b161aaa34b1e5fc5778f2c89cd19ab38436cd63ce5446f8af31815",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FreeWaveLorentz/PairedAsymptotics.lean",
+      "source": "LeanLorentz/PairedAsymptotics.lean",
+      "input": "92fffdd60c2504a5f39f13e984fea3bfc7dd75cb26b1e2937577009cfc2d6eef",
+      "output": "107ae02f482698ab3dcdbdd449a8708e1cf8a9d4682c4189ca2fcff571895a91",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FreeWaveLorentz/PairedCalibration.lean",
+      "source": "LeanLorentz/PairedCalibration.lean",
+      "input": "fd719406d42a148f11d6e6dd6b9b9a867c73b66ea587d06c0076d4e305283662",
+      "output": "28433bc009a5ad5f2459c0c9dab1795d0e7a3854cb8e5ef77c5612cbcc662bff",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FreeWaveLorentz/PairedLimit.lean",
+      "source": "LeanLorentz/PairedLimit.lean",
+      "input": "ad7fbfa63d1256d4a8a33809dd8f3df79f9062b52e68d59e0065299559ec5b45",
+      "output": "66f3a40a764f9afbce4fd6b06adcf189f7dfc62752774f475426b8cfeb684356",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FreeWaveLorentz/PairedRotation.lean",
+      "source": "LeanLorentz/PairedRotation.lean",
+      "input": "4fa2d8a41198993eedccd2728ea99330be2269fa34e63fd7170ed8b11c390810",
+      "output": "31e252b244752908fb78945fcd97a8bdbbaf9fd65d4d1afce63bcdc7f7a5f105",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FreeWaveLorentz/RelativeRemainder.lean",
+      "source": "LeanLorentz/RelativeRemainder.lean",
+      "input": "c2fe3c5c58f7c22d5a28d1b5406aedc58538ba50cff8a8cca6ee1dd28a1abd01",
+      "output": "9e2fd1348932165a70d9e66359c378105881b1dda19a90291573930e5aa24dd0",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FreeWaveLorentz/RotationReadout.lean",
+      "source": "LeanLorentz/RotationReadout.lean",
+      "input": "ef739fe8a67131ea3ed297e33ffbaee5fc7d3fed46455e296284b517a0ebcc31",
+      "output": "c0f33795254de88150c9fc7bd00458dd065333561e315fc3132e1ebefeb339e6",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FreeWaveLorentz/VacuumFourierBasis.lean",
+      "source": "LeanLorentz/VacuumFourierBasis.lean",
+      "input": "ccd74a2efe33efa73788721e36be7c47fc4d8843a9b94ad6d065f223444f4e37",
+      "output": "ca5fbebb3d3ea2f43788f95ed858642f1f281715b32ac08a32f2f052e6b6892a",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FreeWaveLorentz/VacuumQuadratic.lean",
+      "source": "LeanLorentz/VacuumQuadratic.lean",
+      "input": "76f1ffd121e8ba3a688a88a0d16173f23cf248a538137f784f9266314a97fc17",
+      "output": "5056cf8838ae006d380dd34d11cecc62b5feffdbc7a0c35c1c66399c55a149c1",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FreeWaveLorentz/VacuumSectorChecks.lean",
+      "source": "LeanLorentz/VacuumSectorChecks.lean",
+      "input": "7c113fb2f987a93f00c8e1a6446e0b138d18884f7c3ed5ecb3d1a3b9805dadaa",
+      "output": "09c2aaa4786cdb3b9ef94e2d692134ac64118e347f7d06fd4064617cb4cb9417",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FreeWaveLorentz/VacuumSpectrum.lean",
+      "source": "LeanLorentz/VacuumSpectrum.lean",
+      "input": "2efc45dbc2e17f4fe2772baf739a5fd4defe3d561b9987e5d5312783421f18cb",
+      "output": "7dee941d7937e46865acb4d393beb3dd63bf78e17e6bf7bd534f5ff1e0453b49",
+      "role": "proof"
+    }
+  ]
+}
