@@ -4,6 +4,18 @@
   "packages": [
     {
       "type": "git",
+      "url": "https://github.com/gpartin/LeanGravityDerivation.git",
+      "rev": "dc23a2b0e899feb807e326cf0e5ec1b8f2194670",
+      "inputRev": "dc23a2b0e899feb807e326cf0e5ec1b8f2194670",
+      "subDir": null,
+      "scope": "",
+      "inherited": false,
+      "name": "LeanGravityDerivation",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "git",
       "url": "https://github.com/gpartin/LeanMaxwellDerivation.git",
       "rev": "d097c32c77979b0fdd37470f9c70de91e99d6f5a",
       "inputRev": "d097c32c77979b0fdd37470f9c70de91e99d6f5a",

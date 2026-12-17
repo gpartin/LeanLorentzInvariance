@@ -31,3 +31,4 @@ jobs:
       - run: lake env lean checks/Stage5.lean
       - run: lake env lean checks/Stage6.lean
       - run: lake env lean checks/Stage7.lean
+      - run: lake env lean checks/LegacyVacuumSectorChecks.lean
