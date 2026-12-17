@@ -1,6 +1,8 @@
 import LeanLorentz.VacuumSpectrum
 import LeanLorentz.CenteredMode
 import LeanMaxwellDerivation.Maxwell
+-- Retain the gravity names available to clients before the sector split.
+import LeanGravityDerivation.Stage2.PopulatedFamily
 
 /-! # The registered light and matter branches in the full vacuum spectrum -/
 
