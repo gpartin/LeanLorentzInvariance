@@ -1,4 +1,4 @@
-import LeanEinstein.Stage1.Equations
+import C19Core.Stationarity
 import LeanDirac.SubstrateAction
 
 /-! # LORENTZ-001

@@ -1,6 +1,6 @@
 import LeanLorentz.VacuumSpectrum
 import LeanLorentz.CenteredMode
-import LeanEinstein.Stage2.CorkscrewMaxwell
+import LeanMaxwellDerivation.Maxwell
 
 /-! # The registered light and matter branches in the full vacuum spectrum -/
 
