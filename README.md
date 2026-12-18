@@ -23,6 +23,7 @@ lake env lean checks/Stage5.lean
 lake env lean checks/Stage6.lean
 python experiments/verify_stage6.py
 lake env lean checks/Stage7.lean
+lake env lean checks/Aperture.lean
 python experiments/verify_stage7.py
 ```
 
@@ -89,3 +90,9 @@ admitted rotations and boosts. Exact in-band directional and
 centered-phase boost obstructions delimit the result. The final audit
 traces the action, proof and live measurements back through all seven
 stages. See [the certificate and top-down audit](docs/Stage7.md).
+
+## Finite observation windows
+
+[Aperture](LeanLorentz/Aperture.lean) extends the two-chart certificate to signed sums at matched observation events. The two observers may have different windows. The bound adds a term for the absolute difference in observation weights and a term for each omitted spectral tail, controlled by its sum of absolute amplitudes. The tails need no pairing across frames.
+
+For a fixed finite number of observation bins the difference tends to zero if their weights approach the same values, the matched packet errors and omitted tails vanish and the comparison signal is bounded. This does not force the chart error to vanish for a fixed boost. The existing obstructions still apply. The observation weights are specified, with no claim of a native material detector.

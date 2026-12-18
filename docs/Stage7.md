@@ -142,3 +142,7 @@ pass `--replay` with a directory containing `aligned.json`,
 [Stage 5](Stage5.md) and [Stage 6](Stage6.md), with `--output` and the
 corresponding flags. All fourteen replayed records reproduced the saved
 results in the audit environment.
+
+### Further finite-window bound
+
+See [Aperture](../LeanLorentz/Aperture.lean) for an extension of the free packet estimate to different masks at paired events with summable spectral tails. `aperture_frame` bounds the frame difference. `aperture_limit` states sufficient convergence conditions. Unmatched events and dynamically generated measurement weights remain outside this result.
