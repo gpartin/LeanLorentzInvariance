@@ -12,3 +12,4 @@ import LeanLorentz.CommonClock
 import LeanLorentz.DiracPacketWindow
 import LeanLorentz.Aperture
 import LeanLorentz.MaterialPickup
+import LeanLorentz.MovingFringe

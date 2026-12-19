@@ -261,3 +261,50 @@ the same timestep and orientation flags. Run the receipt checks with
 `python experiments/verify_stage6.py`. See the
 [ranging receipt](../experiments/fringe_ranging_receipt.json) and
 [clock and Doppler receipt](../experiments/clock_doppler_receipt.json).
+
+## Direction and timing from four samples
+
+[MovingFringe](../LeanLorentz/MovingFringe.lean) advances LORENTZ-MOVING in
+the free matter tangent of v40.5. The native lattice still has only the
+two complex fields. This proof tests one linear matter coordinate.
+It uses two adjacent layers of a periodic interference pattern. The
+integer labels are external sampling coordinates. A material instrument
+that emits and receives a pulse remains a separate requirement.
+
+Take a rest tone and an axial tone with signed wave number ±π/2 and equal
+unit amplitude. At time step 1/19 the C19 symbol adds 24 to the squared
+rest frequency 361. The centered relation gives phase steps
+`a = arccos(1/2)` and `b = arccos(337/722)`. Write `δ = b − a`.
+The phases follow the dispersion law. No positions or velocities are
+fed into the update. The proof applies `native_packet_history_step` at
+every site for every integer layer.
+
+The squared magnitude at axial site j on layer n is
+`2 + 2 cos(k j − n δ)`. The reference site cannot distinguish the
+two directions even with its entire intensity history. The complex mean
+of the opposite samples at ±1 isolates the rest tone and advances by
+`exp(−i a)` per layer. The phase of this mean is a clock reference in
+the free field. The proof does not derive a co-moving proper time.
+
+For the intensity samples P, form `X = (P₀ − P₂)/4` and
+`Y = (P₁ − P₋₁)/4`. The signed area `XₙYₙ₊₁ − YₙXₙ₊₁` equals
+`sin(k) sin(δ)`. For either preparation the sign is fixed across all
+layers. The theorem `displacement` also proves an actual reversal of the
+intensity order at sites 0 and 2. This moves a repeating fringe, with
+no inference of a translated isolated particle.
+
+The theorem `signed_record` allows any common intensity offset on each
+layer and independent residual errors of at most `2ε` per sample. The
+direction remains distinguishable if `4ε + 2ε² < sin(δ)`. This is a
+sufficient error bound. It makes no claim about the probability of noise,
+a unique absolute fringe index or arbitrary wave packets.
+
+The next test must obtain the same records from moving matter in the
+coupled evolution. `director_clock_no_transverse_emission` rules out
+using the straight transverse preparation by itself for that job.
+`Pickup.resolve` uses a different preparation. The two proofs cannot
+be joined just because they share the same stencil.
+
+Run `lake build LeanLorentz` and `lake env lean checks/MovingFringe.lean`
+to audit the compiled module, including declarations outside the headline
+theorems.
