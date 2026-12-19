@@ -1,5 +1,7 @@
 # Lean Lorentz Invariance
 
+[Explore the research](https://emergentphysicslab.com/research/lorentz-invariance) · [Support the lab monthly](https://emergentphysicslab.com/sponsor)
+
 This Lean development asks which waves and measurements derived from the
 V3.7 cubic lattice action obey Lorentz transformations, in what regime,
 and with what finite lattice errors.
