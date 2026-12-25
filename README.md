@@ -12,6 +12,10 @@ free light and massive matter packets across inertial frames. The matter
 reference is the derived free electron sector. Interaction closure and
 native moving clocks are later tests.
 
+## Research paper
+
+G. D. Partin, *Quantitative Lorentz Bounds for Free Waves on a Reciprocal C19 Cubic Lattice* (2026), version 1.0. [PDF](paper/c19_lorentz_bounds.pdf) | [Zenodo DOI: 10.5281/zenodo.25642121](https://doi.org/10.5281/zenodo.25642121) | [Source, scope, and paper license](paper/README.md).
+
 ## Reproduce
 
 ```sh

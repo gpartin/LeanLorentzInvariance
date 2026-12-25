@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\title{Quantitative Lorentz Bounds for Free Waves on a Reciprocal C19 Cubic Lattice}
+\author{G. D. Partin\\Emergent Physics Lab\\ORCID: 0009-0004-0327-6528}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We present a machine-checked quantitative Lorentz comparison for a specified reciprocal two-field C19 lattice action. The free propagating modes have a common long-wave cone, although the finite lattice is not invariant under ordinary rotations and boosts. We compare independently prepared finite packets at matched continuum events, retaining amplitude and centered-time dispersion errors. The first directional difference is sixth order. Shared-clock comparisons distinguish spatial and temporal errors, determine a sharp common-calibration bound and expose a fixed-boost obstruction. These are conditional model results, not empirical evidence of Lorentz violation or general interacting observer covariance.
+\end{abstract}
+\section{Model and action}
+At each site let $\Psi_i,\chi_i\in\mathbb C^3$ and write
+$\rho_{\Psi,i}=\|\Psi_i\|^2$, $\rho_{\chi,i}=\|\chi_i\|^2$,
+$W_i=\chi_i\wedge\Psi_i$.
+The directed C19 neighbor set $N$ has six signed faces of weight 2 and twelve signed edges of weight 1. The specified V3.7 (Paper 45 v40.5) parameters are $\chi_0=\kappa=19$ and equal kinetic weight $B=1$. On a finite reciprocal grid define $L=T-U$ with
+\begin{align}
+ T&=\tfrac12\sum_i(\|\dot\Psi_i\|^2+\|\dot\chi_i\|^2),\\
+ U_{\rm loc}&=\sum_i\left[\frac{(\rho_{\chi,i}-361)^6}{4\cdot19^8}
+ +\tfrac12\rho_{\chi,i}\rho_{\Psi,i}+\tfrac14\rho_{\Psi,i}^2\right],\\
+ U_{\rm bond}&=\sum_{i,n\in N}\frac{w_n}{2}\left[
+ \frac{\|W_{i+n}-W_i\|^2}{361}+\|\chi_{i+n}-\chi_i\|^2\right],\\
+ U&=U_{\rm loc}+U_{\rm bond}.
+\end{align}
+The real gradient includes both complex fields and both directed bond endpoints. The centered update for $F=(\Psi,\chi)$ is
+\[
+ F^{j+1}=2F^j-F^{j-1}-d^2\nabla_{\mathbb R}U(F^j).
+\]
+The canonical action bridge and arbitrary middle-layer variation are proved in\newline \texttt{CanonicalAction.lean}. Neither an imposed continuum dispersion relation nor an already prepared free wave is an input to that variation.
+\section{Vacuum spectrum and angular differences}
+At $\Psi=0,\chi=19e_3$ the quadratic spectrum comprises an aligned nonpropagating massive matter component, two propagating transverse matter components with gap 19, and three gapless substrate components. For a propagating mode of momentum $k$ let
+\[
+ \Lambda(k)=\sum_{n\in N}w_n|1-e^{ik\cdot n}|^2,\qquad
+ N_b(k)=m_b^2+\Lambda(k),\quad m_b\in\{0,19\}.
+\]
+The C19 moment identities give $\Lambda(k)=12|k|^2-|k|^4+O(|k|^6)$. The common coordinate cone speed is $\sqrt{12}$. At positive step $d$ an actual centered phase $\theta$ satisfies
+\begin{equation}
+ 2(1-\cos\theta)=d^2N_b(k),\quad\Omega_b=\theta/d.
+\end{equation}
+The continuum reference instead has $\omega_b=(m_b^2+12|k|^2)^{1/2}$. The distinction is essential: taking a time difference produces a nonlinear phase-frequency map.
+Two equal-length momenta $(0,0,3q)$ and $(2q,2q,q)$ yield an exact nonzero transport symbol difference
+\[
+ 32(1-\cos q)^3(1+\cos q)>0,\qquad 0<q\le1/6.
+\]
+It disproves exact finite-spacing rotational invariance even within the comparison band. More generally the sharpened Lean bound for same-branch modes of equal magnitude $Q$, with momenta in a common cube of radius at most $1/2$, phases in $[0,1]$, and common positive step, is
+\[
+ |\Omega_b(k)^2-\Omega_b(k')^2|
+ \le \frac{36}{25}\left(\frac{Q^6}{60}+\frac{Q^8}{560}\right).
+\]
+The axis and face diagonal attain the leading sixth-order spatial spread.
+\section{Two-chart comparison}
+Write a finite continuum component $u=\sum_\ell a_\ell e^{i(k_\ell\cdot x-\omega_\ell t)}$ and the corresponding native reconstruction using coefficients $\widetilde a_\ell$ and frequencies $\Omega_\ell$. For the independently prepared native superposition, the Fourier symbol gives the actual centered recurrence at integer samples. Interpolated phases compare the specified finite mode class, not arbitrary initial data.
+For each chart, assumptions $|(k_\ell)_j|\le r\le1/2$ and $\theta_\ell\in[0,1]$ give
+\[
+ |\Omega_\ell-\omega_\ell|
+ \le\sqrt{40r^4+5\theta_\ell^4/(48d^2)}.
+\]
+Using $|e^{is}-e^{it}|\le|s-t|$ yields a separate coefficient term and phase term. For $0<d\le1/40$, the documented simpler bound is
+\[
+ \|\widetilde u-u\|\le \sum_\ell|\widetilde a_\ell-a_\ell|
+  +|t|\sum_\ell|a_\ell|\sqrt{40r^4+20300d^2}.
+\]
+The two chart contributions add after reference events and momenta are related by the same generated rotations or boosts. Massive comparisons retain signed leading frequency corrections across charts before taking absolute values; interference bounds sum complex corrected modes before taking the norm; the four-component Dirac comparison also retains the error in the centered velocity readout. Maxwell polarization transport and Dirac spinor transport apply only in the admitted free class.
+For rest massive momentum boosted axially by rapidity $\eta$, the native boosted wave number is $19\sinh(\eta)/\sqrt{12}$. Membership in the endpoint band demands $|\sinh(\eta)|\le\sqrt{12}r/19$. The construction of a chart for a general packet requires the whole-packet bound. The proof makes no assumption that a finite torus is preserved by an ordinary boost.
+\paragraph{Source diagnostic.} Stage 4 reports a finite superposition at event $t=3,x=(7,2,5)$ with three nonparallel momenta\newline $(0.03,0.04,0.06)$, $(0.025,-0.035,0.045)$, $(0.05,0.02,0.035)$, weights $1,0.4,-0.25$, step $0.0025$, and axial rapidity $0.015$. Its scalar discrepancies and allowed envelopes are:
+\[
+\begin{array}{lrr}
+\toprule
+ &\text{reported discrepancy}&\text{allowed bound}\\
+\midrule
+\text{light}&0.00000569&0.227\\
+\text{matter}&0.0000441&3.103\\
+\bottomrule
+\end{array}
+\]
+These figures are source numerical diagnostics, not physical measurements or a new independently executed simulation.
+\section{One clock, two branches}
+For equal nonzero wave number $Q$, let $\theta_{L,A}$ and $\theta_{L,D}$ denote low centered light phases for an axis and face diagonal, $\theta_0$ the matter rest phase at the same step. The squared optical-to-clock frequency gap is
+\[
+ G_L=\frac{\theta_{L,D}^2-\theta_{L,A}^2}{\theta_0^2}.
+\]
+The clock-normalized theorem gives strict positivity under the band and phase hypotheses. Thus a common clock conversion does not erase the directional difference.
+Define $G_M$ analogously for the massive low phases. For the paired phases with $s=2v^2\in(0,1/4]$, the theorem proves $G_M>G_L$. When fitting shared spatial values to the two branches with independently adjustable branch offsets, the least possible maximum absolute error is
+\[
+ \epsilon_{\min}=(G_M-G_L)/4.
+\]
+Indeed each branch's two endpoint residuals can change its difference by at most $2\epsilon$, whereas one common fit must agree with both differences. Choosing the midpoint of the two differences and centering each separate branch offset attains the bound. The verified result includes the existence, ordering and optimality conditions.
+On joint limits $v\to0$ and $d\to0$ under the stated low-phase assumptions, without a prescribed relative rate,
+\[
+ G_L/s^3,\ G_M/s^3\to\frac1{60\cdot19^2},\qquad
+ (G_M-G_L)/(d^2s^3)\to1/360.
+\]
+With wavelength fixed and positive, $d\to0$ leaves both directional gaps tending to the same positive native symbol difference divided by $19^2$. These results separate spatial anisotropy from temporal discretization.
+\section{Fixed-boost and calibration obstructions}
+The packet envelope tends to zero for shrinking native momenta and steps, bounded coefficient sum and observation time, and vanishing coefficient mismatch. It does not cover a fixed nonzero massive rapidity when its boosted rest momentum leaves the shrinking band.
+For nonzero boosted rest momentum $k$, $|k|\le1/2$, positive step and centered phase in $[0,1]$, the fixed-boost theorem assumes
+\[
+ (12/121)d^2N^2\le(119/240)k^4.
+\]
+It then bounds the squared-frequency deficit below by $(119/240)k^4$.
+A unit conversion cannot independently shrink the cell when the native gap approaches 19 and physical rest frequency and cone speed approach positive limits:
+\[
+ \omega_{\rm rest,phys}=m_{\rm native}/\tau,\qquad
+ c_{\rm phys}=\sqrt{12}\,a/\tau.
+\]
+Since the tick $\tau$ cannot approach zero, the cell $a$ cannot approach zero either. This is a conditional algebraic scale obstruction, not an empirical determination of $a$.
+The full spectrum includes a nonpropagating aligned oscillator and has an ordinary-boost obstruction under the stated native momentum and principal-phase conventions. Nonlinear interaction can excite the aligned sector. Exact closure, endogenous moving observers, and fixed-physical-scale arbitrary-data convergence remain unproved.
+\section{Formal record and reproducibility}
+The verified card is \href{https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-free-wave-lorentz.yaml}{c19-free-wave-lorentz}, with source pinned to\newline  \href{https://github.com/gpartin/LeanLorentzInvariance/tree/94c3efda9308da76dadab1518737b65802139dff}{94c3efda9308da76dadab1518737b65802139dff}. The foundational submission is \href{https://github.com/LeanPool/lean-pool/pull/1325}{PR 1325}; the shared-clock extension is \href{https://github.com/LeanPool/lean-pool/pull/1339}{PR 1339}. Later extensions and the retained revisions of reviewer Vasily Ilin are recorded on the project card. Selected checked declarations (namespace \texttt{LeanLorentz}):
+\begin{center}
+\small
+\begin{tabular}{p{0.34\linewidth}p{0.57\linewidth}}
+\toprule
+\textbf{Subject}&\textbf{Declaration}\\
+\midrule
+Frame comparison&\texttt{free\_wave\_frame\_refinement}\\
+Angular difference&\texttt{centered\_equal\_wavelength\_sharp}\\
+Boosted chart&\texttt{construct\_axially\_boosted\_free\_chart}\\
+Massive phase&\texttt{massive\_wave\_frame\_refinement}\\
+Dirac readout&\texttt{dirac\_frame\_packet\_bound}\\
+Clock normalization&\texttt{clock\_normalized\_axis\_face\_rotation}\\
+Optimal calibration&\texttt{rotation\_pair\_calibration}\\
+Joint refinement&\texttt{rotation\_pair\_joint\_limit}\\
+Rest-boost floor&\texttt{fixed\_boost\_rest\_dispersion\_floor}\\
+Scale obstruction&\texttt{fixed\_calibrated\_cell\_cannot\_shrink}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Reproduction uses the pinned source and its manifest and Lean toolchain:
+\begin{verbatim}
+git clone https://github.com/gpartin/LeanLorentzInvariance.git
+cd LeanLorentzInvariance
+git checkout 94c3efda9308da76dadab1518737b65802139dff
+lake exe cache get
+lake build
+\end{verbatim}
+The repository README supplies the seven Stage audit commands and experiment verifiers. The LeanPool entry module is \texttt{LeanPool.C19FreeWaveLorentz}; the card is authoritative for the exact formal hypotheses. The paper makes no claim of a new Lean build beyond the reviewed public results.
+\section{Discussion and provenance}
+The contribution is the action-connected quantitative separation of reference covariance, finite native centered dynamics, angular anisotropy and common-clock calibration. Exact ordinary Lorentz symmetry of the finite lattice is not established and is obstructed in stated cases. The conditional model does not identify measured Lorentz violation, establish the microscopic structure of nature, or derive general interacting observer covariance.
+G. D. Partin directed the research. AI agents assisted with mathematical exploration, Lean implementation, refactoring, documentation, porting, and verification. AI assistance prepared this manuscript from the reviewed public artifact. Independent scientific scrutiny is welcome.
+\begin{thebibliography}{9}
+\bibitem{einstein} A. Einstein, Zur Elektrodynamik bewegter K\"orper, \emph{Annalen der Physik} 322, 891--921 (1905). \href{https://doi.org/10.1002/andp.19053221004}{doi:10.1002/andp.19053221004}.
+\bibitem{dirac} P. A. M. Dirac, The Quantum Theory of the Electron, \emph{Proc. R. Soc. Lond. A} 117, 610--624 (1928). \href{https://doi.org/10.1098/rspa.1928.0023}{doi:10.1098/rspa.1928.0023}.
+\bibitem{lean} L. de Moura and S. Ullrich, The Lean 4 Theorem Prover and Programming Language, CADE-28, 625--635 (2021). \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+\bibitem{source} G. D. Partin, LeanLorentzInvariance, source and stage reports. \url{https://github.com/gpartin/LeanLorentzInvariance}.
+\bibitem{card} LeanPool, C19 Free Wave Lorentz, verified project. \url{https://github.com/LeanPool/lean-pool/tree/main/LeanPool/C19FreeWaveLorentz}.
+\end{thebibliography}
+\end{document}
+
+
+

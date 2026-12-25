@@ -10,3 +10,14 @@ repository-code: "https://github.com/gpartin/LeanLorentzInvariance"
 keywords:
   - "Lean 4"
   - "formal verification"
+preferred-citation:
+  type: article
+  title: "Quantitative Lorentz Bounds for Free Waves on a Reciprocal C19 Cubic Lattice"
+  authors:
+    - family-names: "Partin"
+      given-names: "G. D."
+      orcid: "https://orcid.org/0009-0004-0327-6528"
+  year: 2026
+  version: "1.0"
+  doi: "10.5281/zenodo.25642121"
+  url: "https://zenodo.org/records/25642121"
