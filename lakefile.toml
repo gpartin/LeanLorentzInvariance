@@ -17,9 +17,9 @@ rev = "2f6c5c4ba171ca7acf96c89e79a9ff3a8f90a2d2"
 [[require]]
 name = "LeanMaxwellDerivation"
 git = "https://github.com/gpartin/LeanMaxwellDerivation.git"
-rev = "c468fc7dd05f2aa8104ee277f2e2d085b097ef99"
+rev = "fbf44950579a604367eb020520e65dd03b62cf77"
 
 [[require]]
 name = "LeanGravityDerivation"
 git = "https://github.com/gpartin/LeanGravityDerivation.git"
-rev = "bb55140f90c46d650bcb009d0a22b9cfbfe88d8e"
+rev = "4fc5cf89c0687e7eacaf38d5c24e7237914336ec"
