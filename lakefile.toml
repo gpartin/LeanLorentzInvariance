@@ -7,19 +7,19 @@ name = "LeanLorentz"
 [[require]]
 name = "C19Core"
 git = "https://github.com/gpartin/C19Core.git"
-rev = "08d4e14fc0b26857a08f631224cb58794a5abeae"
+rev = "0604380407f4bf6806e378802ae226bcc0826383"
 
 [[require]]
 name = "LeanDiracDerivation"
 git = "https://github.com/gpartin/LeanDiracDerivation.git"
-rev = "75718806f18c53429acbafd907627b794a8ea7ce"
+rev = "2f6c5c4ba171ca7acf96c89e79a9ff3a8f90a2d2"
 
 [[require]]
 name = "LeanMaxwellDerivation"
 git = "https://github.com/gpartin/LeanMaxwellDerivation.git"
-rev = "d449d19b82332a442e2d974a8455f0fb38c575c5"
+rev = "fbf44950579a604367eb020520e65dd03b62cf77"
 
 [[require]]
 name = "LeanGravityDerivation"
 git = "https://github.com/gpartin/LeanGravityDerivation.git"
-rev = "dc5d8faa1a1dc758f769272e4662f26356aca88e"
+rev = "4fc5cf89c0687e7eacaf38d5c24e7237914336ec"
