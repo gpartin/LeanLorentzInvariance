@@ -1,6 +1,7 @@
 import LeanLorentz.Certificate
 import LeanLorentz.Obstructions
 import LeanLorentz.MovingClock
+import LeanLorentz.PhyslibBridge
 import Lean.Util.CollectAxioms
 
 open LeanLorentz LeanEinstein.V37Substrate
@@ -39,9 +40,16 @@ run_cmd do
     ``frame_path_preserves_interval, ``free_packet_frame_certificate,
     ``in_band_direction_obstruction, ``centered_aligned_rest_obstruction,
     ``aligned_centered_interaction, ``director_clock_no_transverse_emission,
-    ``fringe_range_holdout_residual, ``opposite_doppler_factors] do
+    ``fringe_range_holdout_residual, ``opposite_doppler_factors,
+    ``native_continuum_boost_eq_physlib, ``native_observed_shell_physlib,
+    ``native_packet_physlib_phase_bound, ``native_nonzero_physlib_matter_boost] do
     let axioms ← collectAxioms name
     let unexpected := axioms.filter fun axiomName => !allowed.contains axiomName
     unless unexpected.isEmpty do
       throwError "{name} depends on unexpected axioms {unexpected}"
     logInfo m!"{name}: {axioms}"
+
+#print axioms native_continuum_boost_eq_physlib
+#print axioms native_observed_shell_physlib
+#print axioms native_packet_physlib_phase_bound
+#print axioms native_nonzero_physlib_matter_boost

@@ -23,3 +23,8 @@ rev = "fbf44950579a604367eb020520e65dd03b62cf77"
 name = "LeanGravityDerivation"
 git = "https://github.com/gpartin/LeanGravityDerivation.git"
 rev = "4fc5cf89c0687e7eacaf38d5c24e7237914336ec"
+
+[[require]]
+name = "Physlib"
+git = "https://github.com/leanprover-community/physlib.git"
+rev = "1086452ebb02c5a1390630040c8ccf2f857d510e"
