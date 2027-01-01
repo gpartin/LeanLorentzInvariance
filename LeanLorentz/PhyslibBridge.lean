@@ -61,13 +61,17 @@ theorem native_continuum_boost_eq_physlib (axis : Fin 3) (η : ℝ) (a : FourVec
         Matrix.mulVec, dotProduct, Fintype.sum_sum_type, Fin.sum_univ_one, Fin.sum_univ_three,
         LorentzGroup.boostAxis_apply, half_boost_diagonal, half_boost_offdiagonal,
         nativeContinuumBoost, LeanDirac.covariantObservableFiniteBoostEnergy,
-        LeanDirac.covariantObservableFiniteBoostMomentum, neg_div, Real.cosh_neg, Real.sinh_neg] <;> ring
+        LeanDirac.covariantObservableFiniteBoostMomentum, neg_div, Real.cosh_neg, Real.sinh_neg] <;> ring <;>
+      simp only [show η * (-1 / 2 : ℝ) = -(η * (1 / 2 : ℝ)) by ring,
+        Real.cosh_eq, Real.sinh_eq, Real.exp_neg, inv_inv] <;> ring
   · fin_cases j <;> fin_cases axis <;>
       norm_num [physlibCoordinates, physlibBoost, physlibAxis, physlibRapidity,
         Matrix.mulVec, dotProduct, Fintype.sum_sum_type, Fin.sum_univ_one, Fin.sum_univ_three,
         LorentzGroup.boostAxis_apply, half_boost_diagonal, half_boost_offdiagonal,
         nativeContinuumBoost, LeanDirac.covariantObservableFiniteBoostEnergy,
-        LeanDirac.covariantObservableFiniteBoostMomentum, neg_div, Real.cosh_neg, Real.sinh_neg] <;> ring
+        LeanDirac.covariantObservableFiniteBoostMomentum, neg_div, Real.cosh_neg, Real.sinh_neg] <;> ring <;>
+      simp only [show η * (-1 / 2 : ℝ) = -(η * (1 / 2 : ℝ)) by ring,
+        Real.cosh_eq, Real.sinh_eq, Real.exp_neg, inv_inv] <;> ring
 
 /-- The coordinate map is injective; external matrix comparisons can be read back into native
 reference charts without changing the event or wave-vector data. -/
