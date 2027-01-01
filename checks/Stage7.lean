@@ -2,6 +2,7 @@ import LeanLorentz.Certificate
 import LeanLorentz.Obstructions
 import LeanLorentz.MovingClock
 import LeanLorentz.PhyslibBridge
+import LeanLorentz.TauCetiBridge
 import Lean.Util.CollectAxioms
 
 open LeanLorentz LeanEinstein.V37Substrate
@@ -53,3 +54,24 @@ run_cmd do
 #print axioms native_observed_shell_physlib
 #print axioms native_packet_physlib_phase_bound
 #print axioms native_nonzero_physlib_matter_boost
+
+#print axioms LeanLorentz.TauCetiBridge.spin_action_eq_axial
+#print axioms LeanLorentz.TauCetiBridge.native_continuum_boost_eq_tauCeti
+#print axioms LeanLorentz.TauCetiBridge.native_observed_shell_tauCeti
+#print axioms LeanLorentz.TauCetiBridge.native_packet_tauCeti_phase_bound
+#print axioms LeanLorentz.TauCetiBridge.native_nonzero_tauCeti_matter_boost
+
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  let idx := env.header.moduleNames.idxOf `LeanLorentz.TauCetiBridge
+  if idx >= env.header.moduleNames.size then throwError "Missing independent Lorentz module"
+  let names := env.header.moduleData[idx]!.constNames
+  if names.isEmpty then throwError "Empty independent Lorentz module"
+  for name in names do
+    let some info := env.find? name | throwError "Missing declaration {name}"
+    if let .axiomInfo _ := info then throwError "Declared axiom {name}"
+    for ax in ← Lean.collectAxioms name do
+      unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "Forbidden dependency {ax} in {name}"
+  logInfo m!"TauCeti Lorentz bridge audited {names.size} declarations"
