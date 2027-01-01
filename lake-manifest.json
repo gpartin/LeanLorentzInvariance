@@ -12,7 +12,7 @@
       "inherited": false,
       "name": "TauCeti",
       "manifestFile": "lake-manifest.json",
-      "configFile": "lakefile.lean"
+      "configFile": "lakefile.toml"
     },
     {
       "type": "git",
@@ -187,3 +187,4 @@
   "lakeDir": ".lake",
   "fixedToolchain": false
 }
+
