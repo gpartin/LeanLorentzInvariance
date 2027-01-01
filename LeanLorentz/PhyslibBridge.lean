@@ -48,6 +48,7 @@ private theorem half_boost_offdiagonal (η : ℝ) :
   rw [Real.cosh_eq, Real.sinh_eq, Real.exp_neg]
   ring
 
+set_option maxHeartbeats 2000000 in
 /-- Exact equality of the already-derived native reference boost and the imported Lorentz-group
 matrix acting on its normalized energy/momentum or time/position vector. -/
 theorem native_continuum_boost_eq_physlib (axis : Fin 3) (η : ℝ) (a : FourVector) :
@@ -56,13 +57,13 @@ theorem native_continuum_boost_eq_physlib (axis : Fin 3) (η : ℝ) (a : FourVec
   funext j
   rcases j with j | j
   · fin_cases j <;> fin_cases axis <;>
-      simp [physlibCoordinates, physlibBoost, physlibAxis, physlibRapidity,
+      norm_num [physlibCoordinates, physlibBoost, physlibAxis, physlibRapidity,
         Matrix.mulVec, dotProduct, Fintype.sum_sum_type, Fin.sum_univ_one, Fin.sum_univ_three,
         LorentzGroup.boostAxis_apply, half_boost_diagonal, half_boost_offdiagonal,
         nativeContinuumBoost, LeanDirac.covariantObservableFiniteBoostEnergy,
         LeanDirac.covariantObservableFiniteBoostMomentum, neg_div, Real.cosh_neg, Real.sinh_neg] <;> ring
   · fin_cases j <;> fin_cases axis <;>
-      simp [physlibCoordinates, physlibBoost, physlibAxis, physlibRapidity,
+      norm_num [physlibCoordinates, physlibBoost, physlibAxis, physlibRapidity,
         Matrix.mulVec, dotProduct, Fintype.sum_sum_type, Fin.sum_univ_one, Fin.sum_univ_three,
         LorentzGroup.boostAxis_apply, half_boost_diagonal, half_boost_offdiagonal,
         nativeContinuumBoost, LeanDirac.covariantObservableFiniteBoostEnergy,
