@@ -1,9 +1,10 @@
 # Thomas–Wigner extension: proof gates and provider review
 
-Status: local research branch. The finite free-spinor factorization and its
-derived rotation angle compile in the guarded Lean 4.37 owner build. Native
-packet precession and a fixed-physical-scale limit are not proved. No public
-owner or LeanPool submission has been made for this extension.
+Status: owner draft PR #21 on the signed research branch. The finite
+free-spinor factorization and its derived rotation angle compile in the
+guarded Lean 4.37 owner build against the prior public base. Native packet
+precession and a fixed-physical-scale limit are not proved. No LeanPool
+submission has been made for this extension.
 
 ## Target
 
@@ -13,6 +14,26 @@ The result must supply the output boost, a rotation angle derived from the
 boost coefficients, and the matching four-component spinor action. The
 finite-lattice comparison is a separate quantitative theorem, subject to the
 existing fixed-scale boost obstruction.
+
+## Derivation stages
+
+1. **Action and provider map — passed.** Pin the C19Core/Dirac action
+   bridge, identify the inherited free spinor boosts and prior half-generator
+   theorem, and distinguish Physlib/TauCeti comparison results.
+2. **Crossed generators — passed.** Reuse the three cyclic commutators and
+   expose their half factors without claiming them as new.
+3. **Finite composition — passed.** Compute the two-axis order defect and
+   exact scalar, two odd, and plane coefficients.
+4. **Rotation and resultant — passed locally.** Extract the unit rotor and
+   mass-shell remainder, derive the angle from those coefficients, and prove
+   the inherited cubical rotation factorization.
+5. **Native readout — open.** Compare two finite native packet transformations
+   to the free-spinor formula with an explicit error at a fixed measured
+   scale. Check the pre-existing fixed-scale obstruction before proposing a
+   convergence claim.
+6. **Publication gate — open.** Rebuild against current owner main under
+   hosted CI, complete LeanPool source review and strict precheck using its
+   shared lease, and publish only the claim actually proved.
 
 ## Existing provider statements
 
@@ -77,3 +98,22 @@ scale. A live localized source would be a further layer.
 The shared LeanPool review lock denied access to the configured checkout;
 port and strict precheck remain pending. The owner branch uses the guarded
 C19Workspace Lean 4.37 environment and avoids a second Mathlib cache.
+
+## Top-down red-team decision
+
+* **Pass:** The finite crossed-boost result is stronger than the historical
+  generator commutator. The rotation coefficients and angle are computed from
+  the inherited boost product. The remainder satisfies a proved mass-shell
+  identity, and the named rotation agrees with the inherited turn operator.
+* **Open, high:** There is no theorem that a native packet under a pair of
+  independently measured boosts has the same rotation with controlled error.
+  Existing packet bounds require matching end charts and do not establish a
+  localized live intermediate history. A physical Thomas-precession claim
+  would exceed this proof.
+* **Open, high:** The current public Lorentz main added Physlib and TauCeti
+  dependencies. The guarded Workspace registry has not approved that manifest,
+  so a pre-merge local build against current main is unavailable. The owner
+  draft PR's hosted build is the next exact-current-base test.
+* **Open for LeanPool:** The indexed public search found related provider
+  results, but did not replace a lease-protected full checkout review. A
+  strict current-main LeanPool precheck and project-card impact audit remain.
