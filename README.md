@@ -128,3 +128,26 @@ does not isolate a propagating eigenmode, construct a moving instrument,
 or establish whether observers can detect the boost obstruction.
 After building, run `lake env lean checks/MaterialPickup.lean` to audit
 the new module.
+
+### Independent Lorentz group reference
+
+`LeanLorentz.PhyslibBridge` identifies the derived native continuum chart boost with the
+independently defined `LorentzGroup.boostAxis` in Physlib at commit
+`1086452ebb02c5a1390630040c8ccf2f857d510e` (Lean 4.37.0). The native cubical axes
+correspond to z, y and x; the z rapidity uses the opposite sign convention. The theorem
+`native_observed_shell_physlib` concerns the reference energy/momentum readout, while
+`native_packet_physlib_phase_bound` preserves the explicit finite-spacing and finite-clock
+error. `native_nonzero_physlib_matter_boost` uses a genuine prepared rest/moving pair.
+The native action is unchanged; this does not assert exact covariance at finite lattice scale.
+
+### Independent Tau Ceti Lorentzian Spin comparison
+
+`LeanLorentz/TauCetiBridge.lean` identifies the existing native reference
+boosts along the three cubical axes with the actual real Spin(3,1) vector
+representation in Tau Ceti, pinned at `8da081f38942c3b2b4930ac863f772106d6ef9d8`.
+The diagonal SL(2,C) lift uses the signed half-rapidity, and its action is
+proved using the imported Hermitian congruence identity. The prepared positive-
+frequency wave shell and nonzero rest-to-axial witness retain native preparation;
+the original finite-grid phase error bound is explicit. This is not exact
+finite-spacing covariance or empirical validation. The independent Physlib
+comparison remains available unchanged.
