@@ -15,3 +15,5 @@ import LeanLorentz.MaterialPickup
 import LeanLorentz.MovingFringe
 
 import LeanLorentz.PhyslibBridge
+
+import LeanLorentz.TauCetiBridge

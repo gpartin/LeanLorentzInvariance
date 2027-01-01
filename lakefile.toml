@@ -28,3 +28,8 @@ rev = "4fc5cf89c0687e7eacaf38d5c24e7237914336ec"
 name = "Physlib"
 git = "https://github.com/leanprover-community/physlib.git"
 rev = "1086452ebb02c5a1390630040c8ccf2f857d510e"
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti.git"
+rev = "8da081f38942c3b2b4930ac863f772106d6ef9d8"
