@@ -83,17 +83,18 @@ theorem spin_action_eq_axial (r : ℝ) (v : Fin 4 → ℝ) :
   fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
     norm_num [spinMatrix, axial, Matrix.mul_apply, Fin.sum_univ_two,
       Matrix.conjTranspose_apply, Complex.star_def, Complex.mul_re, Complex.mul_im,
-      Complex.add_re, Complex.add_im, Complex.sub_re, Complex.sub_im] <;>
+      Complex.add_re, Complex.add_im, Complex.sub_re, Complex.sub_im,
+      -Complex.ofReal_exp, -Complex.ofReal_sinh, -Complex.ofReal_cosh] <;>
     first
-    | ring
-    | linear_combination (v 3 + v 2) * (hp - hplus)
-    | linear_combination (v 3 + v 2) * (hplus - hp)
-    | linear_combination (v 3 - v 2) * (hm - hminus)
-    | linear_combination (v 3 - v 2) * (hminus - hm)
-    | linear_combination v 0 * hpm
-    | linear_combination -v 0 * hpm
-    | linear_combination v 1 * hpm
-    | linear_combination -v 1 * hpm
+    | (ring; done)
+    | (linear_combination (v 3 + v 2) * (hp - hplus); done)
+    | (linear_combination (v 3 + v 2) * (hplus - hp); done)
+    | (linear_combination (v 3 - v 2) * (hm - hminus); done)
+    | (linear_combination (v 3 - v 2) * (hminus - hm); done)
+    | (linear_combination v 0 * hpm; done)
+    | (linear_combination -v 0 * hpm; done)
+    | (linear_combination v 1 * hpm; done)
+    | (linear_combination -v 1 * hpm; done)
 
 private theorem cosh_half (r : ℝ) :
     Real.cosh (r / 2) ^ 2 + Real.sinh (r / 2) ^ 2 = Real.cosh r := by
