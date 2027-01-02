@@ -151,3 +151,18 @@ frequency wave shell and nonzero rest-to-axial witness retain native preparation
 the original finite-grid phase error bound is explicit. This is not exact
 finite-spacing covariance or empirical validation. The independent Physlib
 comparison remains available unchanged.
+
+### Accepted finite Thomas–Wigner spinor comparison
+
+[LeanPool cleanup #1825](https://github.com/LeanPool/lean-pool/pull/1825) also accepted the
+[finite native spinor factorization](https://github.com/LeanPool/lean-pool/blob/174604ded865ba82bccac6dccf348b375d045255/LeanPool/C19FreeWaveLorentz/ThomasWigner.lean).
+For two perpendicular inherited finite spinor boosts, the exact spinor
+product factors into the computed resultant boost and an oriented rotor.
+The resultant has the stated unit mass shell, the signed finite Wigner-angle
+ratio is determined by the inherited plane/scalar coefficients, and the
+computed rotor equals the existing continuous cubical turn at that angle.
+The inherited turn and resultant boost reproduce the original finite
+perpendicular product. This concerns the stated reference spinor maps;
+it does not establish exact finite-spacing lattice covariance, a physically
+measured rotation, or journal peer review. Existing supporting owner lemmas
+remain available; they are not separately featured as new LeanPool results.
